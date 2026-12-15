@@ -1,6 +1,6 @@
 /*
  * 文件名：gen_report.js
- * 姓名：bzh  学号：24002120107  时间：2026-01-08  大模型：Trae
+ * 姓名：bzh  学号：24002120107  时间：2026-12-15  大模型：DeepSeek-V4.1-Flash
  * 功能：按模板生成三级项目报告 docx（嵌入运行截图与佐证内容）
  */
 const fs = require('fs');
@@ -83,7 +83,11 @@ const treeText = 'bzh_shop/\n' + buildTree(ROOT);
 let gitLog = '';
 try { gitLog = execSync('git log --pretty=format:"%h  %s"', { cwd: ROOT, encoding: 'utf8' }); } catch (e) { gitLog = '(无 git 记录)'; }
 
-const promptMd = fs.readFileSync(path.join(ROOT, 'bzh_prompt.md'), 'utf8').slice(0, 1600);
+const promptAll = fs.readFileSync(path.join(ROOT, 'bzh_prompt.md'), 'utf8');
+const promptMd = promptAll.slice(0, 1600);
+const promptCount = (promptAll.match(/^### 记录/gm) || []).length;
+let commitCount = 0;
+try { commitCount = Number(execSync('git rev-list --count HEAD', { cwd: ROOT, encoding: 'utf8' }).trim()) || 0; } catch (e) { commitCount = 0; }
 
 /* ---------- 报告内容 ---------- */
 const children = [];
@@ -96,7 +100,7 @@ children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('项
 children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('学　号：24002120107', { size: 26 })], spacing: { after: 120 } }));
 children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('姓　名：bzh', { size: 26 })], spacing: { after: 120 } }));
 children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('所选端：PC 端　　后端路径：全栈（Node.js + Express + MySQL）', { size: 24 })], spacing: { after: 120 } }));
-children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('开发时间：2026 年 1 月', { size: 24 })], spacing: { after: 200 } }));
+children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [t('开发时间：2026 年 12 月', { size: 24 })], spacing: { after: 200 } }));
 children.push(new Paragraph({ children: [new PageBreak()] }));
 
 // 一、项目需求和实现
@@ -108,14 +112,14 @@ children.push(kvTable([
   ['后端路径', '路径 A：全栈（Node.js + Express + MySQL，自建接口与数据库）'],
   ['AI 编程工具', 'Trae IDE（内置大模型）'],
   ['使用大模型', 'Trae'],
-  ['发布地址', '本地 Git 仓库管理，可推送到 GitHub/Gitee 公开仓库（README 附推送步骤）；运行地址 http://localhost:107'],
+  ['发布地址', '已推送 GitHub 公开仓库 https://github.com/bzh12345678/24002120107-bzh-bzh-shop （main 分支，SSH 方式推送）；本地运行地址 http://localhost:107'],
   ['前台页面数量', '9 个（首页、列表、详情、登录、注册、个人中心、搜索、购物车、关于/AI 客服）'],
   ['JavaScript 效果数量与名称', '6 个：① 首页轮播图 ② Tab 选项卡（首页推荐/详情页） ③ 滚动监听（导航吸顶 + 返回顶部） ④ 本地存储（购物车 + 搜索历史） ⑤ 表单校验（登录/注册正则与验证码） ⑥ 搜索过滤（关键词高亮 + 历史记录）'],
   ['动画数量', '3 处：① canvas 粒子背景（首页） ② transition 卡片悬停过渡 ③ animation 轮播指示点呼吸动画'],
   ['前端使用接口数量', '前台 12 个 + 后台 15 个，统一响应 {code,msg,data}，RESTful 风格'],
   ['后台管理实体数量', '3 个实体 CRUD（商品、分类、用户），均含搜索 + 分页；外加仪表盘统计与图表'],
   ['扩展功能或技术', '① JWT 登录态保持与密码 bcrypt 加密存储 ② 图形验证码（canvas 绘制） ③ AI 智能客服（LLM 调用，接口 /api/ai/chat） ④ ECharts 数据可视化（本地引入，数据来自接口非写死） ⑤ 统一响应/统一鉴权中间件 ⑥ 接口文档与数据库文档'],
-  ['开发起止时间', '2026 年 1 月 1 日 至 2026 年 1 月 8 日'],
+  ['开发起止时间', '2026 年 12 月 15 日（当日完成需求拆解、数据库设计、后端接口、前端页面、联调测试与发布）'],
 ]));
 
 children.push(new Paragraph({ children: [new PageBreak()] }));
@@ -123,7 +127,7 @@ children.push(new Paragraph({ children: [new PageBreak()] }));
 // 二、项目实现与发布
 children.push(h1('二、项目实现与发布'));
 children.push(h2('2.1 页面截图与说明'));
-children.push(p(t('项目前端共 9 个页面（≥8，满足要求），整体模仿京东商城的红色主色调（#e1251b）与 1200px 版心布局，公共头部/导航/页脚由公共脚本动态渲染，确保全站风格统一。各页面运行截图如下。')));
+children.push(p(t('项目前端共 9 个页面（≥8，满足要求），整体模仿京东商城的版式（1200px 版心、顶部用户栏 + Logo 搜索 + 分类导航 + 商品卡片流），配色采用高级黑金暗色主题（主色 #e6c068，深色面板 #191920），公共头部/导航/页脚由公共脚本动态渲染，确保全站风格统一。各页面运行截图如下。')));
 
 children.push(h3('2.1.1 首页（index.html）'));
 children.push(p(t('首页包含：顶部用户栏（登录/注册/购物车入口）、Logo 与搜索框、分类导航、Banner 轮播图（自动播放 + 指示点）、分类快捷入口、Tab 选项卡推荐商品、canvas 粒子背景动画、返回顶部按钮。商品数据全部来自后端接口。')));
@@ -160,7 +164,7 @@ children.push(p(t('项目采用前后端分离结构，前端静态资源由后�
 children.push(...codeBlock(treeText));
 
 children.push(h3('2.2.2 提示词记录文件（bzh_prompt.md）'));
-children.push(p(t('开发过程中所有向大模型下达的关键提示词均记录在根目录 bzh_prompt.md，仅追加不覆盖，共 13 条（≥10 条，满足要求）。节选如下：')));
+children.push(p(t('开发过程中所有向大模型下达的关键提示词均记录在根目录 bzh_prompt.md，仅追加不覆盖，共 ' + promptCount + ' 条（≥10 条，满足要求）。节选如下：')));
 children.push(...codeBlock(promptMd));
 
 children.push(h3('2.2.3 数据库记录与数据文件'));
@@ -204,11 +208,11 @@ children.push(...shot('admin_category.jpg', '图 2-11 分类管理'));
 children.push(...shot('admin_user.jpg', '图 2-12 用户管理'));
 
 children.push(h3('2.2.6 项目发布（Git 提交记录）'));
-children.push(p(t('项目使用 Git 管理，分阶段提交，commit message 采用 feat / docs 前缀规范，未一次性 push。本地提交记录如下：')));
+children.push(p(t('项目使用 Git 管理，分阶段提交，commit message 采用 feat / docs / style / refactor 前缀规范，未一次性提交。本地提交记录如下（共 ' + commitCount + ' 次）：')));
 children.push(...codeBlock(gitLog || '(暂无)'));
-children.push(p(t('推送远程仓库步骤（在项目根目录执行）：')));
+children.push(p(t('远程仓库：https://github.com/bzh12345678/24002120107-bzh-bzh-shop （公开仓库，SSH 方式推送，主分支 main）。推送命令（在项目根目录执行）：')));
 children.push(...codeBlock(
-`git remote add origin <你的仓库地址>
+`git remote add origin git@github.com:bzh12345678/24002120107-bzh-bzh-shop.git
 git branch -M main
 git push -u origin main`));
 
@@ -243,8 +247,8 @@ LLM 调用 ≥1 项          ：AI 智能客服 /api/ai/chat           达标
 命名 bzh_ 前缀         ：CSS/JS/表名统一                   达标
 根目录 AGENTS.md        ：已创建                           达标
 文件头含姓名/学号/时间   ：所有源码均含                     达标
-提示词 ≥10 条           ：13 条                            达标
-Git 提交 ≥3 次          ：分阶段多次提交                    达标
+提示词 ≥10 条           ：${promptCount} 条                            达标
+Git 提交 ≥3 次          ：分阶段 ${commitCount} 次提交，已推送 GitHub 仓库   达标
 不含 node_modules/.env  ：.gitignore 已排除                 达标`));
 children.push(p(t('通过本次三级项目，我完整实践了“需求—设计—开发—联调—测试—发布”的全栈流程，加深了对 Express MVC、MySQL 连接池、JWT 鉴权、RESTful 接口规范、ECharts 可视化与 LLM 应用集成的理解，也熟悉了借助 AI 编程工具高效落地项目的方法。后续可继续完善订单支付、商品收藏、物流跟踪等业务闭环。')));
 
