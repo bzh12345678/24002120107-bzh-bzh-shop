@@ -15,10 +15,10 @@
 ## 技术架构
 
 ```
-yuan_shop/
+bzh_shop/
 ├── AGENTS.md                 # 项目规则
 ├── README.md                 # 项目说明
-├── yuanlei_prompt.md         # 提示词记录（>=10 条）
+├── bzh_prompt.md             # 提示词记录（>=10 条）
 ├── frontend/                 # 前端（原生 HTML/CSS/JS）
 │   ├── index.html            # 首页
 │   ├── list.html             # 商品列表页
@@ -35,10 +35,12 @@ yuan_shop/
     ├── app.js                # 入口，端口 107，托管 frontend/
     ├── .env                  # 数据库凭据（不提交）
     ├── package.json
-    ├── yuan_interface.md     # 接口文档
-    ├── yuan_database.md      # 数据库文档（可重建）
+    ├── bzh_interface.md      # 接口文档
+    ├── bzh_database.md       # 数据库文档（可重建）
     ├── controllers/  models/  routes/  middleware/  config/  utils/
 ```
+
+> 命名规范：CSS 类名、JS 变量名、JS 函数名、数据库表名一律以 bzh_ 前缀命名，库名为 bzh_shop。
 
 ## 技术栈
 
@@ -58,8 +60,8 @@ yuan_shop/
 确保本机已安装并启动 MySQL，账号 root / 密码 root。
 
 ```bash
-# 建库建表并导入测试数据（SQL 记录见 backend/yuan_database.md）
-mysql -u root -proot < backend/yuan_database.sql
+# 建库建表并导入测试数据（SQL 记录见 backend/bzh_database.md）
+mysql -u root -proot < backend/bzh_database.sql
 ```
 
 ### 2. 配置后端环境变量
@@ -69,9 +71,9 @@ mysql -u root -proot < backend/yuan_database.sql
 DB_USER=root
 DB_PASSWORD=root
 DB_HOST=127.0.0.1
-DB_NAME=yuan_shop
+DB_NAME=bzh_shop
 PORT=107
-JWT_SECRET=yuan_shop_secret_2026
+JWT_SECRET=bzh_shop_secret_2026
 # AI 大模型（可选，不配则使用内置智能回复）
 AI_API_KEY=
 AI_BASE_URL=
