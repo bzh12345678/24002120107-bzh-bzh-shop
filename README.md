@@ -1,0 +1,96 @@
+# 优选商城 Yuan Shop
+
+《高级网页设计I》三级项目 —— PC 端电商网站的设计与实现。
+
+- 姓名：bzh
+- 学号：24002120107
+- 模仿对象：京东商城
+- 所选端：PC 端
+- 后端路径：路径 A —— 全栈（Node.js + Express + MySQL）
+
+## 项目概况
+
+一个完整的 PC 端电商网站，包含前台商品浏览、搜索、详情、购物车、登录注册、个人中心，以及后台商品/分类/用户/评论管理与数据仪表盘，并接入 AI 智能客服能力。
+
+## 技术架构
+
+```
+yuan_shop/
+├── AGENTS.md                 # 项目规则
+├── README.md                 # 项目说明
+├── yuanlei_prompt.md         # 提示词记录（>=10 条）
+├── frontend/                 # 前端（原生 HTML/CSS/JS）
+│   ├── index.html            # 首页
+│   ├── list.html             # 商品列表页
+│   ├── detail.html           # 商品详情页（URL 传参）
+│   ├── login.html            # 登录页
+│   ├── register.html         # 注册页
+│   ├── profile.html          # 个人中心
+│   ├── search.html           # 搜索结果页
+│   ├── about.html            # 关于 / AI 客服
+│   ├── cart.html             # 购物车
+│   ├── admin/                # 后台管理页面
+│   ├── css/  js/  fonts/  images/
+└── backend/                  # 后端（Node.js + Express + MySQL）
+    ├── app.js                # 入口，端口 107，托管 frontend/
+    ├── .env                  # 数据库凭据（不提交）
+    ├── package.json
+    ├── yuan_interface.md     # 接口文档
+    ├── yuan_database.md      # 数据库文档（可重建）
+    ├── controllers/  models/  routes/  middleware/  config/  utils/
+```
+
+## 技术栈
+
+| 层 | 技术 |
+|---|---|
+| 前端 | 原生 HTML5 + CSS3 + JavaScript (ES6+)，Flex/Grid 布局，Canvas 动画 |
+| 图表 | ECharts（本地引入） |
+| 后端 | Node.js + Express，RESTful + MVC |
+| 数据库 | MySQL 9.x |
+| 鉴权 | JWT token，localStorage 保持登录态 |
+| 密码 | bcryptjs 加密存储 |
+| AI | 大模型对话接口（后端代理，密钥在 .env） |
+
+## 本地运行步骤
+
+### 1. 准备数据库
+确保本机已安装并启动 MySQL，账号 root / 密码 root。
+
+```bash
+# 建库建表并导入测试数据（SQL 记录见 backend/yuan_database.md）
+mysql -u root -proot < backend/yuan_database.sql
+```
+
+### 2. 配置后端环境变量
+在 backend/ 下创建 .env：
+
+```
+DB_USER=root
+DB_PASSWORD=root
+DB_HOST=127.0.0.1
+DB_NAME=yuan_shop
+PORT=107
+JWT_SECRET=yuan_shop_secret_2026
+# AI 大模型（可选，不配则使用内置智能回复）
+AI_API_KEY=
+AI_BASE_URL=
+```
+
+### 3. 安装后端依赖并启动
+```bash
+cd backend
+npm install
+npm start
+```
+
+后端启动在 http://localhost:107 ，同时托管 frontend/ 静态资源。
+
+### 4. 访问
+浏览器打开 http://localhost:107/index.html
+
+- 前台首页：http://localhost:107/index.html
+- 后台管理：http://localhost:107/admin/index.html （管理员账号 admin / 123456）
+
+## 发布
+Git 仓库地址（提交后填入）：见项目报告。
