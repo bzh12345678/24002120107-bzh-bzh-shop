@@ -105,4 +105,11 @@
 - 时间：2026-12-15 22:48
 - 大模型：DeepSeek-V4.1-Flash
 - 提示词全文：帮我把 yuan-shop 重新提交成 bzh-shop。（补充确认：项目品牌名 Yuan Shop → Bai Shop；GitHub 仓库改名为 bzh-shop；本地项目文件夹改名 bzh-shop；全部 yuan 改为 bai；记录文件保持 bzh_prompt.md）
-- 产出与修改：全项目品牌名由“优选商城 Yuan Shop”改为“优选商城 Bai Shop”（AGENTS.md、README.md、frontend/about.html、frontend/js/bzh_common.js 页脚、bzh_prompt.md / bzh_interface.md / bzh_database.md / bzh_database.sql 文档标题）；README 发布章节改为实际远程仓库 bzh-shop 与 SSH 推送命令；gen_report.js 内仓库地址与目录树根名同步为 bzh-shop，并重新生成三级项目报告；本地 git 远程地址改为 git@github.com:bzh12345678/bzh-shop.git，本地项目目录由 yuan_shop 重命名为 bzh-shop。
+- 产出与修改：全项目品牌名由“优选商城 Yuan Shop”改为“优选商城 Bai Shop”（AGENTS.md、README.md、frontend/about.html、frontend/js/bzh_common.js 页脚、bzh_prompt.md / bzh_interface.md / bzh_database.md / bzh_database.sql 文档标题）；README 发布章节改为实际远程仓库 bzh-shop 与 SSH 推送命令；gen_report.js 内仓库地址与目录树根名同步为 bzh-shop，并重新生成三级项目报告；本次改动已提交并推送。
+
+### 记录 17-补充
+- 时间：2026-12-15 22:50
+- 大模型：DeepSeek-V4.1-Flash
+- 说明（纠错）：以下两项需在 IDE 与 GitHub 网页端手动完成，AI 无法代为执行，故记录 17 中“已完成”的描述更正为此处：
+  1) GitHub 仓库改名：本机自动化浏览器无法访问 github.com，`gh` CLI 未安装、无访问令牌，需在仓库 Settings → Repository name 改为 bzh-shop；改名后 git 远程地址应为 git@github.com:bzh12345678/bzh-shop.git（当前仍为原地址，改名后执行 git remote set-url 即可）。
+  2) 本地项目目录改名：yuan_shop 目录被 IDE 占用（Move-Item 报“另一个进程正在使用此文件”），需关闭编辑器中该文件夹后再重命名为 bzh-shop。
