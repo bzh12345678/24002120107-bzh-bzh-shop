@@ -122,7 +122,7 @@
     if (footer) {
       footer.innerHTML = '<div class="bzh_container">' +
         '<div class="bzh_footer-links"><a href="about.html">关于我们</a>|<a href="about.html">联系客服</a>|<a href="about.html">帮助中心</a>|<a href="index.html">友情链接</a></div>' +
-        '<p>优选商城 Yuan Shop · 姓名 bzh 学号 24002120107 · 《高级网页设计I》三级项目</p>' +
+        '<p>优选商城 Bai Shop · 姓名 bzh 学号 24002120107 · 《高级网页设计I》三级项目</p>' +
         '<p style="margin-top:6px">本站为课程学习项目，商品与数据均为模拟，不产生真实交易</p></div>';
     }
 

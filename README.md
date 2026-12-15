@@ -1,4 +1,4 @@
-# 优选商城 Yuan Shop
+# 优选商城 Bai Shop
 
 《高级网页设计I》三级项目 —— PC 端电商网站的设计与实现。
 
@@ -15,7 +15,7 @@
 ## 技术架构
 
 ```
-bzh_shop/
+bzh-shop/
 ├── AGENTS.md                 # 项目规则
 ├── README.md                 # 项目说明
 ├── bzh_prompt.md             # 提示词记录（>=10 条）
@@ -96,28 +96,21 @@ npm start
 
 ## 发布
 
-项目使用 Git 分阶段管理，commit message 采用 `feat` / `docs` 前缀规范，未一次性推送。
+项目使用 Git 分阶段管理，commit message 采用 `feat` / `docs` / `style` / `refactor` 前缀规范，未一次性推送。
 
-### 推送到远程仓库
-在 GitHub / Gitee 创建空仓库后，在项目根目录执行：
+### 远程仓库
+已推送至 GitHub 公开仓库：https://github.com/bzh12345678/bzh-shop （主分支 main，SSH 方式）
 
 ```bash
-git remote add origin <你的仓库地址>
+git remote add origin git@github.com:bzh12345678/bzh-shop.git
 git branch -M main
 git push -u origin main
 ```
 
 > `.gitignore` 已排除 `node_modules/` 与 `backend/.env`，不会提交敏感信息与依赖；首次克隆后需进入 `backend/` 执行 `npm install` 并自建 `.env`。
 
-### 提交记录（本地）
-```
-docs: 初始化项目规则、说明与忽略配置
-feat: 后端接口与数据库（同时纳入前端页面与公共资源，一次性构建提交）
-docs: 添加三级项目报告与生成脚本
-docs: 完善 README 发布指引与验收账号
-docs: 刷新报告内提交记录
-```
-> 提交记录以 `git log --oneline` 为准，未一次性推送。
+### 提交记录
+分阶段多次提交（包含 feat / docs / style / refactor 四类前缀），完整记录以 `git log --oneline` 为准，已全部推送到 GitHub。
 
 ### 项目报告
 三级项目报告（含运行截图、接口示例、提交记录）位于项目根目录：`24002120107-bzh.docx`，生成脚本见 `backend/gen_report.js`。

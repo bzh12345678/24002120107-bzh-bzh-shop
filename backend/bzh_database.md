@@ -1,4 +1,4 @@
-# 数据库文档 - 优选商城 Yuan Shop
+# 数据库文档 - 优选商城 Bai Shop
 
 姓名：bzh | 学号：24002120107 | 数据库：MySQL 9.x | 库名：bzh_shop
 

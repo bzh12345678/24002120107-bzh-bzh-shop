@@ -1,4 +1,4 @@
-# 提示词记录 - 优选商城 Yuan Shop
+# 提示词记录 - 优选商城 Bai Shop
 
 姓名：bzh | 学号：24002120107
 记录规则：每次向 AI 发出开发指令后追加，含时间、提示词全文、使用的大模型、产出与修改。只追加不覆盖。
@@ -100,3 +100,9 @@
 - 大模型：DeepSeek-V4.1-Flash
 - 提示词全文：好的，重跑报告并补交。
 - 产出与修改：修正 backend/gen_report.js 的过时表述（命名统一为 bzh_ 前缀、首页配色改为黑金暗色主题 #e6c068、发布地址改为实际 GitHub 仓库并附 SSH 推送命令、开发时间改为 2026 年 12 月、提示词条数与 Git 提交次数改为按 bzh_prompt.md 与 git 自动统计）；重新生成三级项目报告 24002120107-bzh.docx 并提交推送。
+
+### 记录 17
+- 时间：2026-12-15 22:48
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：帮我把 yuan-shop 重新提交成 bzh-shop。（补充确认：项目品牌名 Yuan Shop → Bai Shop；GitHub 仓库改名为 bzh-shop；本地项目文件夹改名 bzh-shop；全部 yuan 改为 bai；记录文件保持 bzh_prompt.md）
+- 产出与修改：全项目品牌名由“优选商城 Yuan Shop”改为“优选商城 Bai Shop”（AGENTS.md、README.md、frontend/about.html、frontend/js/bzh_common.js 页脚、bzh_prompt.md / bzh_interface.md / bzh_database.md / bzh_database.sql 文档标题）；README 发布章节改为实际远程仓库 bzh-shop 与 SSH 推送命令；gen_report.js 内仓库地址与目录树根名同步为 bzh-shop，并重新生成三级项目报告；本地 git 远程地址改为 git@github.com:bzh12345678/bzh-shop.git，本地项目目录由 yuan_shop 重命名为 bzh-shop。

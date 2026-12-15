@@ -78,7 +78,7 @@ function buildTree(dir, prefix = '', ignore = new Set(['node_modules', '.git', '
   });
   return out;
 }
-const treeText = 'bzh_shop/\n' + buildTree(ROOT);
+const treeText = 'bzh-shop/\n' + buildTree(ROOT);
 
 let gitLog = '';
 try { gitLog = execSync('git log --pretty=format:"%h  %s"', { cwd: ROOT, encoding: 'utf8' }); } catch (e) { gitLog = '(无 git 记录)'; }
@@ -112,7 +112,7 @@ children.push(kvTable([
   ['后端路径', '路径 A：全栈（Node.js + Express + MySQL，自建接口与数据库）'],
   ['AI 编程工具', 'Trae IDE（内置大模型）'],
   ['使用大模型', 'Trae'],
-  ['发布地址', '已推送 GitHub 公开仓库 https://github.com/bzh12345678/24002120107-bzh-bzh-shop （main 分支，SSH 方式推送）；本地运行地址 http://localhost:107'],
+  ['发布地址', '已推送 GitHub 公开仓库 https://github.com/bzh12345678/bzh-shop （main 分支，SSH 方式推送）；本地运行地址 http://localhost:107'],
   ['前台页面数量', '9 个（首页、列表、详情、登录、注册、个人中心、搜索、购物车、关于/AI 客服）'],
   ['JavaScript 效果数量与名称', '6 个：① 首页轮播图 ② Tab 选项卡（首页推荐/详情页） ③ 滚动监听（导航吸顶 + 返回顶部） ④ 本地存储（购物车 + 搜索历史） ⑤ 表单校验（登录/注册正则与验证码） ⑥ 搜索过滤（关键词高亮 + 历史记录）'],
   ['动画数量', '3 处：① canvas 粒子背景（首页） ② transition 卡片悬停过渡 ③ animation 轮播指示点呼吸动画'],
@@ -210,9 +210,9 @@ children.push(...shot('admin_user.jpg', '图 2-12 用户管理'));
 children.push(h3('2.2.6 项目发布（Git 提交记录）'));
 children.push(p(t('项目使用 Git 管理，分阶段提交，commit message 采用 feat / docs / style / refactor 前缀规范，未一次性提交。本地提交记录如下（共 ' + commitCount + ' 次）：')));
 children.push(...codeBlock(gitLog || '(暂无)'));
-children.push(p(t('远程仓库：https://github.com/bzh12345678/24002120107-bzh-bzh-shop （公开仓库，SSH 方式推送，主分支 main）。推送命令（在项目根目录执行）：')));
+children.push(p(t('远程仓库：https://github.com/bzh12345678/bzh-shop （公开仓库，SSH 方式推送，主分支 main）。推送命令（在项目根目录执行）：')));
 children.push(...codeBlock(
-`git remote add origin git@github.com:bzh12345678/24002120107-bzh-bzh-shop.git
+`git remote add origin git@github.com:bzh12345678/bzh-shop.git
 git branch -M main
 git push -u origin main`));
 
