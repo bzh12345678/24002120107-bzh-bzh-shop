@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-    <defs><radialGradient id="cg5" cx="0.35" cy="0.3"><stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#e91e63"/></radialGradient></defs>
-    <circle cx="200" cy="200" r="150" fill="url(#cg5)" color="#e91e63"/>
-    <g color="#e91e63"><ellipse cx="200" cy="200" rx="55" ry="70" fill="#fff"/><ellipse cx="200" cy="195" rx="38" ry="50" fill="currentColor" opacity="0.25"/><rect x="190" y="110" width="20" height="30" rx="6" fill="#fff"/></g>
-  </svg>
+  <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#48c6ef"><animate attributeName="stop-color" values="#48c6ef;#6f86d6;#48c6ef" dur="7s" repeatCount="indefinite"/></stop>
+    <stop offset="1" stop-color="#6f86d6"><animate attributeName="stop-color" values="#6f86d6;#48c6ef;#6f86d6" dur="7s" repeatCount="indefinite"/></stop>
+  </linearGradient><clipPath id="cc"><circle cx="200" cy="200" r="150"/></clipPath></defs>
+  <circle cx="200" cy="200" r="150" fill="url(#cg)"><animate attributeName="r" values="150;156;150" dur="4s" repeatCount="indefinite"/></circle>
+  <g clip-path="url(#cc)">
+    <g transform="rotate(25 200 200)"><rect x="-400" y="-400" width="112.00000000000001" height="1200" fill="#fff" opacity="0.12"><animate attributeName="x" values="-400;520" dur="4.5s" repeatCount="indefinite"/></rect></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="3s" repeatCount="indefinite"/><path d="M170 130 L150 150 L168 168 L168 270 L232 270 L232 168 L250 150 L230 130 L212 142 Q200 152 188 142 Z" fill="#fff"/></g>
+  </g>
+</svg>

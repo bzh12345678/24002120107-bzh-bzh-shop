@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
-    <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ee0979"/></linearGradient></defs>
-    <rect width="1200" height="360" fill="url(#bg1)"/>
-    <circle cx="121" cy="83" r="50" fill="#fff" opacity="0.08"/><circle cx="258" cy="172" r="70" fill="#fff" opacity="0.08"/><circle cx="395" cy="261" r="90" fill="#fff" opacity="0.08"/><circle cx="532" cy="70" r="110" fill="#fff" opacity="0.08"/><circle cx="669" cy="159" r="30" fill="#fff" opacity="0.08"/><circle cx="806" cy="248" r="50" fill="#fff" opacity="0.08"/>
-  </svg>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff6a00"><animate attributeName="stop-color" values="#ff6a00;#ee0979;#ff6a00" dur="10s" repeatCount="indefinite"/></stop>
+    <stop offset="1" stop-color="#ee0979"><animate attributeName="stop-color" values="#ee0979;#ff6a00;#ee0979" dur="10s" repeatCount="indefinite"/></stop>
+  </linearGradient><clipPath id="bc"><rect width="1200" height="360"/></clipPath></defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <g clip-path="url(#bc)">
+    <circle cx="150" cy="90" r="70" fill="#fff" opacity="0.1"><animate attributeName="cy" values="90;120;90" dur="7s" repeatCount="indefinite"/></circle><circle cx="420" cy="240" r="100" fill="#fff" opacity="0.08"><animate attributeName="cy" values="240;204;240" dur="9s" repeatCount="indefinite"/></circle><circle cx="700" cy="120" r="60" fill="#fff" opacity="0.1"><animate attributeName="cy" values="120;146;120" dur="6s" repeatCount="indefinite"/></circle><circle cx="980" cy="260" r="120" fill="#fff" opacity="0.08"><animate attributeName="cy" values="260;230;260" dur="10s" repeatCount="indefinite"/></circle><circle cx="1120" cy="80" r="50" fill="#fff" opacity="0.12"><animate attributeName="cy" values="80;100;80" dur="5s" repeatCount="indefinite"/></circle>
+    <g><circle cx="950" cy="180" r="150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 18" opacity="0.3"/><animateTransform attributeName="transform" type="rotate" from="0 950 180" to="360 950 180" dur="20s" repeatCount="indefinite"/></g>
+    <g transform="rotate(25 600 180)"><rect x="-1200" y="-360" width="336.00000000000006" height="1080" fill="#fff" opacity="0.12"><animate attributeName="x" values="-1200;1560" dur="6s" repeatCount="indefinite"/></rect></g>
+    <circle cx="200" cy="80" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="520" cy="300" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="2.8s" repeatCount="indefinite"/></circle><circle cx="820" cy="60" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="1080" cy="200" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="3.2s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

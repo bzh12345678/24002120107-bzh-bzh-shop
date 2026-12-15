@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-    <defs><linearGradient id="agu8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43e97b"/><stop offset="1" stop-color="#38f9d7"/></linearGradient></defs>
-    <rect width="400" height="400" fill="url(#agu8)"/>
-    <circle cx="200" cy="170" r="70" fill="#ffffff" opacity="0.9"/>
-    <path d="M80 360 Q200 250 320 360 Z" fill="#ffffff" opacity="0.9"/>
-    <text x="200" y="215" font-size="60" fill="#38f9d7" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-weight="bold">周</text>
-  </svg>
+  <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2193b0"><animate attributeName="stop-color" values="#2193b0;#6dd5ed;#2193b0" dur="9s" repeatCount="indefinite"/></stop>
+    <stop offset="1" stop-color="#6dd5ed"><animate attributeName="stop-color" values="#6dd5ed;#2193b0;#6dd5ed" dur="9s" repeatCount="indefinite"/></stop>
+  </linearGradient><clipPath id="ac"><rect width="400" height="400"/></clipPath></defs>
+  <rect width="400" height="400" fill="url(#ag)"/>
+  <g clip-path="url(#ac)">
+    <g transform="rotate(25 200 200)"><rect x="-400" y="-400" width="112.00000000000001" height="1200" fill="#fff" opacity="0.12"><animate attributeName="x" values="-400;520" dur="6s" repeatCount="indefinite"/></rect></g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="4s" repeatCount="indefinite"/>
+      <circle cx="200" cy="165" r="70" fill="#fff" opacity="0.92"/>
+      <path d="M80 360 Q200 250 320 360 Z" fill="#fff" opacity="0.92"/>
+    </g>
+    <circle cx="90" cy="90" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="2.5s" repeatCount="indefinite"/></circle><circle cx="320" cy="120" r="3" fill="#fff"><animate attributeName="opacity" values="0;0.9;0" dur="3s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
