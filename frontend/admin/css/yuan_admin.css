@@ -1,0 +1,47 @@
+/*
+ * 姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+ * 后台管理公共样式
+ */
+.yuan-admin-body { background: #f0f2f5; min-height: 100vh; }
+.yuan-admin-header { background: #001529; color: #fff; height: 56px; display: flex; align-items: center; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.yuan-admin-header .yuan-admin-logo { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+.yuan-admin-header .yuan-admin-logo img { width: 32px; height: 32px; }
+.yuan-admin-header .yuan-admin-right { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 13px; }
+.yuan-admin-header .yuan-admin-right a { color: rgba(255,255,255,.8); }
+.yuan-admin-header .yuan-admin-right a:hover { color: #fff; }
+.yuan-admin-layout { display: flex; min-height: calc(100vh - 56px); }
+.yuan-admin-side { width: 200px; background: #001529; flex-shrink: 0; padding: 12px 0; }
+.yuan-admin-side a { display: block; padding: 12px 24px; color: rgba(255,255,255,.75); transition: all .25s; font-size: 14px; }
+.yuan-admin-side a:hover { color: #fff; background: #112545; }
+.yuan-admin-side a.yuan-admin-active { background: var(--yuan-primary); color: #fff; }
+.yuan-admin-main { flex: 1; padding: 20px; }
+.yuan-admin-card { background: #fff; border-radius: 6px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.yuan-admin-card + .yuan-admin-card { margin-top: 16px; }
+.yuan-admin-card h3 { font-size: 16px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+.yuan-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.yuan-stat-card { background: #fff; border-radius: 6px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05); border-left: 4px solid var(--yuan-primary); }
+.yuan-stat-card .yuan-stat-num { font-size: 30px; font-weight: bold; color: var(--yuan-text); }
+.yuan-stat-card .yuan-stat-label { font-size: 13px; color: var(--yuan-text-3); margin-top: 6px; }
+.yuan-charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.yuan-chart { background: #fff; border-radius: 6px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.yuan-chart-title { font-size: 15px; font-weight: bold; margin-bottom: 12px; }
+.yuan-chart-box { width: 100%; height: 320px; }
+.yuan-admin-toolbar { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+.yuan-admin-toolbar input { padding: 7px 12px; border: 1px solid var(--yuan-border); border-radius: 4px; width: 220px; }
+.yuan-admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.yuan-admin-table th, .yuan-admin-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; text-align: left; }
+.yuan-admin-table th { background: #fafafa; color: var(--yuan-text-2); font-weight: bold; }
+.yuan-admin-table tr:hover { background: #fafafa; }
+.yuan-admin-table .yuan-op a { color: var(--yuan-primary); margin-right: 10px; cursor: pointer; }
+.yuan-admin-table .yuan-op a:hover { text-decoration: underline; }
+.yuan-admin-table img { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }
+.yuan-admin-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 200; }
+.yuan-admin-modal.yuan-show { display: flex; animation: yuan-fade-in .25s ease; }
+.yuan-modal-box { background: #fff; border-radius: 8px; width: 520px; max-height: 90vh; overflow-y: auto; }
+.yuan-modal-head { padding: 16px 20px; border-bottom: 1px solid #f0f0f0; font-weight: bold; display: flex; justify-content: space-between; }
+.yuan-modal-head .yuan-close { cursor: pointer; color: var(--yuan-text-3); }
+.yuan-modal-body { padding: 20px; }
+.yuan-modal-foot { padding: 12px 20px; border-top: 1px solid #f0f0f0; text-align: right; }
+.yuan-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+.yuan-tag-green { background: #f6ffed; color: #52c41a; }
+.yuan-tag-red { background: #fff1f0; color: var(--yuan-primary); }

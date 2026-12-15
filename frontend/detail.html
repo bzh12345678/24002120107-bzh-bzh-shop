@@ -1,0 +1,154 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  商品详情页：URL 传参按 id 加载、tab 切换（详情/评论）、加入购物车、相关推荐
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品详情 - 优选商城</title>
+<link rel="stylesheet" href="css/yuan.css">
+<style>
+  .yuan-detail-layout { display: flex; gap: 24px; margin-top: 16px; }
+  .yuan-detail-img { width: 420px; flex-shrink: 0; background: #fff; border-radius: var(--yuan-radius); padding: 16px; box-shadow: var(--yuan-shadow); }
+  .yuan-detail-img img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .yuan-detail-info { flex: 1; background: #fff; border-radius: var(--yuan-radius); padding: 24px; box-shadow: var(--yuan-shadow); }
+  .yuan-detail-info h1 { font-size: 22px; margin-bottom: 12px; line-height: 1.4; }
+  .yuan-price-box { background: linear-gradient(90deg, #fff5f5, #fff); padding: 18px 20px; border-radius: 6px; margin: 14px 0; }
+  .yuan-detail-price { font-size: 32px; color: var(--yuan-primary); font-weight: bold; }
+  .yuan-detail-price::before { content: "¥"; font-size: .6em; }
+  .yuan-detail-original { color: var(--yuan-text-3); text-decoration: line-through; margin-left: 12px; }
+  .yuan-detail-meta { display: flex; gap: 32px; margin: 16px 0; color: var(--yuan-text-2); font-size: 13px; }
+  .yuan-detail-actions { display: flex; gap: 12px; margin-top: 20px; }
+  .yuan-detail-actions .yuan-btn { padding: 12px 32px; font-size: 16px; }
+  .yuan-qty { display: flex; align-items: center; gap: 8px; }
+  .yuan-qty button { width: 32px; height: 32px; border: 1px solid var(--yuan-border); background: #fff; border-radius: 4px; }
+  .yuan-qty input { width: 50px; height: 32px; text-align: center; border: 1px solid var(--yuan-border); border-radius: 4px; }
+  .yuan-detail-tabs { margin-top: 20px; background: #fff; border-radius: var(--yuan-radius); box-shadow: var(--yuan-shadow); }
+  .yuan-dtabs { display: flex; border-bottom: 2px solid var(--yuan-border); }
+  .yuan-dtab { padding: 14px 28px; cursor: pointer; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .25s; }
+  .yuan-dtab.yuan-dtab-active { color: var(--yuan-primary); border-bottom-color: var(--yuan-primary); font-weight: bold; }
+  .yuan-dpanel { padding: 24px; display: none; animation: yuan-fade-in .4s ease; }
+  .yuan-dpanel.yuan-dpanel-active { display: block; }
+  .yuan-related { margin-top: 20px; }
+  .yuan-comment-item { padding: 14px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 12px; }
+  .yuan-comment-item img { width: 40px; height: 40px; border-radius: 50%; }
+  .yuan-comment-body { flex: 1; }
+  .yuan-comment-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--yuan-text-3); margin-bottom: 6px; }
+  .yuan-stars { color: var(--yuan-gold); }
+</style>
+</head>
+<body>
+<div id="yuan-topbar"></div>
+<div id="yuan-header"></div>
+<div id="yuan-nav"></div>
+
+<main class="yuan-container">
+  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><a href="list.html">全部商品</a><span>/</span><span id="yuan-crumb">详情</span></div>
+  <div id="yuan-detail-body"></div>
+  <div class="yuan-detail-tabs">
+    <div class="yuan-dtabs">
+      <div class="yuan-dtab yuan-dtab-active" data-tab="desc">商品详情</div>
+      <div class="yuan-dtab" data-tab="comment">商品评价 <span id="yuan-comment-count">(0)</span></div>
+    </div>
+    <div class="yuan-dpanel yuan-dpanel-active" id="yuan-panel-desc"></div>
+    <div class="yuan-dpanel" id="yuan-panel-comment"></div>
+  </div>
+  <div class="yuan-related">
+    <div class="yuan-section"><div class="yuan-section-title">相关推荐</div><div class="yuan-card-grid" id="yuan-related"></div></div>
+  </div>
+</main>
+
+<div id="yuan-footer"></div>
+<script src="js/yuan_common.js"></script>
+<script>
+(function () {
+  const yuan_id = yuan.yuan_getParam('id');
+  let yuan_product = null;
+  let yuan_qty = 1;
+
+  function yuanStars(r) { let s = ''; for (let i = 0; i < 5; i++) s += '<span' + (i < r ? '' : ' style="opacity:.3"') + '>★</span>'; return s; }
+
+  function yuanRender(p) {
+    yuan_product = p;
+    document.getElementById('yuan-crumb').textContent = p.name;
+    document.title = p.name + ' - 优选商城';
+    document.getElementById('yuan-detail-body').innerHTML =
+      '<div class="yuan-detail-layout">' +
+      '<div class="yuan-detail-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<div class="yuan-detail-info">' +
+      '<h1>' + p.name + '</h1>' +
+      '<div class="yuan-price-box"><span class="yuan-detail-price">' + Number(p.price).toFixed(2) + '</span>' +
+      '<span class="yuan-detail-original">¥' + Number(p.original_price || p.price).toFixed(2) + '</span></div>' +
+      '<div class="yuan-detail-meta"><span>分类：' + (p.category_name || '-') + '</span><span>销量：' + p.sales + '</span><span>库存：' + p.stock + '</span><span>编号：' + p.id + '</span></div>' +
+      '<div class="yuan-qty">数量：<button onclick="yuanChangeQty(-1)">-</button><input id="yuan-qty-input" value="1" readonly><button onclick="yuanChangeQty(1)">+</button></div>' +
+      '<div class="yuan-detail-actions"><button class="yuan-btn" onclick="yuanAddCart()">加入购物车</button>' +
+      '<button class="yuan-btn yuan-btn-outline" onclick="yuanBuyNow()">立即购买</button></div>' +
+      '</div></div>';
+    document.getElementById('yuan-panel-desc').innerHTML = '<p style="font-size:15px;line-height:2;color:var(--yuan-text-2)">' + (p.description || '暂无详情描述') + '</p>';
+  }
+
+  window.yuanChangeQty = function (d) {
+    yuan_qty = Math.max(1, yuan_qty + d);
+    document.getElementById('yuan-qty-input').value = yuan_qty;
+  };
+  window.yuanAddCart = function () {
+    if (!yuan_product) return;
+    yuan.yuan_cartAdd(yuan_product, yuan_qty);
+    alert('已加入购物车，共 ' + yuan_yuanQtyTotal() + ' 件');
+  };
+  function yuan_yuanQtyTotal() { return yuan.yuan_cartCount(); }
+  window.yuanBuyNow = function () {
+    if (!yuan.yuan_isLogin()) { alert('请先登录'); location.href = 'login.html'; return; }
+    yuan.yuan_post('/api/order/create', { product_id: yuan_product.id, quantity: yuan_qty, address: '默认地址' }).then(function () {
+      alert('下单成功！可在个人中心查看订单');
+      location.href = 'profile.html';
+    }).catch(function (r) { alert(r.msg || '下单失败'); });
+  };
+
+  function yuanLoadComments() {
+    yuan.yuan_get('/api/comment/list?product_id=' + yuan_id).then(function (list) {
+      document.getElementById('yuan-comment-count').textContent = '(' + (list || []).length + ')';
+      const panel = document.getElementById('yuan-panel-comment');
+      if (!list || list.length === 0) { panel.innerHTML = '<div class="yuan-empty">暂无评价</div>'; return; }
+      panel.innerHTML = list.map(function (c) {
+        return '<div class="yuan-comment-item"><img src="' + (c.avatar || '/images/avatar/u3.svg') + '" alt=""><div class="yuan-comment-body">' +
+          '<div class="yuan-comment-head"><span>' + (c.nickname || '匿名用户') + '</span><span class="yuan-stars">' + yuanStars(c.rating) + '</span></div>' +
+          '<div>' + c.content + '</div><div style="font-size:12px;color:var(--yuan-text-3);margin-top:6px">' + yuan.yuan_formatDate(c.created_at) + '</div></div></div>';
+      }).join('');
+    }).catch(function () {});
+  }
+
+  function yuanLoadRelated() {
+    yuan.yuan_get('/api/product/list?category_id=' + (yuan_product && yuan_product.category_id) + '&size=5').then(function (data) {
+      document.getElementById('yuan-related').innerHTML = (data.list || []).filter(function (x) { return x.id != yuan_id; }).slice(0, 5).map(yuanCard).join('');
+    }).catch(function () {});
+  }
+  function yuanCard(p) {
+    return '<div class="yuan-product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
+      '<div class="yuan-card-img"><img src="' + p.image + '" alt=""></div><div class="yuan-card-body">' +
+      '<div class="yuan-card-name yuan-text-ellipsis">' + p.name + '</div>' +
+      '<div class="yuan-card-bottom"><span class="yuan-price">' + Number(p.price).toFixed(2) + '</span></div></div></div>';
+  }
+
+  // tab 切换
+  document.querySelectorAll('.yuan-dtab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.yuan-dtab').forEach(function (x) { x.classList.remove('yuan-dtab-active'); });
+      document.querySelectorAll('.yuan-dpanel').forEach(function (x) { x.classList.remove('yuan-dpanel-active'); });
+      t.classList.add('yuan-dtab-active');
+      document.getElementById('yuan-panel-' + t.dataset.tab).classList.add('yuan-dpanel-active');
+    });
+  });
+
+  if (!yuan_id) { document.getElementById('yuan-detail-body').innerHTML = '<div class="yuan-empty">缺少商品 id</div>'; return; }
+  yuan.yuan_get('/api/product/detail?id=' + yuan_id).then(function (p) {
+    yuanRender(p); yuanLoadComments(); yuanLoadRelated();
+  }).catch(function (r) {
+    document.getElementById('yuan-detail-body').innerHTML = '<div class="yuan-empty">' + (r.msg || '商品不存在') + '</div>';
+  });
+})();
+</script>
+</body>
+</html>

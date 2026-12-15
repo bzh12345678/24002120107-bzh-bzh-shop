@@ -1,0 +1,138 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  商品列表页：分类筛选、排序、卡片网格、分页（URL 传参）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品列表 - 优选商城</title>
+<link rel="stylesheet" href="css/yuan.css">
+<style>
+  .yuan-list-layout { display: flex; gap: 16px; margin-top: 16px; }
+  .yuan-list-side { width: 200px; flex-shrink: 0; }
+  .yuan-list-side .yuan-cate-item { padding: 11px 16px; cursor: pointer; border-bottom: 1px solid #f0f0f0; transition: all .25s; }
+  .yuan-list-side .yuan-cate-item:hover { color: var(--yuan-primary); padding-left: 20px; }
+  .yuan-list-side .yuan-cate-item.yuan-cate-active { background: var(--yuan-primary); color: #fff; }
+  .yuan-list-main { flex: 1; }
+  .yuan-sort-bar { background: #fff; padding: 12px 16px; border-radius: var(--yuan-radius); display: flex; gap: 8px; align-items: center; margin-bottom: 16px; box-shadow: var(--yuan-shadow); }
+  .yuan-sort-bar span { color: var(--yuan-text-3); margin-right: 8px; }
+  .yuan-sort-item { padding: 6px 16px; border-radius: 4px; cursor: pointer; transition: all .25s; }
+  .yuan-sort-item:hover { color: var(--yuan-primary); }
+  .yuan-sort-item.yuan-sort-active { background: var(--yuan-primary); color: #fff; }
+  .yuan-list-title { font-size: 16px; margin-bottom: 12px; color: var(--yuan-text-2); }
+  .yuan-list-title b { color: var(--yuan-primary); }
+</style>
+</head>
+<body>
+<div id="yuan-topbar"></div>
+<div id="yuan-header"></div>
+<div id="yuan-nav"></div>
+
+<main class="yuan-container">
+  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><span id="yuan-crumb">全部商品</span></div>
+  <div class="yuan-list-layout">
+    <aside class="yuan-list-side">
+      <div class="yuan-section" style="padding:0">
+        <div style="padding:12px 16px;border-bottom:1px solid #f0f0f0;font-weight:bold">全部分类</div>
+        <ul id="yuan-cate-list"></ul>
+      </div>
+    </aside>
+    <div class="yuan-list-main">
+      <div class="yuan-list-title" id="yuan-list-title">共 <b>0</b> 件商品</div>
+      <div class="yuan-sort-bar">
+        <span>排序：</span>
+        <div class="yuan-sort-item yuan-sort-active" data-sort="">综合</div>
+        <div class="yuan-sort-item" data-sort="sales">销量</div>
+        <div class="yuan-sort-item" data-sort="price_asc">价格 ↑</div>
+        <div class="yuan-sort-item" data-sort="price_desc">价格 ↓</div>
+        <div class="yuan-sort-item" data-sort="newest">新品</div>
+      </div>
+      <div class="yuan-card-grid" id="yuan-grid"></div>
+      <div class="yuan-pagination" id="yuan-pagination"></div>
+    </div>
+  </div>
+</main>
+
+<div id="yuan-footer"></div>
+<script src="js/yuan_common.js"></script>
+<script>
+(function () {
+  const yuan_cid = yuan.yuan_getParam('category_id') || '';
+  let yuan_page = parseInt(yuan.yuan_getParam('page')) || 1;
+  let yuan_sort = yuan.yuan_getParam('sort') || '';
+
+  function yuanRenderCate() {
+    yuan.yuan_get('/api/category/list').then(function (list) {
+      let html = '<li class="yuan-cate-item' + (!yuan_cid ? ' yuan-cate-active' : '') + '" data-id="">全部商品</li>';
+      html += (list || []).map(function (c) {
+        return '<li class="yuan-cate-item' + (String(c.id) === String(yuan_cid) ? ' yuan-cate-active' : '') + '" data-id="' + c.id + '">' + c.name + '</li>';
+      }).join('');
+      document.getElementById('yuan-cate-list').innerHTML = html;
+      document.querySelectorAll('#yuan-cate-list .yuan-cate-item').forEach(function (li) {
+        li.addEventListener('click', function () {
+          location.href = 'list.html?category_id=' + li.dataset.id;
+        });
+      });
+    }).catch(function () {});
+  }
+
+  function yuanCardHtml(p) {
+    return '<div class="yuan-product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
+      '<div class="yuan-card-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<div class="yuan-card-body"><div class="yuan-card-name" title="' + p.name + '">' + p.name + '</div>' +
+      '<div class="yuan-card-bottom"><span class="yuan-price yuan-card-price">' + Number(p.price).toFixed(2) + '</span>' +
+      '<span class="yuan-card-sales">已售' + p.sales + '</span></div></div></div>';
+  }
+
+  function yuanLoad() {
+    let url = '/api/product/list?page=' + yuan_page + '&size=15';
+    if (yuan_cid) url += '&category_id=' + yuan_cid;
+    if (yuan_sort) url += '&sort=' + yuan_sort;
+    yuan.yuan_get(url).then(function (data) {
+      document.querySelector('#yuan-list-title b').textContent = data.total;
+      const grid = document.getElementById('yuan-grid');
+      grid.innerHTML = (data.list || []).map(yuanCardHtml).join('') || '<div class="yuan-empty">暂无商品</div>';
+      document.getElementById('yuan-crumb').textContent = (data.list && data.list[0] && data.list[0].category_name) || '全部商品';
+      yuanRenderPagination(data.total);
+    }).catch(function () {
+      document.getElementById('yuan-grid').innerHTML = '<div class="yuan-empty">加载失败</div>';
+    });
+  }
+
+  function yuanRenderPagination(total) {
+    const size = 15;
+    const pages = Math.max(1, Math.ceil(total / size));
+    let html = '<button' + (yuan_page <= 1 ? ' disabled' : '') + ' onclick="yuanGoPage(' + (yuan_page - 1) + ')">上一页</button>';
+    for (let i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || Math.abs(i - yuan_page) <= 2) {
+        html += '<button class="' + (i === yuan_page ? 'yuan-page-active' : '') + '" onclick="yuanGoPage(' + i + ')">' + i + '</button>';
+      } else if (Math.abs(i - yuan_page) === 3) { html += '<span>...</span>'; }
+    }
+    html += '<button' + (yuan_page >= pages ? ' disabled' : '') + ' onclick="yuanGoPage(' + (yuan_page + 1) + ')">下一页</button>';
+    document.getElementById('yuan-pagination').innerHTML = html;
+  }
+  window.yuanGoPage = function (p) {
+    yuan_page = p;
+    let url = 'list.html?page=' + p;
+    if (yuan_cid) url += '&category_id=' + yuan_cid;
+    if (yuan_sort) url += '&sort=' + yuan_sort;
+    location.href = url;
+  };
+
+  document.querySelectorAll('.yuan-sort-item').forEach(function (s) {
+    s.classList.toggle('yuan-sort-active', s.dataset.sort === yuan_sort);
+    s.addEventListener('click', function () {
+      let url = 'list.html?sort=' + s.dataset.sort;
+      if (yuan_cid) url += '&category_id=' + yuan_cid;
+      location.href = url;
+    });
+  });
+
+  yuanRenderCate();
+  yuanLoad();
+})();
+</script>
+</body>
+</html>

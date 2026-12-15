@@ -1,0 +1,95 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  后台仪表盘：统计卡片 + ECharts 图表（数据来自 /api/admin/stat/overview）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仪表盘 - 优选商城后台</title>
+<link rel="stylesheet" href="../css/yuan.css">
+<link rel="stylesheet" href="css/yuan_admin.css">
+</head>
+<body class="yuan-admin-body">
+<div id="yuan-admin-header"></div>
+<div class="yuan-admin-layout">
+  <div id="yuan-admin-side"></div>
+  <div class="yuan-admin-main">
+    <div class="yuan-stat-grid" id="yuan-stat-grid"></div>
+    <div class="yuan-charts-row">
+      <div class="yuan-chart"><div class="yuan-chart-title">各分类商品销量</div><div id="yuan-chart-category" class="yuan-chart-box"></div></div>
+      <div class="yuan-chart"><div class="yuan-chart-title">近 7 天订单趋势</div><div id="yuan-chart-trend" class="yuan-chart-box"></div></div>
+    </div>
+    <div class="yuan-charts-row" style="margin-top:16px">
+      <div class="yuan-chart"><div class="yuan-chart-title">订单状态分布</div><div id="yuan-chart-status" class="yuan-chart-box"></div></div>
+      <div class="yuan-chart"><div class="yuan-chart-title">平台概览</div><div id="yuan-chart-overview" class="yuan-chart-box"></div></div>
+    </div>
+  </div>
+</div>
+<script src="../js/yuan_common.js"></script>
+<script src="../js/echarts.min.js"></script>
+<script src="js/yuan_admin.js"></script>
+<script>
+(function () {
+  yuan.yuan_get('/api/admin/stat/overview').then(function (d) {
+    // 统计卡片
+    const cards = [
+      { label: '用户总数', num: d.user_count },
+      { label: '商品总数', num: d.product_count },
+      { label: '订单总数', num: d.order_count },
+      { label: '评论总数', num: d.comment_count }
+    ];
+    document.getElementById('yuan-stat-grid').innerHTML = cards.map(function (c) {
+      return '<div class="yuan-stat-card"><div class="yuan-stat-num">' + c.num + '</div><div class="yuan-stat-label">' + c.label + '</div></div>';
+    }).join('');
+
+    // 各分类销量柱状图
+    const c1 = echarts.init(document.getElementById('yuan-chart-category'));
+    c1.setOption({
+      tooltip: { trigger: 'axis' },
+      grid: { left: 40, right: 20, top: 30, bottom: 40 },
+      xAxis: { type: 'category', data: d.category_sales.map(function (x) { return x.name; }), axisLabel: { interval: 0, rotate: 20 } },
+      yAxis: { type: 'value' },
+      series: [{ type: 'bar', data: d.category_sales.map(function (x) { return x.value; }), itemStyle: { color: '#e1251b' }, barWidth: '50%' }]
+    });
+
+    // 近7天订单趋势折线图
+    const c2 = echarts.init(document.getElementById('yuan-chart-trend'));
+    c2.setOption({
+      tooltip: { trigger: 'axis' },
+      grid: { left: 40, right: 20, top: 30, bottom: 40 },
+      xAxis: { type: 'category', data: d.order_trend.map(function (x) { return x.date; }) },
+      yAxis: { type: 'value', minInterval: 1 },
+      series: [{ type: 'line', data: d.order_trend.map(function (x) { return x.count; }), smooth: true, areaStyle: { color: 'rgba(255,106,0,0.2)' }, itemStyle: { color: '#ff6a00' } }]
+    });
+
+    // 订单状态饼图
+    const c3 = echarts.init(document.getElementById('yuan-chart-status'));
+    const statusMap = { pending: '待付款', paid: '待发货', shipped: '待收货', done: '已完成' };
+    c3.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { bottom: 0 },
+      series: [{ type: 'pie', radius: ['40%', '65%'], data: d.order_status.map(function (x) { return { name: statusMap[x.status] || x.status, value: x.value }; }),
+        itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 } }]
+    });
+
+    // 概览环形图
+    const c4 = echarts.init(document.getElementById('yuan-chart-overview'));
+    c4.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { bottom: 0 },
+      series: [{ type: 'pie', radius: '65%', data: [
+        { name: '商品', value: d.product_count }, { name: '用户', value: d.user_count },
+        { name: '订单', value: d.order_count }, { name: '评论', value: d.comment_count }
+      ], label: { formatter: '{b}: {c}' } }]
+    });
+
+    window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); c4.resize(); });
+  }).catch(function (r) {
+    document.querySelector('.yuan-admin-main').innerHTML += '<div class="yuan-empty">数据加载失败：' + (r.msg || '') + '</div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  后台分类管理：列表、新增、编辑、删除
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分类管理 - 优选商城后台</title>
+<link rel="stylesheet" href="../css/yuan.css">
+<link rel="stylesheet" href="css/yuan_admin.css">
+</head>
+<body class="yuan-admin-body">
+<div id="yuan-admin-header"></div>
+<div class="yuan-admin-layout">
+  <div id="yuan-admin-side"></div>
+  <div class="yuan-admin-main">
+    <div class="yuan-admin-card">
+      <h3>分类管理 <button class="yuan-btn" style="font-size:13px;padding:6px 16px" onclick="yuanOpen()">+ 新增分类</button></h3>
+      <table class="yuan-admin-table">
+        <thead><tr><th>ID</th><th>图标</th><th>分类名称</th><th>排序</th><th>商品数</th><th>操作</th></tr></thead>
+        <tbody id="yuan-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="yuan-admin-modal" id="yuan-modal">
+  <div class="yuan-modal-box" style="width:420px">
+    <div class="yuan-modal-head"><span id="yuan-modal-title">新增分类</span><span class="yuan-close" onclick="yuanClose()">×</span></div>
+    <div class="yuan-modal-body">
+      <div class="yuan-form-item"><label>分类名称 *</label><input type="text" id="f-name"></div>
+      <div class="yuan-form-item"><label>排序</label><input type="number" id="f-sort" value="0"></div>
+      <div class="yuan-form-item"><label>图标地址</label><input type="text" id="f-icon" placeholder="/images/category/c1.svg"></div>
+    </div>
+    <div class="yuan-modal-foot"><button class="yuan-btn-outline yuan-btn" onclick="yuanClose()">取消</button> <button class="yuan-btn" onclick="yuanSave()">保存</button></div>
+  </div>
+</div>
+
+<script src="../js/yuan_common.js"></script>
+<script src="js/yuan_admin.js"></script>
+<script>
+(function () {
+  let yuan_editId = null;
+  function yuanVal(id) { return document.getElementById(id).value.trim(); }
+  function yuanLoad() {
+    yuan.yuan_get('/api/admin/category/list').then(function (data) {
+      const list = (data.list || []).sort(function (a, b) { return a.sort - b.sort; });
+      document.getElementById('yuan-tbody').innerHTML = list.map(function (c) {
+        return '<tr><td>' + c.id + '</td><td><img src="' + (c.icon || '/images/category/c1.svg') + '" style="width:32px;height:32px" alt=""></td>' +
+          '<td>' + c.name + '</td><td>' + c.sort + '</td><td>' + (c.product_count || '-') + '</td>' +
+          '<td class="yuan-op"><a onclick="yuanEdit(' + c.id + ')">编辑</a><a onclick="yuanDel(' + c.id + ')">删除</a></td></tr>';
+      }).join('') || '<tr><td colspan="6" class="yuan-empty">暂无数据</td></tr>';
+    }).catch(function () {});
+  }
+  window.yuanOpen = function () {
+    yuan_editId = null; document.getElementById('yuan-modal-title').textContent = '新增分类';
+    ['f-name', 'f-sort', 'f-icon'].forEach(function (id) { document.getElementById(id).value = ''; });
+    document.getElementById('f-sort').value = '0';
+    document.getElementById('yuan-modal').classList.add('yuan-show');
+  };
+  window.yuanClose = function () { document.getElementById('yuan-modal').classList.remove('yuan-show'); };
+  window.yuanEdit = function (id) {
+    yuan.yuan_get('/api/admin/category/list').then(function (data) {
+      const c = (data.list || []).find(function (x) { return x.id === id; });
+      if (!c) return;
+      yuan_editId = id; document.getElementById('yuan-modal-title').textContent = '编辑分类';
+      document.getElementById('f-name').value = c.name;
+      document.getElementById('f-sort').value = c.sort;
+      document.getElementById('f-icon').value = c.icon || '';
+      document.getElementById('yuan-modal').classList.add('yuan-show');
+    });
+  };
+  window.yuanSave = function () {
+    const name = yuanVal('f-name');
+    if (!name) { alert('分类名称必填'); return; }
+    const payload = { name: name, sort: parseInt(yuanVal('f-sort')) || 0, icon: yuanVal('f-icon') };
+    const req = yuan_editId ? yuan.yuan_put('/api/admin/category/update', Object.assign({ id: yuan_editId }, payload)) : yuan.yuan_post('/api/admin/category/add', payload);
+    req.then(function () { alert('保存成功'); yuanClose(); yuanLoad(); }).catch(function (r) { alert(r.msg || '保存失败'); });
+  };
+  window.yuanDel = function (id) {
+    if (!confirm('确定删除该分类？（分类下商品不会被删除）')) return;
+    yuan.yuan_del('/api/admin/category/delete', { id: id }).then(function () { yuanLoad(); }).catch(function (r) { alert(r.msg || '删除失败'); });
+  };
+  yuanLoad();
+})();
+</script>
+</body>
+</html>

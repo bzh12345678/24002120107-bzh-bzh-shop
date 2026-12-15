@@ -1,0 +1,113 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  购物车页：本地存储购物车、数量增减、删除、勾选结算
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>购物车 - 优选商城</title>
+<link rel="stylesheet" href="css/yuan.css">
+<style>
+  .yuan-cart-head { background: #fff; border-radius: var(--yuan-radius); padding: 14px 20px; margin-top: 16px; box-shadow: var(--yuan-shadow); display: grid; grid-template-columns: 50px 1fr 120px 140px 120px 80px; align-items: center; font-weight: bold; color: var(--yuan-text-2); }
+  .yuan-cart-item { background: #fff; border-radius: var(--yuan-radius); padding: 14px 20px; margin-top: 10px; box-shadow: var(--yuan-shadow); display: grid; grid-template-columns: 50px 1fr 120px 140px 120px 80px; align-items: center; transition: all .3s; }
+  .yuan-cart-item:hover { box-shadow: var(--yuan-shadow-hover); }
+  .yuan-cart-item img { width: 70px; height: 70px; border-radius: 4px; object-fit: cover; }
+  .yuan-cart-prod { display: flex; gap: 12px; align-items: center; }
+  .yuan-cart-prod-info a { font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .yuan-cart-qty { display: inline-flex; align-items: center; }
+  .yuan-cart-qty button { width: 28px; height: 28px; border: 1px solid var(--yuan-border); background: #fff; }
+  .yuan-cart-qty input { width: 44px; height: 28px; text-align: center; border: 1px solid var(--yuan-border); }
+  .yuan-cart-del { color: var(--yuan-text-3); cursor: pointer; }
+  .yuan-cart-del:hover { color: var(--yuan-primary); }
+  .yuan-cart-bar { position: sticky; bottom: 0; background: #fff; border-radius: var(--yuan-radius); padding: 14px 20px; margin-top: 16px; box-shadow: 0 -2px 10px rgba(0,0,0,.08); display: flex; justify-content: space-between; align-items: center; }
+  .yuan-cart-total { font-size: 16px; }
+  .yuan-cart-total b { color: var(--yuan-primary); font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="yuan-topbar"></div>
+<div id="yuan-header"></div>
+<div id="yuan-nav"></div>
+
+<main class="yuan-container">
+  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><span>购物车</span></div>
+  <div id="yuan-cart-list"></div>
+  <div class="yuan-cart-bar" id="yuan-cart-bar" style="display:none">
+    <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="yuan-check-all"> 全选</label>
+    <div class="yuan-cart-total">已选 <b id="yuan-sel-count">0</b> 件，合计：<b id="yuan-sel-total">0.00</b></div>
+    <button class="yuan-btn" style="padding:10px 40px;font-size:16px" onclick="yuanCheckout()">去结算</button>
+  </div>
+</main>
+
+<div id="yuan-footer"></div>
+<script src="js/yuan_common.js"></script>
+<script>
+(function () {
+  function yuanRender() {
+    const list = yuan.yuan_cartGet();
+    const wrap = document.getElementById('yuan-cart-list');
+    const bar = document.getElementById('yuan-cart-bar');
+    if (!list.length) {
+      wrap.innerHTML = '<div class="yuan-section" style="text-align:center;padding:60px"><div class="yuan-empty">购物车空空如也，<a href="list.html" style="color:var(--yuan-primary)">去逛逛</a></div></div>';
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    wrap.innerHTML = '<div class="yuan-cart-head"><div></div><div>商品信息</div><div>单价</div><div>数量</div><div>小计</div><div>操作</div></div>' +
+      list.map(function (it, i) {
+        return '<div class="yuan-cart-item">' +
+          '<div><input type="checkbox" class="yuan-cart-check" data-i="' + i + '" checked></div>' +
+          '<div class="yuan-cart-prod"><img src="' + it.image + '" alt=""><div class="yuan-cart-prod-info"><a href="detail.html?id=' + it.id + '">' + it.name + '</a></div></div>' +
+          '<div class="yuan-price">' + Number(it.price).toFixed(2) + '</div>' +
+          '<div><span class="yuan-cart-qty"><button onclick="yuanQty(' + i + ',-1)">-</button><input value="' + it.qty + '" readonly><button onclick="yuanQty(' + i + ',1)">+</button></span></div>' +
+          '<div class="yuan-price" style="font-size:16px">' + (it.price * it.qty).toFixed(2) + '</div>' +
+          '<div class="yuan-cart-del" onclick="yuanRemove(' + i + ')">删除</div></div>';
+      }).join('');
+    document.querySelectorAll('.yuan-cart-check').forEach(function (c) { c.addEventListener('change', yuanCalc); });
+    document.getElementById('yuan-check-all').addEventListener('change', function () {
+      document.querySelectorAll('.yuan-cart-check').forEach(function (c) { c.checked = document.getElementById('yuan-check-all').checked; });
+      yuanCalc();
+    });
+    document.getElementById('yuan-check-all').checked = true;
+    yuanCalc();
+  }
+  function yuanCalc() {
+    const list = yuan.yuan_cartGet();
+    let count = 0, total = 0;
+    document.querySelectorAll('.yuan-cart-check').forEach(function (c) {
+      if (c.checked) { const it = list[+c.dataset.i]; count += it.qty; total += it.price * it.qty; }
+    });
+    document.getElementById('yuan-sel-count').textContent = count;
+    document.getElementById('yuan-sel-total').textContent = total.toFixed(2);
+  }
+  window.yuanQty = function (i, d) {
+    const list = yuan.yuan_cartGet();
+    list[i].qty = Math.max(1, list[i].qty + d);
+    yuan.yuan_cartSet(list); yuanRender();
+  };
+  window.yuanRemove = function (i) {
+    const list = yuan.yuan_cartGet(); list.splice(i, 1); yuan.yuan_cartSet(list); yuanRender();
+  };
+  window.yuanCheckout = function () {
+    if (!yuan.yuan_isLogin()) { alert('请先登录'); location.href = 'login.html?redirect=cart.html'; return; }
+    const list = yuan.yuan_cartGet();
+    const picks = [];
+    document.querySelectorAll('.yuan-cart-check').forEach(function (c) { if (c.checked) picks.push(list[+c.dataset.i]); });
+    if (!picks.length) { alert('请选择要结算的商品'); return; }
+    Promise.all(picks.map(function (it) {
+      return yuan.yuan_post('/api/order/create', { product_id: it.id, quantity: it.qty, address: '默认地址' }).then(function () { return it.id; }).catch(function () { return null; });
+    })).then(function (ids) {
+      const ok = ids.filter(function (x) { return x !== null; });
+      const rest = yuan.yuan_cartGet().filter(function (it) { return !ok.includes(it.id); });
+      yuan.yuan_cartSet(rest);
+      alert('成功下单 ' + ok.length + ' 件商品！'); yuanRender();
+      location.href = 'profile.html';
+    });
+  };
+  yuanRender();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  注册页：表单校验（用户名/密码/确认密码/手机号/邮箱/验证码）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册 - 优选商城</title>
+<link rel="stylesheet" href="css/yuan.css">
+<style>
+  .yuan-auth-wrap { min-height: 640px; display: flex; align-items: center; justify-content: center; padding: 40px 0; background: linear-gradient(135deg, #fff5f5 0%, #f0f0ff 100%); }
+  .yuan-auth-box { width: 900px; background: #fff; border-radius: 12px; box-shadow: 0 10px 40px rgba(225,37,27,.12); display: flex; overflow: hidden; }
+  .yuan-auth-left { width: 340px; background: linear-gradient(135deg, var(--yuan-orange), var(--yuan-primary)); color: #fff; padding: 50px 36px; display: flex; flex-direction: column; justify-content: center; }
+  .yuan-auth-left h2 { font-size: 28px; margin-bottom: 16px; }
+  .yuan-auth-left p { opacity: .92; line-height: 1.8; font-size: 14px; }
+  .yuan-auth-form { flex: 1; padding: 36px 48px; }
+  .yuan-auth-form h3 { font-size: 22px; margin-bottom: 6px; }
+  .yuan-auth-form .yuan-sub { color: var(--yuan-text-3); margin-bottom: 22px; font-size: 13px; }
+  .yuan-auth-tip { text-align: center; margin-top: 14px; font-size: 13px; color: var(--yuan-text-3); }
+</style>
+</head>
+<body>
+<div id="yuan-topbar"></div>
+<div id="yuan-header"></div>
+<div id="yuan-nav"></div>
+
+<div class="yuan-auth-wrap">
+  <div class="yuan-auth-box">
+    <div class="yuan-auth-left">
+      <h2>加入优选</h2>
+      <p>注册优选商城账号，开启品质购物之旅。新人专享优惠券，首单立减！</p>
+    </div>
+    <div class="yuan-auth-form">
+      <h3>用户注册</h3>
+      <p class="yuan-sub">已有账号？<a href="login.html" style="color:var(--yuan-primary)">去登录</a></p>
+      <form id="yuan-register-form" onsubmit="return false;">
+        <div class="yuan-form-item"><label>用户名</label>
+          <input type="text" id="yuan-username" placeholder="3-20位字母/数字/下划线">
+          <div class="yuan-form-error" id="yuan-err-username"></div></div>
+        <div class="yuan-form-item"><label>昵称</label>
+          <input type="text" id="yuan-nickname" placeholder="请输入昵称（选填）">
+          <div class="yuan-form-error" id="yuan-err-nickname"></div></div>
+        <div class="yuan-form-item"><label>密码</label>
+          <input type="password" id="yuan-password" placeholder="至少6位">
+          <div class="yuan-form-error" id="yuan-err-password"></div></div>
+        <div class="yuan-form-item"><label>确认密码</label>
+          <input type="password" id="yuan-password2" placeholder="再次输入密码">
+          <div class="yuan-form-error" id="yuan-err-password2"></div></div>
+        <div class="yuan-form-item"><label>手机号</label>
+          <input type="text" id="yuan-phone" placeholder="请输入11位手机号">
+          <div class="yuan-form-error" id="yuan-err-phone"></div></div>
+        <div class="yuan-form-item"><label>邮箱</label>
+          <input type="text" id="yuan-email" placeholder="请输入邮箱">
+          <div class="yuan-form-error" id="yuan-err-email"></div></div>
+        <div class="yuan-form-item"><label>验证码</label>
+          <div class="yuan-captcha-row">
+            <input type="text" id="yuan-captcha" placeholder="请输入右侧验证码" maxlength="4">
+            <canvas id="yuan-captcha-canvas" class="yuan-captcha-canvas" title="点击刷新"></canvas>
+          </div>
+          <div class="yuan-form-error" id="yuan-err-captcha"></div></div>
+        <button type="submit" class="yuan-btn yuan-btn-block" style="padding:11px">注 册</button>
+        <div class="yuan-auth-tip">注册即表示同意《用户协议》与《隐私政策》</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="yuan-footer"></div>
+<script src="js/yuan_common.js"></script>
+<script>
+(function () {
+  const canvas = document.getElementById('yuan-captcha-canvas');
+  yuan.yuan_drawCaptcha(canvas);
+  canvas.addEventListener('click', function () { yuan.yuan_drawCaptcha(canvas); });
+  function yuanErr(id, msg) { document.getElementById(id).textContent = msg || ''; }
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  document.getElementById('yuan-register-form').addEventListener('submit', function () {
+    const username = val('yuan-username'), nickname = val('yuan-nickname');
+    const password = document.getElementById('yuan-password').value;
+    const password2 = document.getElementById('yuan-password2').value;
+    const phone = val('yuan-phone'), email = val('yuan-email'), captcha = val('yuan-captcha');
+    let ok = true;
+    ['username','nickname','password','password2','phone','email','captcha'].forEach(function (k) { yuanErr('yuan-err-' + k, ''); });
+
+    // 表单校验（正则）
+    if (!username) { yuanErr('yuan-err-username', '请输入用户名'); ok = false; }
+    else if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { yuanErr('yuan-err-username', '用户名 3-20 位字母/数字/下划线'); ok = false; }
+    if (!password) { yuanErr('yuan-err-password', '请输入密码'); ok = false; }
+    else if (password.length < 6) { yuanErr('yuan-err-password', '密码至少 6 位'); ok = false; }
+    if (password2 !== password) { yuanErr('yuan-err-password2', '两次密码不一致'); ok = false; }
+    if (phone && !/^1[3-9]\d{9}$/.test(phone)) { yuanErr('yuan-err-phone', '手机号格式不正确'); ok = false; }
+    if (email && !/^[\w.-]+@[\w-]+\.[\w.-]+$/.test(email)) { yuanErr('yuan-err-email', '邮箱格式不正确'); ok = false; }
+    if (!captcha) { yuanErr('yuan-err-captcha', '请输入验证码'); ok = false; }
+    else if (!yuan.yuan_checkCaptcha(canvas, captcha)) { yuanErr('yuan-err-captcha', '验证码错误'); yuan.yuan_drawCaptcha(canvas); ok = false; }
+    if (!ok) return;
+
+    yuan.yuan_post('/api/user/register', { username: username, password: password, nickname: nickname, phone: phone, email: email })
+      .then(function () { alert('注册成功，请登录'); location.href = 'login.html'; })
+      .catch(function (r) { yuanErr('yuan-err-username', r.msg || '注册失败'); yuan.yuan_drawCaptcha(canvas); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!--
+  姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+  首页：轮播图、左侧分类导航、推荐商品 tab、canvas 粒子背景
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优选商城 - 多快好省，品质生活</title>
+<link rel="stylesheet" href="css/yuan.css">
+<style>
+  /* 轮播区 */
+  .yuan-banner-wrap { display: flex; gap: 16px; margin-top: 16px; position: relative; }
+  .yuan-cate-panel { width: 220px; background: #fff; border-radius: var(--yuan-radius); padding: 8px 0; box-shadow: var(--yuan-shadow); flex-shrink: 0; }
+  .yuan-cate-panel li { padding: 10px 18px; cursor: pointer; transition: all .25s; display: flex; align-items: center; justify-content: space-between; }
+  .yuan-cate-panel li:hover { background: var(--yuan-primary); color: #fff; padding-left: 24px; }
+  .yuan-cate-panel li .yuan-cate-count { font-size: 11px; opacity: .7; }
+  .yuan-carousel { flex: 1; position: relative; border-radius: var(--yuan-radius); overflow: hidden; height: 360px; box-shadow: var(--yuan-shadow); }
+  .yuan-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+  .yuan-slide.yuan-slide-active { opacity: 1; }
+  .yuan-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .yuan-slide-text { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); color: #fff; }
+  .yuan-slide-text h2 { font-size: 36px; margin-bottom: 12px; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .yuan-slide-text p { font-size: 18px; opacity: .95; }
+  .yuan-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+  .yuan-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; transition: all .3s; }
+  .yuan-dot.yuan-dot-active { background: var(--yuan-primary); width: 24px; border-radius: 5px; animation: yuan-pulse 1.5s ease-in-out infinite; }
+
+  /* canvas 粒子横幅 */
+  .yuan-particles-banner { position: relative; height: 140px; border-radius: var(--yuan-radius); overflow: hidden; background: linear-gradient(120deg, #ff6a00, #ee0979); margin-top: 16px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .yuan-particles-banner .yuan-pb-text { position: relative; z-index: 2; text-align: center; }
+  .yuan-particles-banner h3 { font-size: 26px; margin-bottom: 6px; }
+  .yuan-particles-banner p { font-size: 14px; opacity: .9; }
+
+  /* tab 推荐 */
+  .yuan-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--yuan-border); margin-bottom: 16px; }
+  .yuan-tab { padding: 10px 22px; cursor: pointer; font-size: 15px; color: var(--yuan-text-2); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .25s; }
+  .yuan-tab.yuan-tab-active { color: var(--yuan-primary); border-bottom-color: var(--yuan-primary); font-weight: bold; }
+  .yuan-tab:hover { color: var(--yuan-primary); }
+  .yuan-tab-panel { display: none; animation: yuan-fade-in .4s ease; }
+  .yuan-tab-panel.yuan-tab-active { display: block; }
+</style>
+</head>
+<body>
+<div id="yuan-topbar"></div>
+<div id="yuan-header"></div>
+<div id="yuan-nav"></div>
+
+<main class="yuan-container">
+  <!-- 轮播区：左侧分类 + 右侧轮播 -->
+  <div class="yuan-banner-wrap">
+    <ul class="yuan-cate-panel" id="yuan-cate-panel"></ul>
+    <div class="yuan-carousel" id="yuan-carousel">
+      <div class="yuan-slide yuan-slide-active"><img src="images/banner/b1.svg" alt="banner1"><div class="yuan-slide-text"><h2>新品首发季</h2><p>精选潮流尖货，限时直降</p></div></div>
+      <div class="yuan-slide"><img src="images/banner/b2.svg" alt="banner2"><div class="yuan-slide-text"><h2>品牌盛典</h2><p>大牌正品，低至 5 折</p></div></div>
+      <div class="yuan-slide"><img src="images/banner/b3.svg" alt="banner3"><div class="yuan-slide-text"><h2>限时特惠</h2><p>每日 10 点，秒杀爆款</p></div></div>
+      <div class="yuan-dots"></div>
+    </div>
+  </div>
+
+  <!-- canvas 粒子背景横幅（动画 1：canvas + requestAnimationFrame） -->
+  <div class="yuan-particles-banner">
+    <canvas id="yuan-particles-canvas" class="yuan-canvas-bg"></canvas>
+    <div class="yuan-pb-text">
+      <h3>优选商城 · 品质生活由此开启</h3>
+      <p>21 款精选好物 · 8 大品类 · 正品保障 · 极速配送</p>
+    </div>
+  </div>
+
+  <!-- 推荐商品 tab 切换（JS 效果：tab 选项卡） -->
+  <div class="yuan-section" style="margin-top:20px">
+    <div class="yuan-tabs" id="yuan-tabs"></div>
+    <div id="yuan-tab-panels"></div>
+  </div>
+</main>
+
+<div id="yuan-footer"></div>
+<script src="js/yuan_common.js"></script>
+<script>
+/* 首页逻辑 */
+(function () {
+  // 渲染左侧分类
+  function yuanRenderCate() {
+    yuan.yuan_get('/api/category/list').then(function (list) {
+      const html = (list || []).map(function (c) {
+        return '<li data-id="' + c.id + '">' + c.name + '<span class="yuan-cate-count">' + (c.product_count || 0) + '件</span></li>';
+      }).join('');
+      document.getElementById('yuan-cate-panel').innerHTML = html;
+      document.querySelectorAll('#yuan-cate-panel li').forEach(function (li) {
+        li.addEventListener('click', function () { location.href = 'list.html?category_id=' + li.dataset.id; });
+      });
+    }).catch(function () {});
+  }
+
+  // 渲染 tab（分类），切换加载商品
+  function yuanRenderTabs() {
+    yuan.yuan_get('/api/category/list').then(function (list) {
+      const tabs = document.getElementById('yuan-tabs');
+      const panels = document.getElementById('yuan-tab-panels');
+      const first = list[0];
+      tabs.innerHTML = list.map(function (c, i) {
+        return '<div class="yuan-tab' + (i === 0 ? ' yuan-tab-active' : '') + '" data-id="' + c.id + '">' + c.name + '</div>';
+      }).join('');
+      panels.innerHTML = list.map(function (c, i) {
+        return '<div class="yuan-tab-panel' + (i === 0 ? ' yuan-tab-active' : '') + '" data-id="' + c.id + '"><div class="yuan-card-grid" id="yuan-grid-' + c.id + '"></div></div>';
+      }).join('');
+      document.querySelectorAll('.yuan-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          document.querySelectorAll('.yuan-tab').forEach(function (x) { x.classList.remove('yuan-tab-active'); });
+          document.querySelectorAll('.yuan-tab-panel').forEach(function (x) { x.classList.remove('yuan-tab-active'); });
+          t.classList.add('yuan-tab-active');
+          document.querySelector('.yuan-tab-panel[data-id="' + t.dataset.id + '"]').classList.add('yuan-tab-active');
+          yuanLoadProducts(t.dataset.id, 'yuan-grid-' + t.dataset.id);
+        });
+      });
+      yuanLoadProducts(first.id, 'yuan-grid-' + first.id);
+    }).catch(function () {});
+  }
+
+  function yuanLoadProducts(cid, gridId) {
+    const grid = document.getElementById(gridId);
+    if (!grid || grid.dataset.loaded) return;
+    yuan.yuan_get('/api/product/list?category_id=' + cid + '&size=10').then(function (data) {
+      grid.innerHTML = (data.list || []).map(yuanCardHtml).join('') || '<div class="yuan-empty">暂无商品</div>';
+      grid.dataset.loaded = '1';
+    }).catch(function () {});
+  }
+
+  function yuanCardHtml(p) {
+    return '<div class="yuan-product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
+      '<div class="yuan-card-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<div class="yuan-card-body"><div class="yuan-card-name yuan-text-ellipsis" title="' + p.name + '">' + p.name + '</div>' +
+      '<div class="yuan-card-bottom"><span class="yuan-price yuan-card-price">' + Number(p.price).toFixed(2) + '</span>' +
+      '<span class="yuan-card-sales">已售' + p.sales + '</span></div></div></div>';
+  }
+
+  yuanRenderCate();
+  yuanRenderTabs();
+  // 动画：轮播图（自动播放 + 点击指示点）
+  yuan.yuan_carousel(document.getElementById('yuan-carousel'));
+  // 动画：canvas 粒子背景
+  setTimeout(function () { yuan.yuan_particles('yuan-particles-canvas', 'rgba(255,255,255,0.7)'); }, 100);
+})();
+</script>
+</body>
+</html>

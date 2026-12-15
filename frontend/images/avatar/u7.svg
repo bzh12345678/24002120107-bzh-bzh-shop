@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+    <defs><linearGradient id="agu7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#667eea"/><stop offset="1" stop-color="#764ba2"/></linearGradient></defs>
+    <rect width="400" height="400" fill="url(#agu7)"/>
+    <circle cx="200" cy="170" r="70" fill="#ffffff" opacity="0.9"/>
+    <path d="M80 360 Q200 250 320 360 Z" fill="#ffffff" opacity="0.9"/>
+    <text x="200" y="215" font-size="60" fill="#764ba2" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-weight="bold">孙</text>
+  </svg>
