@@ -8,69 +8,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>商品列表 - 优选商城</title>
-<link rel="stylesheet" href="css/yuan.css">
+<link rel="stylesheet" href="css/bzh.css">
 <style>
-  .yuan-list-layout { display: flex; gap: 18px; margin-top: 16px; }
-  .yuan-list-side { width: 200px; flex-shrink: 0; }
-  .yuan-list-side .yuan-cate-item { padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--yuan-border); transition: all .25s; font-weight: 500; color: var(--yuan-text); }
-  .yuan-list-side .yuan-cate-item:hover { color: var(--yuan-primary); padding-left: 22px; }
-  .yuan-list-side .yuan-cate-item.yuan-cate-active { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; border-radius: 0 6px 6px 0; }
-  .yuan-list-main { flex: 1; }
-  .yuan-sort-bar { background: var(--yuan-panel); padding: 12px 16px; border-radius: 12px; display: flex; gap: 8px; align-items: center; margin-bottom: 18px; box-shadow: var(--yuan-shadow); }
-  .yuan-sort-bar span { color: var(--yuan-text-3); margin-right: 8px; font-size: 13px; }
-  .yuan-sort-item { padding: 7px 18px; border-radius: 8px; cursor: pointer; transition: all .25s; font-weight: 500; font-size: 14px; color: var(--yuan-text-2); }
-  .yuan-sort-item:hover { color: var(--yuan-primary); background: rgba(230,192,104,.1); }
-  .yuan-sort-item.yuan-sort-active { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; }
-  .yuan-list-title { font-size: 15px; margin-bottom: 14px; color: var(--yuan-text-2); font-weight: 400; }
-  .yuan-list-title b { color: var(--yuan-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bzh_list-layout { display: flex; gap: 18px; margin-top: 16px; }
+  .bzh_list-side { width: 200px; flex-shrink: 0; }
+  .bzh_list-side .bzh_cate-item { padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--bzh_border); transition: all .25s; font-weight: 500; color: var(--bzh_text); }
+  .bzh_list-side .bzh_cate-item:hover { color: var(--bzh_primary); padding-left: 22px; }
+  .bzh_list-side .bzh_cate-item.bzh_cate-active { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; border-radius: 0 6px 6px 0; }
+  .bzh_list-main { flex: 1; }
+  .bzh_sort-bar { background: var(--bzh_panel); padding: 12px 16px; border-radius: 12px; display: flex; gap: 8px; align-items: center; margin-bottom: 18px; box-shadow: var(--bzh_shadow); }
+  .bzh_sort-bar span { color: var(--bzh_text-3); margin-right: 8px; font-size: 13px; }
+  .bzh_sort-item { padding: 7px 18px; border-radius: 8px; cursor: pointer; transition: all .25s; font-weight: 500; font-size: 14px; color: var(--bzh_text-2); }
+  .bzh_sort-item:hover { color: var(--bzh_primary); background: rgba(230,192,104,.1); }
+  .bzh_sort-item.bzh_sort-active { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; }
+  .bzh_list-title { font-size: 15px; margin-bottom: 14px; color: var(--bzh_text-2); font-weight: 400; }
+  .bzh_list-title b { color: var(--bzh_primary); font-weight: 700; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-<div id="yuan-topbar"></div>
-<div id="yuan-header"></div>
-<div id="yuan-nav"></div>
+<div id="bzh_topbar"></div>
+<div id="bzh_header"></div>
+<div id="bzh_nav"></div>
 
-<main class="yuan-container">
-  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><span id="yuan-crumb">全部商品</span></div>
-  <div class="yuan-list-layout">
-    <aside class="yuan-list-side">
-      <div class="yuan-section" style="padding:0">
-        <div style="padding:12px 16px;border-bottom:1px solid var(--yuan-border);font-weight:600;color:var(--yuan-text)">全部分类</div>
-        <ul id="yuan-cate-list"></ul>
+<main class="bzh_container">
+  <div class="bzh_breadcrumb"><a href="index.html">首页</a><span>/</span><span id="bzh_crumb">全部商品</span></div>
+  <div class="bzh_list-layout">
+    <aside class="bzh_list-side">
+      <div class="bzh_section" style="padding:0">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--bzh_border);font-weight:600;color:var(--bzh_text)">全部分类</div>
+        <ul id="bzh_cate-list"></ul>
       </div>
     </aside>
-    <div class="yuan-list-main">
-      <div class="yuan-list-title" id="yuan-list-title">共 <b>0</b> 件商品</div>
-      <div class="yuan-sort-bar">
+    <div class="bzh_list-main">
+      <div class="bzh_list-title" id="bzh_list-title">共 <b>0</b> 件商品</div>
+      <div class="bzh_sort-bar">
         <span>排序：</span>
-        <div class="yuan-sort-item yuan-sort-active" data-sort="">综合</div>
-        <div class="yuan-sort-item" data-sort="sales">销量</div>
-        <div class="yuan-sort-item" data-sort="price_asc">价格 ↑</div>
-        <div class="yuan-sort-item" data-sort="price_desc">价格 ↓</div>
-        <div class="yuan-sort-item" data-sort="newest">新品</div>
+        <div class="bzh_sort-item bzh_sort-active" data-sort="">综合</div>
+        <div class="bzh_sort-item" data-sort="sales">销量</div>
+        <div class="bzh_sort-item" data-sort="price_asc">价格 ↑</div>
+        <div class="bzh_sort-item" data-sort="price_desc">价格 ↓</div>
+        <div class="bzh_sort-item" data-sort="newest">新品</div>
       </div>
-      <div class="yuan-card-grid" id="yuan-grid"></div>
-      <div class="yuan-pagination" id="yuan-pagination"></div>
+      <div class="bzh_card-grid" id="bzh_grid"></div>
+      <div class="bzh_pagination" id="bzh_pagination"></div>
     </div>
   </div>
 </main>
 
-<div id="yuan-footer"></div>
-<script src="js/yuan_common.js"></script>
+<div id="bzh_footer"></div>
+<script src="js/bzh_common.js"></script>
 <script>
 (function () {
-  const yuan_cid = yuan.yuan_getParam('category_id') || '';
-  let yuan_page = parseInt(yuan.yuan_getParam('page')) || 1;
-  let yuan_sort = yuan.yuan_getParam('sort') || '';
+  const bzh_cid = bzh_shop.bzh_getParam('category_id') || '';
+  let bzh_page = parseInt(bzh_shop.bzh_getParam('page')) || 1;
+  let bzh_sort = bzh_shop.bzh_getParam('sort') || '';
 
-  function yuanRenderCate() {
-    yuan.yuan_get('/api/category/list').then(function (list) {
-      let html = '<li class="yuan-cate-item' + (!yuan_cid ? ' yuan-cate-active' : '') + '" data-id="">全部商品</li>';
+  function bzh_renderCate() {
+    bzh_shop.bzh_get('/api/category/list').then(function (list) {
+      let html = '<li class="bzh_cate-item' + (!bzh_cid ? ' bzh_cate-active' : '') + '" data-id="">全部商品</li>';
       html += (list || []).map(function (c) {
-        return '<li class="yuan-cate-item' + (String(c.id) === String(yuan_cid) ? ' yuan-cate-active' : '') + '" data-id="' + c.id + '">' + c.name + '</li>';
+        return '<li class="bzh_cate-item' + (String(c.id) === String(bzh_cid) ? ' bzh_cate-active' : '') + '" data-id="' + c.id + '">' + c.name + '</li>';
       }).join('');
-      document.getElementById('yuan-cate-list').innerHTML = html;
-      document.querySelectorAll('#yuan-cate-list .yuan-cate-item').forEach(function (li) {
+      document.getElementById('bzh_cate-list').innerHTML = html;
+      document.querySelectorAll('#bzh_cate-list .bzh_cate-item').forEach(function (li) {
         li.addEventListener('click', function () {
           location.href = 'list.html?category_id=' + li.dataset.id;
         });
@@ -78,60 +78,60 @@
     }).catch(function () {});
   }
 
-  function yuanCardHtml(p) {
-    return '<div class="yuan-product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
-      '<div class="yuan-card-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
-      '<div class="yuan-card-body"><div class="yuan-card-name" title="' + p.name + '">' + p.name + '</div>' +
-      '<div class="yuan-card-bottom"><span class="yuan-price yuan-card-price">' + Number(p.price).toFixed(2) + '</span>' +
-      '<span class="yuan-card-sales">已售' + p.sales + '</span></div></div></div>';
+  function bzh_cardHtml(p) {
+    return '<div class="bzh_product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
+      '<div class="bzh_card-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<div class="bzh_card-body"><div class="bzh_card-name" title="' + p.name + '">' + p.name + '</div>' +
+      '<div class="bzh_card-bottom"><span class="bzh_price bzh_card-price">' + Number(p.price).toFixed(2) + '</span>' +
+      '<span class="bzh_card-sales">已售' + p.sales + '</span></div></div></div>';
   }
 
-  function yuanLoad() {
-    let url = '/api/product/list?page=' + yuan_page + '&size=15';
-    if (yuan_cid) url += '&category_id=' + yuan_cid;
-    if (yuan_sort) url += '&sort=' + yuan_sort;
-    yuan.yuan_get(url).then(function (data) {
-      document.querySelector('#yuan-list-title b').textContent = data.total;
-      const grid = document.getElementById('yuan-grid');
-      grid.innerHTML = (data.list || []).map(yuanCardHtml).join('') || '<div class="yuan-empty">暂无商品</div>';
-      document.getElementById('yuan-crumb').textContent = (data.list && data.list[0] && data.list[0].category_name) || '全部商品';
-      yuanRenderPagination(data.total);
+  function bzh_load() {
+    let url = '/api/product/list?page=' + bzh_page + '&size=15';
+    if (bzh_cid) url += '&category_id=' + bzh_cid;
+    if (bzh_sort) url += '&sort=' + bzh_sort;
+    bzh_shop.bzh_get(url).then(function (data) {
+      document.querySelector('#bzh_list-title b').textContent = data.total;
+      const grid = document.getElementById('bzh_grid');
+      grid.innerHTML = (data.list || []).map(bzh_cardHtml).join('') || '<div class="bzh_empty">暂无商品</div>';
+      document.getElementById('bzh_crumb').textContent = (data.list && data.list[0] && data.list[0].category_name) || '全部商品';
+      bzh_renderPagination(data.total);
     }).catch(function () {
-      document.getElementById('yuan-grid').innerHTML = '<div class="yuan-empty">加载失败</div>';
+      document.getElementById('bzh_grid').innerHTML = '<div class="bzh_empty">加载失败</div>';
     });
   }
 
-  function yuanRenderPagination(total) {
+  function bzh_renderPagination(total) {
     const size = 15;
     const pages = Math.max(1, Math.ceil(total / size));
-    let html = '<button' + (yuan_page <= 1 ? ' disabled' : '') + ' onclick="yuanGoPage(' + (yuan_page - 1) + ')">上一页</button>';
+    let html = '<button' + (bzh_page <= 1 ? ' disabled' : '') + ' onclick="bzh_goPage(' + (bzh_page - 1) + ')">上一页</button>';
     for (let i = 1; i <= pages; i++) {
-      if (i === 1 || i === pages || Math.abs(i - yuan_page) <= 2) {
-        html += '<button class="' + (i === yuan_page ? 'yuan-page-active' : '') + '" onclick="yuanGoPage(' + i + ')">' + i + '</button>';
-      } else if (Math.abs(i - yuan_page) === 3) { html += '<span>...</span>'; }
+      if (i === 1 || i === pages || Math.abs(i - bzh_page) <= 2) {
+        html += '<button class="' + (i === bzh_page ? 'bzh_page-active' : '') + '" onclick="bzh_goPage(' + i + ')">' + i + '</button>';
+      } else if (Math.abs(i - bzh_page) === 3) { html += '<span>...</span>'; }
     }
-    html += '<button' + (yuan_page >= pages ? ' disabled' : '') + ' onclick="yuanGoPage(' + (yuan_page + 1) + ')">下一页</button>';
-    document.getElementById('yuan-pagination').innerHTML = html;
+    html += '<button' + (bzh_page >= pages ? ' disabled' : '') + ' onclick="bzh_goPage(' + (bzh_page + 1) + ')">下一页</button>';
+    document.getElementById('bzh_pagination').innerHTML = html;
   }
-  window.yuanGoPage = function (p) {
-    yuan_page = p;
+  window.bzh_goPage = function (p) {
+    bzh_page = p;
     let url = 'list.html?page=' + p;
-    if (yuan_cid) url += '&category_id=' + yuan_cid;
-    if (yuan_sort) url += '&sort=' + yuan_sort;
+    if (bzh_cid) url += '&category_id=' + bzh_cid;
+    if (bzh_sort) url += '&sort=' + bzh_sort;
     location.href = url;
   };
 
-  document.querySelectorAll('.yuan-sort-item').forEach(function (s) {
-    s.classList.toggle('yuan-sort-active', s.dataset.sort === yuan_sort);
+  document.querySelectorAll('.bzh_sort-item').forEach(function (s) {
+    s.classList.toggle('bzh_sort-active', s.dataset.sort === bzh_sort);
     s.addEventListener('click', function () {
       let url = 'list.html?sort=' + s.dataset.sort;
-      if (yuan_cid) url += '&category_id=' + yuan_cid;
+      if (bzh_cid) url += '&category_id=' + bzh_cid;
       location.href = url;
     });
   });
 
-  yuanRenderCate();
-  yuanLoad();
+  bzh_renderCate();
+  bzh_load();
 })();
 </script>
 </body>

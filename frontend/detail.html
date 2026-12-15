@@ -8,147 +8,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>商品详情 - 优选商城</title>
-<link rel="stylesheet" href="css/yuan.css">
+<link rel="stylesheet" href="css/bzh.css">
 <style>
-  .yuan-detail-layout { display: flex; gap: 24px; margin-top: 16px; }
-  .yuan-detail-img { width: 420px; flex-shrink: 0; background: var(--yuan-panel); border-radius: 12px; padding: 16px; box-shadow: var(--yuan-shadow); }
-  .yuan-detail-img img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: #fff; }
-  .yuan-detail-info { flex: 1; background: var(--yuan-panel); border-radius: 12px; padding: 28px; box-shadow: var(--yuan-shadow); }
-  .yuan-detail-info h1 { font-size: 24px; font-weight: 600; color: var(--yuan-text); margin-bottom: 14px; line-height: 1.45; letter-spacing: .3px; }
-  .yuan-price-box { background: linear-gradient(90deg, rgba(230,192,104,.12), transparent); padding: 20px 22px; border-radius: 10px; margin: 16px 0; }
-  .yuan-detail-price { font-size: 34px; color: var(--yuan-primary); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
-  .yuan-detail-price::before { content: "¥"; font-size: .6em; font-weight: 600; margin-right: 2px; }
-  .yuan-detail-original { color: var(--yuan-text-3); text-decoration: line-through; margin-left: 12px; font-size: 14px; }
-  .yuan-detail-meta { display: flex; gap: 28px; margin: 18px 0; color: var(--yuan-text-2); font-size: 13px; flex-wrap: wrap; }
-  .yuan-detail-actions { display: flex; gap: 14px; margin-top: 24px; }
-  .yuan-detail-actions .yuan-btn { padding: 13px 36px; font-size: 16px; font-weight: 600; letter-spacing: 1px; border-radius: 10px; }
-  .yuan-qty { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--yuan-text-2); }
-  .yuan-qty button { width: 34px; height: 34px; border: 1px solid var(--yuan-border); background: var(--yuan-panel-2); color: var(--yuan-text); border-radius: 8px; font-size: 16px; transition: all .2s; }
-  .yuan-qty button:hover { border-color: var(--yuan-primary); color: var(--yuan-primary); }
-  .yuan-qty input { width: 54px; height: 34px; text-align: center; border: 1px solid var(--yuan-border); background: var(--yuan-panel-2); color: var(--yuan-text); border-radius: 8px; font-weight: 500; }
-  .yuan-detail-tabs { margin-top: 24px; background: var(--yuan-panel); border-radius: 12px; box-shadow: var(--yuan-shadow); }
-  .yuan-dtabs { display: flex; border-bottom: 2px solid var(--yuan-border); }
-  .yuan-dtab { padding: 15px 28px; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--yuan-text-2); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .25s; }
-  .yuan-dtab.yuan-dtab-active { color: var(--yuan-primary); border-bottom-color: var(--yuan-primary); font-weight: 600; }
-  .yuan-dpanel { padding: 26px; display: none; animation: yuan-fade-in .4s ease; }
-  .yuan-dpanel.yuan-dpanel-active { display: block; }
-  .yuan-related { margin-top: 20px; }
-  .yuan-comment-item { padding: 16px 0; border-bottom: 1px solid var(--yuan-border); display: flex; gap: 14px; }
-  .yuan-comment-item img { width: 42px; height: 42px; border-radius: 50%; }
-  .yuan-comment-body { flex: 1; line-height: 1.7; color: var(--yuan-text); }
-  .yuan-comment-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--yuan-text-3); margin-bottom: 6px; }
-  .yuan-comment-head span:first-child { font-weight: 500; color: var(--yuan-text-2); }
-  .yuan-stars { color: var(--yuan-gold); letter-spacing: 2px; }
+  .bzh_detail-layout { display: flex; gap: 24px; margin-top: 16px; }
+  .bzh_detail-img { width: 420px; flex-shrink: 0; background: var(--bzh_panel); border-radius: 12px; padding: 16px; box-shadow: var(--bzh_shadow); }
+  .bzh_detail-img img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: #fff; }
+  .bzh_detail-info { flex: 1; background: var(--bzh_panel); border-radius: 12px; padding: 28px; box-shadow: var(--bzh_shadow); }
+  .bzh_detail-info h1 { font-size: 24px; font-weight: 600; color: var(--bzh_text); margin-bottom: 14px; line-height: 1.45; letter-spacing: .3px; }
+  .bzh_price-box { background: linear-gradient(90deg, rgba(230,192,104,.12), transparent); padding: 20px 22px; border-radius: 10px; margin: 16px 0; }
+  .bzh_detail-price { font-size: 34px; color: var(--bzh_primary); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+  .bzh_detail-price::before { content: "¥"; font-size: .6em; font-weight: 600; margin-right: 2px; }
+  .bzh_detail-original { color: var(--bzh_text-3); text-decoration: line-through; margin-left: 12px; font-size: 14px; }
+  .bzh_detail-meta { display: flex; gap: 28px; margin: 18px 0; color: var(--bzh_text-2); font-size: 13px; flex-wrap: wrap; }
+  .bzh_detail-actions { display: flex; gap: 14px; margin-top: 24px; }
+  .bzh_detail-actions .bzh_btn { padding: 13px 36px; font-size: 16px; font-weight: 600; letter-spacing: 1px; border-radius: 10px; }
+  .bzh_qty { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--bzh_text-2); }
+  .bzh_qty button { width: 34px; height: 34px; border: 1px solid var(--bzh_border); background: var(--bzh_panel-2); color: var(--bzh_text); border-radius: 8px; font-size: 16px; transition: all .2s; }
+  .bzh_qty button:hover { border-color: var(--bzh_primary); color: var(--bzh_primary); }
+  .bzh_qty input { width: 54px; height: 34px; text-align: center; border: 1px solid var(--bzh_border); background: var(--bzh_panel-2); color: var(--bzh_text); border-radius: 8px; font-weight: 500; }
+  .bzh_detail-tabs { margin-top: 24px; background: var(--bzh_panel); border-radius: 12px; box-shadow: var(--bzh_shadow); }
+  .bzh_dtabs { display: flex; border-bottom: 2px solid var(--bzh_border); }
+  .bzh_dtab { padding: 15px 28px; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--bzh_text-2); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .25s; }
+  .bzh_dtab.bzh_dtab-active { color: var(--bzh_primary); border-bottom-color: var(--bzh_primary); font-weight: 600; }
+  .bzh_dpanel { padding: 26px; display: none; animation: bzh_fade-in .4s ease; }
+  .bzh_dpanel.bzh_dpanel-active { display: block; }
+  .bzh_related { margin-top: 20px; }
+  .bzh_comment-item { padding: 16px 0; border-bottom: 1px solid var(--bzh_border); display: flex; gap: 14px; }
+  .bzh_comment-item img { width: 42px; height: 42px; border-radius: 50%; }
+  .bzh_comment-body { flex: 1; line-height: 1.7; color: var(--bzh_text); }
+  .bzh_comment-head { display: flex; justify-content: space-between; font-size: 13px; color: var(--bzh_text-3); margin-bottom: 6px; }
+  .bzh_comment-head span:first-child { font-weight: 500; color: var(--bzh_text-2); }
+  .bzh_stars { color: var(--bzh_gold); letter-spacing: 2px; }
 </style>
 </head>
 <body>
-<div id="yuan-topbar"></div>
-<div id="yuan-header"></div>
-<div id="yuan-nav"></div>
+<div id="bzh_topbar"></div>
+<div id="bzh_header"></div>
+<div id="bzh_nav"></div>
 
-<main class="yuan-container">
-  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><a href="list.html">全部商品</a><span>/</span><span id="yuan-crumb">详情</span></div>
-  <div id="yuan-detail-body"></div>
-  <div class="yuan-detail-tabs">
-    <div class="yuan-dtabs">
-      <div class="yuan-dtab yuan-dtab-active" data-tab="desc">商品详情</div>
-      <div class="yuan-dtab" data-tab="comment">商品评价 <span id="yuan-comment-count">(0)</span></div>
+<main class="bzh_container">
+  <div class="bzh_breadcrumb"><a href="index.html">首页</a><span>/</span><a href="list.html">全部商品</a><span>/</span><span id="bzh_crumb">详情</span></div>
+  <div id="bzh_detail-body"></div>
+  <div class="bzh_detail-tabs">
+    <div class="bzh_dtabs">
+      <div class="bzh_dtab bzh_dtab-active" data-tab="desc">商品详情</div>
+      <div class="bzh_dtab" data-tab="comment">商品评价 <span id="bzh_comment-count">(0)</span></div>
     </div>
-    <div class="yuan-dpanel yuan-dpanel-active" id="yuan-panel-desc"></div>
-    <div class="yuan-dpanel" id="yuan-panel-comment"></div>
+    <div class="bzh_dpanel bzh_dpanel-active" id="bzh_panel-desc"></div>
+    <div class="bzh_dpanel" id="bzh_panel-comment"></div>
   </div>
-  <div class="yuan-related">
-    <div class="yuan-section"><div class="yuan-section-title">相关推荐</div><div class="yuan-card-grid" id="yuan-related"></div></div>
+  <div class="bzh_related">
+    <div class="bzh_section"><div class="bzh_section-title">相关推荐</div><div class="bzh_card-grid" id="bzh_related"></div></div>
   </div>
 </main>
 
-<div id="yuan-footer"></div>
-<script src="js/yuan_common.js"></script>
+<div id="bzh_footer"></div>
+<script src="js/bzh_common.js"></script>
 <script>
 (function () {
-  const yuan_id = yuan.yuan_getParam('id');
-  let yuan_product = null;
-  let yuan_qty = 1;
+  const bzh_id = bzh_shop.bzh_getParam('id');
+  let bzh_product = null;
+  let bzh_qty = 1;
 
-  function yuanStars(r) { let s = ''; for (let i = 0; i < 5; i++) s += '<span' + (i < r ? '' : ' style="opacity:.3"') + '>★</span>'; return s; }
+  function bzh_stars(r) { let s = ''; for (let i = 0; i < 5; i++) s += '<span' + (i < r ? '' : ' style="opacity:.3"') + '>★</span>'; return s; }
 
-  function yuanRender(p) {
-    yuan_product = p;
-    document.getElementById('yuan-crumb').textContent = p.name;
+  function bzh_render(p) {
+    bzh_product = p;
+    document.getElementById('bzh_crumb').textContent = p.name;
     document.title = p.name + ' - 优选商城';
-    document.getElementById('yuan-detail-body').innerHTML =
-      '<div class="yuan-detail-layout">' +
-      '<div class="yuan-detail-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
-      '<div class="yuan-detail-info">' +
+    document.getElementById('bzh_detail-body').innerHTML =
+      '<div class="bzh_detail-layout">' +
+      '<div class="bzh_detail-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<div class="bzh_detail-info">' +
       '<h1>' + p.name + '</h1>' +
-      '<div class="yuan-price-box"><span class="yuan-detail-price">' + Number(p.price).toFixed(2) + '</span>' +
-      '<span class="yuan-detail-original">¥' + Number(p.original_price || p.price).toFixed(2) + '</span></div>' +
-      '<div class="yuan-detail-meta"><span>分类：' + (p.category_name || '-') + '</span><span>销量：' + p.sales + '</span><span>库存：' + p.stock + '</span><span>编号：' + p.id + '</span></div>' +
-      '<div class="yuan-qty">数量：<button onclick="yuanChangeQty(-1)">-</button><input id="yuan-qty-input" value="1" readonly><button onclick="yuanChangeQty(1)">+</button></div>' +
-      '<div class="yuan-detail-actions"><button class="yuan-btn" onclick="yuanAddCart()">加入购物车</button>' +
-      '<button class="yuan-btn yuan-btn-outline" onclick="yuanBuyNow()">立即购买</button></div>' +
+      '<div class="bzh_price-box"><span class="bzh_detail-price">' + Number(p.price).toFixed(2) + '</span>' +
+      '<span class="bzh_detail-original">¥' + Number(p.original_price || p.price).toFixed(2) + '</span></div>' +
+      '<div class="bzh_detail-meta"><span>分类：' + (p.category_name || '-') + '</span><span>销量：' + p.sales + '</span><span>库存：' + p.stock + '</span><span>编号：' + p.id + '</span></div>' +
+      '<div class="bzh_qty">数量：<button onclick="bzh_changeQty(-1)">-</button><input id="bzh_qty-input" value="1" readonly><button onclick="bzh_changeQty(1)">+</button></div>' +
+      '<div class="bzh_detail-actions"><button class="bzh_btn" onclick="bzh_addCart()">加入购物车</button>' +
+      '<button class="bzh_btn bzh_btn-outline" onclick="bzh_buyNow()">立即购买</button></div>' +
       '</div></div>';
-    document.getElementById('yuan-panel-desc').innerHTML = '<p style="font-size:15px;line-height:2;color:var(--yuan-text-2)">' + (p.description || '暂无详情描述') + '</p>';
+    document.getElementById('bzh_panel-desc').innerHTML = '<p style="font-size:15px;line-height:2;color:var(--bzh_text-2)">' + (p.description || '暂无详情描述') + '</p>';
   }
 
-  window.yuanChangeQty = function (d) {
-    yuan_qty = Math.max(1, yuan_qty + d);
-    document.getElementById('yuan-qty-input').value = yuan_qty;
+  window.bzh_changeQty = function (d) {
+    bzh_qty = Math.max(1, bzh_qty + d);
+    document.getElementById('bzh_qty-input').value = bzh_qty;
   };
-  window.yuanAddCart = function () {
-    if (!yuan_product) return;
-    yuan.yuan_cartAdd(yuan_product, yuan_qty);
-    alert('已加入购物车，共 ' + yuan_yuanQtyTotal() + ' 件');
+  window.bzh_addCart = function () {
+    if (!bzh_product) return;
+    bzh_shop.bzh_cartAdd(bzh_product, bzh_qty);
+    alert('已加入购物车，共 ' + bzh_qtyTotal() + ' 件');
   };
-  function yuan_yuanQtyTotal() { return yuan.yuan_cartCount(); }
-  window.yuanBuyNow = function () {
-    if (!yuan.yuan_isLogin()) { alert('请先登录'); location.href = 'login.html'; return; }
-    yuan.yuan_post('/api/order/create', { product_id: yuan_product.id, quantity: yuan_qty, address: '默认地址' }).then(function () {
+  function bzh_qtyTotal() { return bzh_shop.bzh_cartCount(); }
+  window.bzh_buyNow = function () {
+    if (!bzh_shop.bzh_isLogin()) { alert('请先登录'); location.href = 'login.html'; return; }
+    bzh_shop.bzh_post('/api/order/create', { product_id: bzh_product.id, quantity: bzh_qty, address: '默认地址' }).then(function () {
       alert('下单成功！可在个人中心查看订单');
       location.href = 'profile.html';
     }).catch(function (r) { alert(r.msg || '下单失败'); });
   };
 
-  function yuanLoadComments() {
-    yuan.yuan_get('/api/comment/list?product_id=' + yuan_id).then(function (list) {
-      document.getElementById('yuan-comment-count').textContent = '(' + (list || []).length + ')';
-      const panel = document.getElementById('yuan-panel-comment');
-      if (!list || list.length === 0) { panel.innerHTML = '<div class="yuan-empty">暂无评价</div>'; return; }
+  function bzh_loadComments() {
+    bzh_shop.bzh_get('/api/comment/list?product_id=' + bzh_id).then(function (list) {
+      document.getElementById('bzh_comment-count').textContent = '(' + (list || []).length + ')';
+      const panel = document.getElementById('bzh_panel-comment');
+      if (!list || list.length === 0) { panel.innerHTML = '<div class="bzh_empty">暂无评价</div>'; return; }
       panel.innerHTML = list.map(function (c) {
-        return '<div class="yuan-comment-item"><img src="' + (c.avatar || '/images/avatar/u3.svg') + '" alt=""><div class="yuan-comment-body">' +
-          '<div class="yuan-comment-head"><span>' + (c.nickname || '匿名用户') + '</span><span class="yuan-stars">' + yuanStars(c.rating) + '</span></div>' +
-          '<div>' + c.content + '</div><div style="font-size:12px;color:var(--yuan-text-3);margin-top:6px">' + yuan.yuan_formatDate(c.created_at) + '</div></div></div>';
+        return '<div class="bzh_comment-item"><img src="' + (c.avatar || '/images/avatar/u3.svg') + '" alt=""><div class="bzh_comment-body">' +
+          '<div class="bzh_comment-head"><span>' + (c.nickname || '匿名用户') + '</span><span class="bzh_stars">' + bzh_stars(c.rating) + '</span></div>' +
+          '<div>' + c.content + '</div><div style="font-size:12px;color:var(--bzh_text-3);margin-top:6px">' + bzh_shop.bzh_formatDate(c.created_at) + '</div></div></div>';
       }).join('');
     }).catch(function () {});
   }
 
-  function yuanLoadRelated() {
-    yuan.yuan_get('/api/product/list?category_id=' + (yuan_product && yuan_product.category_id) + '&size=5').then(function (data) {
-      document.getElementById('yuan-related').innerHTML = (data.list || []).filter(function (x) { return x.id != yuan_id; }).slice(0, 5).map(yuanCard).join('');
+  function bzh_loadRelated() {
+    bzh_shop.bzh_get('/api/product/list?category_id=' + (bzh_product && bzh_product.category_id) + '&size=5').then(function (data) {
+      document.getElementById('bzh_related').innerHTML = (data.list || []).filter(function (x) { return x.id != bzh_id; }).slice(0, 5).map(bzh_card).join('');
     }).catch(function () {});
   }
-  function yuanCard(p) {
-    return '<div class="yuan-product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
-      '<div class="yuan-card-img"><img src="' + p.image + '" alt=""></div><div class="yuan-card-body">' +
-      '<div class="yuan-card-name yuan-text-ellipsis">' + p.name + '</div>' +
-      '<div class="yuan-card-bottom"><span class="yuan-price">' + Number(p.price).toFixed(2) + '</span></div></div></div>';
+  function bzh_card(p) {
+    return '<div class="bzh_product-card" onclick="location.href=\'detail.html?id=' + p.id + '\'">' +
+      '<div class="bzh_card-img"><img src="' + p.image + '" alt=""></div><div class="bzh_card-body">' +
+      '<div class="bzh_card-name bzh_text-ellipsis">' + p.name + '</div>' +
+      '<div class="bzh_card-bottom"><span class="bzh_price">' + Number(p.price).toFixed(2) + '</span></div></div></div>';
   }
 
   // tab 切换
-  document.querySelectorAll('.yuan-dtab').forEach(function (t) {
+  document.querySelectorAll('.bzh_dtab').forEach(function (t) {
     t.addEventListener('click', function () {
-      document.querySelectorAll('.yuan-dtab').forEach(function (x) { x.classList.remove('yuan-dtab-active'); });
-      document.querySelectorAll('.yuan-dpanel').forEach(function (x) { x.classList.remove('yuan-dpanel-active'); });
-      t.classList.add('yuan-dtab-active');
-      document.getElementById('yuan-panel-' + t.dataset.tab).classList.add('yuan-dpanel-active');
+      document.querySelectorAll('.bzh_dtab').forEach(function (x) { x.classList.remove('bzh_dtab-active'); });
+      document.querySelectorAll('.bzh_dpanel').forEach(function (x) { x.classList.remove('bzh_dpanel-active'); });
+      t.classList.add('bzh_dtab-active');
+      document.getElementById('bzh_panel-' + t.dataset.tab).classList.add('bzh_dpanel-active');
     });
   });
 
-  if (!yuan_id) { document.getElementById('yuan-detail-body').innerHTML = '<div class="yuan-empty">缺少商品 id</div>'; return; }
-  yuan.yuan_get('/api/product/detail?id=' + yuan_id).then(function (p) {
-    yuanRender(p); yuanLoadComments(); yuanLoadRelated();
+  if (!bzh_id) { document.getElementById('bzh_detail-body').innerHTML = '<div class="bzh_empty">缺少商品 id</div>'; return; }
+  bzh_shop.bzh_get('/api/product/detail?id=' + bzh_id).then(function (p) {
+    bzh_render(p); bzh_loadComments(); bzh_loadRelated();
   }).catch(function (r) {
-    document.getElementById('yuan-detail-body').innerHTML = '<div class="yuan-empty">' + (r.msg || '商品不存在') + '</div>';
+    document.getElementById('bzh_detail-body').innerHTML = '<div class="bzh_empty">' + (r.msg || '商品不存在') + '</div>';
   });
 })();
 </script>

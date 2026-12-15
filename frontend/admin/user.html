@@ -8,75 +8,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>用户管理 - 优选商城后台</title>
-<link rel="stylesheet" href="../css/yuan.css">
-<link rel="stylesheet" href="css/yuan_admin.css">
+<link rel="stylesheet" href="../css/bzh.css">
+<link rel="stylesheet" href="css/bzh_admin.css">
 </head>
-<body class="yuan-admin-body">
-<div id="yuan-admin-header"></div>
-<div class="yuan-admin-layout">
-  <div id="yuan-admin-side"></div>
-  <div class="yuan-admin-main">
-    <div class="yuan-admin-card">
+<body class="bzh_admin-body">
+<div id="bzh_admin-header"></div>
+<div class="bzh_admin-layout">
+  <div id="bzh_admin-side"></div>
+  <div class="bzh_admin-main">
+    <div class="bzh_admin-card">
       <h3>用户管理</h3>
-      <div class="yuan-admin-toolbar">
-        <input type="text" id="yuan-kw" placeholder="搜索用户名/昵称">
-        <button class="yuan-btn" onclick="yuanLoad(1)">搜索</button>
-        <button class="yuan-btn" onclick="yuanOpen()">+ 新增用户</button>
+      <div class="bzh_admin-toolbar">
+        <input type="text" id="bzh_kw" placeholder="搜索用户名/昵称">
+        <button class="bzh_btn" onclick="bzh_load(1)">搜索</button>
+        <button class="bzh_btn" onclick="bzh_open()">+ 新增用户</button>
       </div>
-      <table class="yuan-admin-table">
+      <table class="bzh_admin-table">
         <thead><tr><th>ID</th><th>头像</th><th>用户名</th><th>昵称</th><th>手机号</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
-        <tbody id="yuan-tbody"></tbody>
+        <tbody id="bzh_tbody"></tbody>
       </table>
-      <div id="yuan-page"></div>
+      <div id="bzh_page"></div>
     </div>
   </div>
 </div>
 
-<div class="yuan-admin-modal" id="yuan-modal">
-  <div class="yuan-modal-box">
-    <div class="yuan-modal-head"><span id="yuan-modal-title">新增用户</span><span class="yuan-close" onclick="yuanClose()">×</span></div>
-    <div class="yuan-modal-body">
-      <div class="yuan-form-item"><label>用户名 *</label><input type="text" id="f-username"></div>
-      <div class="yuan-form-item"><label>密码 <span id="f-pwd-tip" style="color:var(--yuan-text-3)"></span></label><input type="text" id="f-password"></div>
-      <div class="yuan-form-item" style="display:flex;gap:10px"><div style="flex:1"><label>昵称</label><input type="text" id="f-nickname"></div><div style="flex:1"><label>角色</label><select id="f-role"><option value="user">普通用户</option><option value="admin">管理员</option></select></div></div>
-      <div class="yuan-form-item" style="display:flex;gap:10px"><div style="flex:1"><label>手机号</label><input type="text" id="f-phone"></div><div style="flex:1"><label>邮箱</label><input type="text" id="f-email"></div></div>
+<div class="bzh_admin-modal" id="bzh_modal">
+  <div class="bzh_modal-box">
+    <div class="bzh_modal-head"><span id="bzh_modal-title">新增用户</span><span class="bzh_close" onclick="bzh_close()">×</span></div>
+    <div class="bzh_modal-body">
+      <div class="bzh_form-item"><label>用户名 *</label><input type="text" id="f-username"></div>
+      <div class="bzh_form-item"><label>密码 <span id="f-pwd-tip" style="color:var(--bzh_text-3)"></span></label><input type="text" id="f-password"></div>
+      <div class="bzh_form-item" style="display:flex;gap:10px"><div style="flex:1"><label>昵称</label><input type="text" id="f-nickname"></div><div style="flex:1"><label>角色</label><select id="f-role"><option value="user">普通用户</option><option value="admin">管理员</option></select></div></div>
+      <div class="bzh_form-item" style="display:flex;gap:10px"><div style="flex:1"><label>手机号</label><input type="text" id="f-phone"></div><div style="flex:1"><label>邮箱</label><input type="text" id="f-email"></div></div>
     </div>
-    <div class="yuan-modal-foot"><button class="yuan-btn-outline yuan-btn" onclick="yuanClose()">取消</button> <button class="yuan-btn" onclick="yuanSave()">保存</button></div>
+    <div class="bzh_modal-foot"><button class="bzh_btn-outline bzh_btn" onclick="bzh_close()">取消</button> <button class="bzh_btn" onclick="bzh_save()">保存</button></div>
   </div>
 </div>
 
-<script src="../js/yuan_common.js"></script>
-<script src="js/yuan_admin.js"></script>
+<script src="../js/bzh_common.js"></script>
+<script src="js/bzh_admin.js"></script>
 <script>
 (function () {
-  let yuan_page = 1, yuan_kw = '', yuan_editId = null;
-  function yuanVal(id) { return document.getElementById(id).value.trim(); }
-  window.yuanLoad = function (p) {
-    yuan_page = p || 1; yuan_kw = yuanVal('yuan-kw');
-    yuan.yuan_get('/api/admin/user/list?page=' + yuan_page + '&size=10&kw=' + encodeURIComponent(yuan_kw)).then(function (data) {
-      document.getElementById('yuan-tbody').innerHTML = (data.list || []).map(function (u) {
+  let bzh_page = 1, bzh_kw = '', bzh_editId = null;
+  function bzh_val(id) { return document.getElementById(id).value.trim(); }
+  window.bzh_load = function (p) {
+    bzh_page = p || 1; bzh_kw = bzh_val('bzh_kw');
+    bzh_shop.bzh_get('/api/admin/user/list?page=' + bzh_page + '&size=10&kw=' + encodeURIComponent(bzh_kw)).then(function (data) {
+      document.getElementById('bzh_tbody').innerHTML = (data.list || []).map(function (u) {
         return '<tr><td>' + u.id + '</td><td><img src="' + (u.avatar || '/images/avatar/u3.svg') + '" alt=""></td>' +
           '<td>' + u.username + '</td><td>' + (u.nickname || '') + '</td><td>' + (u.phone || '') + '</td><td>' + (u.email || '') + '</td>' +
-          '<td>' + (u.role === 'admin' ? '<span class="yuan-tag yuan-tag-red">管理员</span>' : '<span class="yuan-tag yuan-tag-green">普通用户</span>') + '</td>' +
-          '<td>' + yuan.yuan_formatDate(u.created_at) + '</td>' +
-          '<td class="yuan-op"><a onclick="yuanEdit(' + u.id + ')">编辑</a><a onclick="yuanDel(' + u.id + ')">删除</a></td></tr>';
-      }).join('') || '<tr><td colspan="9" class="yuan-empty">暂无数据</td></tr>';
-      document.getElementById('yuan-page').innerHTML = yuanAdminPagination(data.total, yuan_page, 10, 'yuanLoad');
+          '<td>' + (u.role === 'admin' ? '<span class="bzh_tag bzh_tag-red">管理员</span>' : '<span class="bzh_tag bzh_tag-green">普通用户</span>') + '</td>' +
+          '<td>' + bzh_shop.bzh_formatDate(u.created_at) + '</td>' +
+          '<td class="bzh_op"><a onclick="bzh_edit(' + u.id + ')">编辑</a><a onclick="bzh_del(' + u.id + ')">删除</a></td></tr>';
+      }).join('') || '<tr><td colspan="9" class="bzh_empty">暂无数据</td></tr>';
+      document.getElementById('bzh_page').innerHTML = bzh_adminPagination(data.total, bzh_page, 10, 'bzh_load');
     }).catch(function () {});
   };
-  window.yuanOpen = function () {
-    yuan_editId = null; document.getElementById('yuan-modal-title').textContent = '新增用户';
+  window.bzh_open = function () {
+    bzh_editId = null; document.getElementById('bzh_modal-title').textContent = '新增用户';
     document.getElementById('f-pwd-tip').textContent = '*';
     ['f-username', 'f-password', 'f-nickname', 'f-phone', 'f-email'].forEach(function (id) { document.getElementById(id).value = ''; });
     document.getElementById('f-role').value = 'user';
-    document.getElementById('yuan-modal').classList.add('yuan-show');
+    document.getElementById('bzh_modal').classList.add('bzh_show');
   };
-  window.yuanClose = function () { document.getElementById('yuan-modal').classList.remove('yuan-show'); };
-  window.yuanEdit = function (id) {
-    yuan.yuan_get('/api/admin/user/list?size=100').then(function (data) {
+  window.bzh_close = function () { document.getElementById('bzh_modal').classList.remove('bzh_show'); };
+  window.bzh_edit = function (id) {
+    bzh_shop.bzh_get('/api/admin/user/list?size=100').then(function (data) {
       const u = (data.list || []).find(function (x) { return x.id === id; });
       if (!u) return;
-      yuan_editId = id; document.getElementById('yuan-modal-title').textContent = '编辑用户';
+      bzh_editId = id; document.getElementById('bzh_modal-title').textContent = '编辑用户';
       document.getElementById('f-pwd-tip').textContent = '（留空则不修改）';
       document.getElementById('f-username').value = u.username;
       document.getElementById('f-password').value = '';
@@ -84,23 +84,23 @@
       document.getElementById('f-phone').value = u.phone || '';
       document.getElementById('f-email').value = u.email || '';
       document.getElementById('f-role').value = u.role;
-      document.getElementById('yuan-modal').classList.add('yuan-show');
+      document.getElementById('bzh_modal').classList.add('bzh_show');
     });
   };
-  window.yuanSave = function () {
-    const username = yuanVal('f-username'), password = document.getElementById('f-password').value;
+  window.bzh_save = function () {
+    const username = bzh_val('f-username'), password = document.getElementById('f-password').value;
     if (!username) { alert('用户名必填'); return; }
-    if (!yuan_editId && !password) { alert('密码必填'); return; }
-    const payload = { username: username, password: password, nickname: yuanVal('f-nickname'), phone: yuanVal('f-phone'), email: yuanVal('f-email'), role: document.getElementById('f-role').value };
-    const req = yuan_editId ? yuan.yuan_put('/api/admin/user/update', Object.assign({ id: yuan_editId }, payload)) : yuan.yuan_post('/api/admin/user/add', payload);
-    req.then(function () { alert('保存成功'); yuanClose(); yuanLoad(yuan_page); }).catch(function (r) { alert(r.msg || '保存失败'); });
+    if (!bzh_editId && !password) { alert('密码必填'); return; }
+    const payload = { username: username, password: password, nickname: bzh_val('f-nickname'), phone: bzh_val('f-phone'), email: bzh_val('f-email'), role: document.getElementById('f-role').value };
+    const req = bzh_editId ? bzh_shop.bzh_put('/api/admin/user/update', Object.assign({ id: bzh_editId }, payload)) : bzh_shop.bzh_post('/api/admin/user/add', payload);
+    req.then(function () { alert('保存成功'); bzh_close(); bzh_load(bzh_page); }).catch(function (r) { alert(r.msg || '保存失败'); });
   };
-  window.yuanDel = function (id) {
+  window.bzh_del = function (id) {
     if (!confirm('确定删除该用户？')) return;
-    yuan.yuan_del('/api/admin/user/delete', { id: id }).then(function () { yuanLoad(yuan_page); }).catch(function (r) { alert(r.msg || '删除失败'); });
+    bzh_shop.bzh_del('/api/admin/user/delete', { id: id }).then(function () { bzh_load(bzh_page); }).catch(function (r) { alert(r.msg || '删除失败'); });
   };
-  document.getElementById('yuan-kw').addEventListener('keydown', function (e) { if (e.key === 'Enter') yuanLoad(1); });
-  yuanLoad(1);
+  document.getElementById('bzh_kw').addEventListener('keydown', function (e) { if (e.key === 'Enter') bzh_load(1); });
+  bzh_load(1);
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 {
-  "name": "yuan-shop-backend",
+  "name": "bzh_shop-backend",
   "version": "1.0.0",
   "description": "优选商城后端 - Node.js + Express + MySQL",
   "main": "app.js",

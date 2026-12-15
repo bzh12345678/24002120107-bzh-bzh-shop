@@ -3,10 +3,10 @@
  * 商品控制器：前台列表、详情、搜索
  */
 const pool = require('../config/db');
-const { yuanSuccess, yuanFail } = require('../utils/response');
+const { bzh_success, bzh_fail } = require('../utils/response');
 
 // 商品列表（分页 + 分类筛选 + 排序）
-async function yuanList(req, res) {
+async function bzh_list(req, res) {
   const page = parseInt(req.query.page) || 1;
   const size = parseInt(req.query.size) || 12;
   const category_id = req.query.category_id;
@@ -24,40 +24,40 @@ async function yuanList(req, res) {
   else if (sort === 'newest') orderBy = 'p.created_at DESC';
 
   try {
-    const [countRows] = await pool.query(`SELECT COUNT(*) AS total FROM yuan_product p ${where}`, params);
+    const [countRows] = await pool.query(`SELECT COUNT(*) AS total FROM bzh_product p ${where}`, params);
     const [list] = await pool.query(
-      `SELECT p.*, c.name AS category_name FROM yuan_product p
-       LEFT JOIN yuan_category c ON p.category_id = c.id
+      `SELECT p.*, c.name AS category_name FROM bzh_product p
+       LEFT JOIN bzh_category c ON p.category_id = c.id
        ${where} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
       [...params, size, offset]
     );
-    yuanSuccess(res, { total: countRows[0].total, list, page, size });
+    bzh_success(res, { total: countRows[0].total, list, page, size });
   } catch (e) {
     console.error(e);
-    yuanFail(res, '获取商品列表失败');
+    bzh_fail(res, '获取商品列表失败');
   }
 }
 
 // 商品详情
-async function yuanDetail(req, res) {
+async function bzh_detail(req, res) {
   const id = req.query.id;
-  if (!id) return yuanFail(res, '缺少商品 id');
+  if (!id) return bzh_fail(res, '缺少商品 id');
   try {
     const [rows] = await pool.query(
-      `SELECT p.*, c.name AS category_name FROM yuan_product p
-       LEFT JOIN yuan_category c ON p.category_id = c.id WHERE p.id = ?`,
+      `SELECT p.*, c.name AS category_name FROM bzh_product p
+       LEFT JOIN bzh_category c ON p.category_id = c.id WHERE p.id = ?`,
       [id]
     );
-    if (rows.length === 0) return yuanFail(res, '商品不存在', 404);
-    yuanSuccess(res, rows[0]);
+    if (rows.length === 0) return bzh_fail(res, '商品不存在', 404);
+    bzh_success(res, rows[0]);
   } catch (e) {
     console.error(e);
-    yuanFail(res, '获取商品详情失败');
+    bzh_fail(res, '获取商品详情失败');
   }
 }
 
 // 商品搜索（关键词模糊）
-async function yuanSearch(req, res) {
+async function bzh_search(req, res) {
   const kw = req.query.kw || '';
   const page = parseInt(req.query.page) || 1;
   const size = parseInt(req.query.size) || 12;
@@ -65,20 +65,20 @@ async function yuanSearch(req, res) {
 
   try {
     const [countRows] = await pool.query(
-      'SELECT COUNT(*) AS total FROM yuan_product WHERE status = 1 AND name LIKE ?',
+      'SELECT COUNT(*) AS total FROM bzh_product WHERE status = 1 AND name LIKE ?',
       [`%${kw}%`]
     );
     const [list] = await pool.query(
-      `SELECT p.*, c.name AS category_name FROM yuan_product p
-       LEFT JOIN yuan_category c ON p.category_id = c.id
+      `SELECT p.*, c.name AS category_name FROM bzh_product p
+       LEFT JOIN bzh_category c ON p.category_id = c.id
        WHERE p.status = 1 AND p.name LIKE ? ORDER BY p.sales DESC LIMIT ? OFFSET ?`,
       [`%${kw}%`, size, offset]
     );
-    yuanSuccess(res, { total: countRows[0].total, list, page, size, kw });
+    bzh_success(res, { total: countRows[0].total, list, page, size, kw });
   } catch (e) {
     console.error(e);
-    yuanFail(res, '搜索失败');
+    bzh_fail(res, '搜索失败');
   }
 }
 
-module.exports = { yuanList, yuanDetail, yuanSearch };
+module.exports = { bzh_list, bzh_detail, bzh_search };

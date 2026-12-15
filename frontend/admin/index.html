@@ -8,28 +8,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>仪表盘 - 优选商城后台</title>
-<link rel="stylesheet" href="../css/yuan.css">
-<link rel="stylesheet" href="css/yuan_admin.css">
+<link rel="stylesheet" href="../css/bzh.css">
+<link rel="stylesheet" href="css/bzh_admin.css">
 </head>
-<body class="yuan-admin-body">
-<div id="yuan-admin-header"></div>
-<div class="yuan-admin-layout">
-  <div id="yuan-admin-side"></div>
-  <div class="yuan-admin-main">
-    <div class="yuan-stat-grid" id="yuan-stat-grid"></div>
-    <div class="yuan-charts-row">
-      <div class="yuan-chart"><div class="yuan-chart-title">各分类商品销量</div><div id="yuan-chart-category" class="yuan-chart-box"></div></div>
-      <div class="yuan-chart"><div class="yuan-chart-title">近 7 天订单趋势</div><div id="yuan-chart-trend" class="yuan-chart-box"></div></div>
+<body class="bzh_admin-body">
+<div id="bzh_admin-header"></div>
+<div class="bzh_admin-layout">
+  <div id="bzh_admin-side"></div>
+  <div class="bzh_admin-main">
+    <div class="bzh_stat-grid" id="bzh_stat-grid"></div>
+    <div class="bzh_charts-row">
+      <div class="bzh_chart"><div class="bzh_chart-title">各分类商品销量</div><div id="bzh_chart-category" class="bzh_chart-box"></div></div>
+      <div class="bzh_chart"><div class="bzh_chart-title">近 7 天订单趋势</div><div id="bzh_chart-trend" class="bzh_chart-box"></div></div>
     </div>
-    <div class="yuan-charts-row" style="margin-top:16px">
-      <div class="yuan-chart"><div class="yuan-chart-title">订单状态分布</div><div id="yuan-chart-status" class="yuan-chart-box"></div></div>
-      <div class="yuan-chart"><div class="yuan-chart-title">平台概览</div><div id="yuan-chart-overview" class="yuan-chart-box"></div></div>
+    <div class="bzh_charts-row" style="margin-top:16px">
+      <div class="bzh_chart"><div class="bzh_chart-title">订单状态分布</div><div id="bzh_chart-status" class="bzh_chart-box"></div></div>
+      <div class="bzh_chart"><div class="bzh_chart-title">平台概览</div><div id="bzh_chart-overview" class="bzh_chart-box"></div></div>
     </div>
   </div>
 </div>
-<script src="../js/yuan_common.js"></script>
+<script src="../js/bzh_common.js"></script>
 <script src="../js/echarts.min.js"></script>
-<script src="js/yuan_admin.js"></script>
+<script src="js/bzh_admin.js"></script>
 <script>
 (function () {
   // 黑金主题 ECharts 公共配置：坐标轴/标签/提示框浅色，主色金
@@ -38,7 +38,7 @@
   const LEG = { bottom: 0, textStyle: { color: '#a9a9b3' } };
   const PIE_COLORS = ['#e6c068', '#f0d089', '#c9a24b', '#8a7a4a', '#5c5470'];
 
-  yuan.yuan_get('/api/admin/stat/overview').then(function (d) {
+  bzh_shop.bzh_get('/api/admin/stat/overview').then(function (d) {
     // 统计卡片
     const cards = [
       { label: '用户总数', num: d.user_count },
@@ -46,12 +46,12 @@
       { label: '订单总数', num: d.order_count },
       { label: '评论总数', num: d.comment_count }
     ];
-    document.getElementById('yuan-stat-grid').innerHTML = cards.map(function (c) {
-      return '<div class="yuan-stat-card"><div class="yuan-stat-num">' + c.num + '</div><div class="yuan-stat-label">' + c.label + '</div></div>';
+    document.getElementById('bzh_stat-grid').innerHTML = cards.map(function (c) {
+      return '<div class="bzh_stat-card"><div class="bzh_stat-num">' + c.num + '</div><div class="bzh_stat-label">' + c.label + '</div></div>';
     }).join('');
 
     // 各分类销量柱状图
-    const c1 = echarts.init(document.getElementById('yuan-chart-category'));
+    const c1 = echarts.init(document.getElementById('bzh_chart-category'));
     c1.setOption({
       tooltip: Object.assign({ trigger: 'axis' }, TT),
       grid: { left: 40, right: 20, top: 30, bottom: 40 },
@@ -61,7 +61,7 @@
     });
 
     // 近7天订单趋势折线图
-    const c2 = echarts.init(document.getElementById('yuan-chart-trend'));
+    const c2 = echarts.init(document.getElementById('bzh_chart-trend'));
     c2.setOption({
       tooltip: Object.assign({ trigger: 'axis' }, TT),
       grid: { left: 40, right: 20, top: 30, bottom: 40 },
@@ -71,7 +71,7 @@
     });
 
     // 订单状态饼图
-    const c3 = echarts.init(document.getElementById('yuan-chart-status'));
+    const c3 = echarts.init(document.getElementById('bzh_chart-status'));
     const statusMap = { pending: '待付款', paid: '待发货', shipped: '待收货', done: '已完成' };
     c3.setOption({
       tooltip: Object.assign({ trigger: 'item' }, TT),
@@ -82,7 +82,7 @@
     });
 
     // 概览环形图
-    const c4 = echarts.init(document.getElementById('yuan-chart-overview'));
+    const c4 = echarts.init(document.getElementById('bzh_chart-overview'));
     c4.setOption({
       tooltip: Object.assign({ trigger: 'item' }, TT),
       legend: LEG,
@@ -95,7 +95,7 @@
 
     window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); c4.resize(); });
   }).catch(function (r) {
-    document.querySelector('.yuan-admin-main').innerHTML += '<div class="yuan-empty">数据加载失败：' + (r.msg || '') + '</div>';
+    document.querySelector('.bzh_admin-main').innerHTML += '<div class="bzh_empty">数据加载失败：' + (r.msg || '') + '</div>';
   });
 })();
 </script>

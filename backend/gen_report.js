@@ -78,12 +78,12 @@ function buildTree(dir, prefix = '', ignore = new Set(['node_modules', '.git', '
   });
   return out;
 }
-const treeText = 'yuan_shop/\n' + buildTree(ROOT);
+const treeText = 'bzh_shop/\n' + buildTree(ROOT);
 
 let gitLog = '';
 try { gitLog = execSync('git log --pretty=format:"%h  %s"', { cwd: ROOT, encoding: 'utf8' }); } catch (e) { gitLog = '(无 git 记录)'; }
 
-const promptMd = fs.readFileSync(path.join(ROOT, 'yuanlei_prompt.md'), 'utf8').slice(0, 1600);
+const promptMd = fs.readFileSync(path.join(ROOT, 'bzh_prompt.md'), 'utf8').slice(0, 1600);
 
 /* ---------- 报告内容 ---------- */
 const children = [];
@@ -156,29 +156,29 @@ children.push(new Paragraph({ children: [new PageBreak()] }));
 children.push(h2('2.2 其他佐证截图与材料'));
 
 children.push(h3('2.2.1 项目目录结构'));
-children.push(p(t('项目采用前后端分离结构，前端静态资源由后端 Express 托管；命名规范统一使用 yuan_ 前缀；禁止提交 node_modules 与 .env（已在 .gitignore 中排除）。目录结构如下：')));
+children.push(p(t('项目采用前后端分离结构，前端静态资源由后端 Express 托管；命名规范统一使用 bzh_ 前缀；禁止提交 node_modules 与 .env（已在 .gitignore 中排除）。目录结构如下：')));
 children.push(...codeBlock(treeText));
 
-children.push(h3('2.2.2 提示词记录文件（yuanlei_prompt.md）'));
-children.push(p(t('开发过程中所有向大模型下达的关键提示词均记录在根目录 yuanlei_prompt.md，仅追加不覆盖，共 13 条（≥10 条，满足要求）。节选如下：')));
+children.push(h3('2.2.2 提示词记录文件（bzh_prompt.md）'));
+children.push(p(t('开发过程中所有向大模型下达的关键提示词均记录在根目录 bzh_prompt.md，仅追加不覆盖，共 13 条（≥10 条，满足要求）。节选如下：')));
 children.push(...codeBlock(promptMd));
 
 children.push(h3('2.2.3 数据库记录与数据文件'));
-children.push(p(t('数据库 yuan_shop 共 5 张表：yuan_user（8 条用户）、yuan_category（8 个分类）、yuan_product（21 件商品）、yuan_order（8 个订单）、yuan_comment（8 条评论）。建库脚本 backend/yuan_database.sql 可直接 source 执行，文档见 backend/yuan_database.md。用户密码使用 bcrypt 加密存储（示例哈希：$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S 对应明文 123456）。')));
+children.push(p(t('数据库 bzh_shop 共 5 张表：bzh_user（8 条用户）、bzh_category（8 个分类）、bzh_product（21 件商品）、bzh_order（8 个订单）、bzh_comment（8 条评论）。建库脚本 backend/bzh_database.sql 可直接 source 执行，文档见 backend/bzh_database.md。用户密码使用 bcrypt 加密存储（示例哈希：$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S 对应明文 123456）。')));
 children.push(...codeBlock(
 `-- 表结构概览
-yuan_user(id, username, password, phone, email, role, avatar, created_at)
-yuan_category(id, name, icon, sort, created_at)
-yuan_product(id, category_id, name, price, stock, image, description, sales, created_at)
-yuan_order(id, user_id, total, status, items, created_at)
-yuan_comment(id, product_id, user_id, content, rating, created_at)
+bzh_user(id, username, password, phone, email, role, avatar, created_at)
+bzh_category(id, name, icon, sort, created_at)
+bzh_product(id, category_id, name, price, stock, image, description, sales, created_at)
+bzh_order(id, user_id, total, status, items, created_at)
+bzh_comment(id, product_id, user_id, content, rating, created_at)
 
 -- 测试数据量
-SELECT 'user' t, COUNT(*) c FROM yuan_user UNION ALL
-SELECT 'category', COUNT(*) FROM yuan_category UNION ALL
-SELECT 'product', COUNT(*) FROM yuan_product UNION ALL
-SELECT 'order', COUNT(*) FROM yuan_order UNION ALL
-SELECT 'comment', COUNT(*) FROM yuan_comment;
+SELECT 'user' t, COUNT(*) c FROM bzh_user UNION ALL
+SELECT 'category', COUNT(*) FROM bzh_category UNION ALL
+SELECT 'product', COUNT(*) FROM bzh_product UNION ALL
+SELECT 'order', COUNT(*) FROM bzh_order UNION ALL
+SELECT 'comment', COUNT(*) FROM bzh_comment;
 -- 结果：8 / 8 / 21 / 8 / 8`));
 
 children.push(h3('2.2.4 接口测试'));
@@ -213,7 +213,7 @@ git branch -M main
 git push -u origin main`));
 
 children.push(h3('2.2.7 AI 工具使用过程'));
-children.push(p(t('全程使用 Trae IDE 内置大模型辅助开发：从需求拆解、数据库设计、后端接口编写、前端页面与交互实现、ECharts 图表、AI 客服对接，到联调测试与报告生成，均通过自然语言提示词驱动；关键提示词沉淀于 yuanlei_prompt.md，实现“提问—生成—验证—修正”的闭环。')));
+children.push(p(t('全程使用 Trae IDE 内置大模型辅助开发：从需求拆解、数据库设计、后端接口编写、前端页面与交互实现、ECharts 图表、AI 客服对接，到联调测试与报告生成，均通过自然语言提示词驱动；关键提示词沉淀于 bzh_prompt.md，实现“提问—生成—验证—修正”的闭环。')));
 
 children.push(new Paragraph({ children: [new PageBreak()] }));
 
@@ -225,7 +225,7 @@ children.push(p(t('1. 需求与设计：向模型描述实验要求与评分标�
 children.push(p(t('2. 编码实现：按模块（后端路由/控制器/中间件、前端页面/公共脚本/动画）分批下达提示词，模型生成代码后人工审查与联调。')));
 children.push(p(t('3. 调试与修复：将报错信息与异常行为反馈给模型，由模型定位原因并给出修复方案，验证通过后保留。')));
 children.push(p(t('4. 文档与报告：依据实验报告模板，自动汇总截图、接口示例、提交记录生成 docx 报告。')));
-children.push(p(t('所有提示词记录于 yuanlei_prompt.md，确保过程可追溯。')));
+children.push(p(t('所有提示词记录于 bzh_prompt.md，确保过程可追溯。')));
 
 children.push(h2('3.2 项目总结'));
 children.push(p(t('本项目完成了一个仿京东风格的电商 PC 端站点——优选商城，覆盖前台 9 个页面与后台 4 个管理页面，实现了 6 个 JavaScript 交互效果与 3 处动画，前后端通过 RESTful 接口联调，数据统一存于 MySQL，并接入 ECharts 数据可视化与 AI 智能客服。对照实验指导书 20 项评分标准，关键达标情况如下：')));
@@ -240,7 +240,7 @@ JS 效果 ≥6             ：实际 6 个（轮播/tab/滚动/本地存储/校�
 仪表盘图表数据来自接口   ：/api/admin/stat/overview           达标
 LLM 调用 ≥1 项          ：AI 智能客服 /api/ai/chat           达标
 图片/字体/图表全部本地   ：SVG 素材 + 本地 echarts.min.js，无 CDN   达标
-命名 yuan_ 前缀         ：CSS/JS/表名统一                   达标
+命名 bzh_ 前缀         ：CSS/JS/表名统一                   达标
 根目录 AGENTS.md        ：已创建                           达标
 文件头含姓名/学号/时间   ：所有源码均含                     达标
 提示词 ≥10 条           ：13 条                            达标

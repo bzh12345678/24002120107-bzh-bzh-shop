@@ -8,101 +8,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>个人中心 - 优选商城</title>
-<link rel="stylesheet" href="css/yuan.css">
+<link rel="stylesheet" href="css/bzh.css">
 <style>
-  .yuan-profile-layout { display: flex; gap: 16px; margin-top: 16px; }
-  .yuan-profile-side { width: 220px; flex-shrink: 0; }
-  .yuan-profile-card { background: var(--yuan-panel); border-radius: var(--yuan-radius); padding: 20px; text-align: center; box-shadow: var(--yuan-shadow); margin-bottom: 16px; }
-  .yuan-profile-card img { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 10px; }
-  .yuan-profile-card h3 { font-size: 17px; color: var(--yuan-text); }
-  .yuan-profile-card .yuan-role { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 10px; font-size: 12px; background: rgba(230,192,104,.15); color: var(--yuan-primary); }
-  .yuan-menu li { padding: 12px 18px; cursor: pointer; border-radius: 4px; transition: all .2s; color: var(--yuan-text-2); }
-  .yuan-menu li:hover, .yuan-menu li.yuan-menu-active { background: rgba(230,192,104,.12); color: var(--yuan-primary); }
-  .yuan-profile-main { flex: 1; }
-  .yuan-pmenu { display: none; }
-  .yuan-pmenu.yuan-pmenu-active { display: block; animation: yuan-fade-in .4s ease; }
-  .yuan-info-row { display: flex; padding: 12px 0; border-bottom: 1px solid var(--yuan-border); }
-  .yuan-info-row b { width: 100px; color: var(--yuan-text-3); font-weight: normal; }
-  .yuan-order-item { background: var(--yuan-panel-2); border-radius: 6px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-  .yuan-order-no { font-weight: bold; }
-  .yuan-order-status { padding: 3px 10px; border-radius: 10px; font-size: 12px; background: rgba(80,200,120,.15); color: #7bd88f; }
+  .bzh_profile-layout { display: flex; gap: 16px; margin-top: 16px; }
+  .bzh_profile-side { width: 220px; flex-shrink: 0; }
+  .bzh_profile-card { background: var(--bzh_panel); border-radius: var(--bzh_radius); padding: 20px; text-align: center; box-shadow: var(--bzh_shadow); margin-bottom: 16px; }
+  .bzh_profile-card img { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 10px; }
+  .bzh_profile-card h3 { font-size: 17px; color: var(--bzh_text); }
+  .bzh_profile-card .bzh_role { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 10px; font-size: 12px; background: rgba(230,192,104,.15); color: var(--bzh_primary); }
+  .bzh_menu li { padding: 12px 18px; cursor: pointer; border-radius: 4px; transition: all .2s; color: var(--bzh_text-2); }
+  .bzh_menu li:hover, .bzh_menu li.bzh_menu-active { background: rgba(230,192,104,.12); color: var(--bzh_primary); }
+  .bzh_profile-main { flex: 1; }
+  .bzh_pmenu { display: none; }
+  .bzh_pmenu.bzh_pmenu-active { display: block; animation: bzh_fade-in .4s ease; }
+  .bzh_info-row { display: flex; padding: 12px 0; border-bottom: 1px solid var(--bzh_border); }
+  .bzh_info-row b { width: 100px; color: var(--bzh_text-3); font-weight: normal; }
+  .bzh_order-item { background: var(--bzh_panel-2); border-radius: 6px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .bzh_order-no { font-weight: bold; }
+  .bzh_order-status { padding: 3px 10px; border-radius: 10px; font-size: 12px; background: rgba(80,200,120,.15); color: #7bd88f; }
 </style>
 </head>
 <body>
-<div id="yuan-topbar"></div>
-<div id="yuan-header"></div>
-<div id="yuan-nav"></div>
+<div id="bzh_topbar"></div>
+<div id="bzh_header"></div>
+<div id="bzh_nav"></div>
 
-<main class="yuan-container">
-  <div class="yuan-breadcrumb"><a href="index.html">首页</a><span>/</span><span>个人中心</span></div>
-  <div class="yuan-profile-layout">
-    <aside class="yuan-profile-side">
-      <div class="yuan-profile-card">
-        <img id="yuan-avatar" src="/images/avatar/bzh.svg" alt="">
-        <h3 id="yuan-nickname">加载中...</h3>
-        <span class="yuan-role" id="yuan-role">普通会员</span>
+<main class="bzh_container">
+  <div class="bzh_breadcrumb"><a href="index.html">首页</a><span>/</span><span>个人中心</span></div>
+  <div class="bzh_profile-layout">
+    <aside class="bzh_profile-side">
+      <div class="bzh_profile-card">
+        <img id="bzh_avatar" src="/images/avatar/bzh.svg" alt="">
+        <h3 id="bzh_nickname">加载中...</h3>
+        <span class="bzh_role" id="bzh_role">普通会员</span>
       </div>
-      <div class="yuan-section" style="padding:8px 0">
-        <ul class="yuan-menu">
-          <li class="yuan-menu-active" data-menu="info">个人信息</li>
+      <div class="bzh_section" style="padding:8px 0">
+        <ul class="bzh_menu">
+          <li class="bzh_menu-active" data-menu="info">个人信息</li>
           <li data-menu="order">我的订单</li>
-          <li id="yuan-logout-btn" style="color:var(--yuan-primary)">退出登录</li>
+          <li id="bzh_logout-btn" style="color:var(--bzh_primary)">退出登录</li>
         </ul>
       </div>
     </aside>
-    <div class="yuan-profile-main">
-      <div class="yuan-section yuan-pmenu yuan-pmenu-active" id="yuan-menu-info"></div>
-      <div class="yuan-section yuan-pmenu" id="yuan-menu-order"></div>
+    <div class="bzh_profile-main">
+      <div class="bzh_section bzh_pmenu bzh_pmenu-active" id="bzh_menu-info"></div>
+      <div class="bzh_section bzh_pmenu" id="bzh_menu-order"></div>
     </div>
   </div>
 </main>
 
-<div id="yuan-footer"></div>
-<script src="js/yuan_common.js"></script>
+<div id="bzh_footer"></div>
+<script src="js/bzh_common.js"></script>
 <script>
 (function () {
   // 登录拦截：未登录跳转登录页
-  if (!yuan.yuan_isLogin()) { alert('请先登录'); location.href = 'login.html?redirect=profile.html'; return; }
+  if (!bzh_shop.bzh_isLogin()) { alert('请先登录'); location.href = 'login.html?redirect=profile.html'; return; }
 
-  function yuanLoadInfo() {
-    yuan.yuan_get('/api/user/info').then(function (u) {
-      document.getElementById('yuan-nickname').textContent = u.nickname;
-      document.getElementById('yuan-avatar').src = u.avatar || '/images/avatar/bzh.svg';
-      document.getElementById('yuan-role').textContent = u.role === 'admin' ? '管理员' : '普通会员';
-      document.getElementById('yuan-menu-info').innerHTML =
-        '<div class="yuan-section-title">个人信息</div>' +
-        '<div class="yuan-info-row"><b>用户名</b><span>' + u.username + '</span></div>' +
-        '<div class="yuan-info-row"><b>昵称</b><span>' + u.nickname + '</span></div>' +
-        '<div class="yuan-info-row"><b>手机号</b><span>' + (u.phone || '未填写') + '</span></div>' +
-        '<div class="yuan-info-row"><b>邮箱</b><span>' + (u.email || '未填写') + '</span></div>' +
-        '<div class="yuan-info-row"><b>注册时间</b><span>' + yuan.yuan_formatDate(u.created_at) + '</span></div>';
+  function bzh_loadInfo() {
+    bzh_shop.bzh_get('/api/user/info').then(function (u) {
+      document.getElementById('bzh_nickname').textContent = u.nickname;
+      document.getElementById('bzh_avatar').src = u.avatar || '/images/avatar/bzh.svg';
+      document.getElementById('bzh_role').textContent = u.role === 'admin' ? '管理员' : '普通会员';
+      document.getElementById('bzh_menu-info').innerHTML =
+        '<div class="bzh_section-title">个人信息</div>' +
+        '<div class="bzh_info-row"><b>用户名</b><span>' + u.username + '</span></div>' +
+        '<div class="bzh_info-row"><b>昵称</b><span>' + u.nickname + '</span></div>' +
+        '<div class="bzh_info-row"><b>手机号</b><span>' + (u.phone || '未填写') + '</span></div>' +
+        '<div class="bzh_info-row"><b>邮箱</b><span>' + (u.email || '未填写') + '</span></div>' +
+        '<div class="bzh_info-row"><b>注册时间</b><span>' + bzh_shop.bzh_formatDate(u.created_at) + '</span></div>';
     }).catch(function () {});
   }
-  function yuanLoadOrders() {
-    yuan.yuan_get('/api/order/list').then(function (data) {
+  function bzh_loadOrders() {
+    bzh_shop.bzh_get('/api/order/list').then(function (data) {
       const map = { pending: '待付款', paid: '待发货', shipped: '待收货', done: '已完成' };
       const list = (data.list || []).map(function (o) {
-        return '<div class="yuan-order-item"><div><div class="yuan-order-no">订单号：' + o.order_no + '</div>' +
-          '<div style="font-size:12px;color:var(--yuan-text-3);margin-top:4px">' + yuan.yuan_formatDate(o.created_at) + ' · ' + (o.address || '') + '</div></div>' +
-          '<div style="text-align:right"><div class="yuan-price" style="font-size:18px">' + Number(o.total_amount).toFixed(2) + '</div>' +
-          '<span class="yuan-order-status">' + (map[o.status] || o.status) + '</span></div></div>';
+        return '<div class="bzh_order-item"><div><div class="bzh_order-no">订单号：' + o.order_no + '</div>' +
+          '<div style="font-size:12px;color:var(--bzh_text-3);margin-top:4px">' + bzh_shop.bzh_formatDate(o.created_at) + ' · ' + (o.address || '') + '</div></div>' +
+          '<div style="text-align:right"><div class="bzh_price" style="font-size:18px">' + Number(o.total_amount).toFixed(2) + '</div>' +
+          '<span class="bzh_order-status">' + (map[o.status] || o.status) + '</span></div></div>';
       }).join('');
-      document.getElementById('yuan-menu-order').innerHTML = '<div class="yuan-section-title">我的订单</div>' + (list || '<div class="yuan-empty">暂无订单</div>');
+      document.getElementById('bzh_menu-order').innerHTML = '<div class="bzh_section-title">我的订单</div>' + (list || '<div class="bzh_empty">暂无订单</div>');
     }).catch(function () {});
   }
-  document.querySelectorAll('.yuan-menu li[data-menu]').forEach(function (li) {
+  document.querySelectorAll('.bzh_menu li[data-menu]').forEach(function (li) {
     li.addEventListener('click', function () {
-      document.querySelectorAll('.yuan-menu li').forEach(function (x) { x.classList.remove('yuan-menu-active'); });
-      li.classList.add('yuan-menu-active');
-      document.querySelectorAll('.yuan-pmenu').forEach(function (x) { x.classList.remove('yuan-pmenu-active'); });
-      document.getElementById('yuan-menu-' + li.dataset.menu).classList.add('yuan-pmenu-active');
-      if (li.dataset.menu === 'order') yuanLoadOrders(); else yuanLoadInfo();
+      document.querySelectorAll('.bzh_menu li').forEach(function (x) { x.classList.remove('bzh_menu-active'); });
+      li.classList.add('bzh_menu-active');
+      document.querySelectorAll('.bzh_pmenu').forEach(function (x) { x.classList.remove('bzh_pmenu-active'); });
+      document.getElementById('bzh_menu-' + li.dataset.menu).classList.add('bzh_pmenu-active');
+      if (li.dataset.menu === 'order') bzh_loadOrders(); else bzh_loadInfo();
     });
   });
-  document.getElementById('yuan-logout-btn').addEventListener('click', function () {
-    if (confirm('确定退出登录吗？')) { yuan.yuan_clearToken(); location.href = 'index.html'; }
+  document.getElementById('bzh_logout-btn').addEventListener('click', function () {
+    if (confirm('确定退出登录吗？')) { bzh_shop.bzh_clearToken(); location.href = 'index.html'; }
   });
-  yuanLoadInfo();
+  bzh_loadInfo();
 })();
 </script>
 </body>

@@ -1,0 +1,48 @@
+/*
+ * 姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+ * 后台管理公共样式（高级黑金主题，与前台呼应）
+ */
+.bzh_admin-body { background: var(--bzh_bg); min-height: 100vh; color: var(--bzh_text); }
+.bzh_admin-header { background: #141419; color: var(--bzh_text); height: 56px; display: flex; align-items: center; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,.4); border-bottom: 1px solid var(--bzh_border); }
+.bzh_admin-header .bzh_admin-logo { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; color: var(--bzh_primary); letter-spacing: .5px; }
+.bzh_admin-header .bzh_admin-logo img { width: 32px; height: 32px; }
+.bzh_admin-header .bzh_admin-right { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--bzh_text-2); }
+.bzh_admin-header .bzh_admin-right a { color: var(--bzh_text-2); }
+.bzh_admin-header .bzh_admin-right a:hover { color: var(--bzh_primary); }
+.bzh_admin-layout { display: flex; min-height: calc(100vh - 56px); }
+.bzh_admin-side { width: 200px; background: #141419; flex-shrink: 0; padding: 12px 0; border-right: 1px solid var(--bzh_border); }
+.bzh_admin-side a { display: block; padding: 12px 24px; color: var(--bzh_text-2); transition: all .25s; font-size: 14px; }
+.bzh_admin-side a:hover { color: var(--bzh_primary); background: #1c1c24; }
+.bzh_admin-side a.bzh_admin-active { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; font-weight: 600; }
+.bzh_admin-main { flex: 1; padding: 20px; }
+.bzh_admin-card { background: var(--bzh_panel); border-radius: 10px; padding: 20px; box-shadow: var(--bzh_shadow); }
+.bzh_admin-card + .bzh_admin-card { margin-top: 16px; }
+.bzh_admin-card h3 { font-size: 16px; color: var(--bzh_text); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--bzh_border); display: flex; justify-content: space-between; align-items: center; }
+.bzh_stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.bzh_stat-card { background: var(--bzh_panel); border-radius: 10px; padding: 20px; box-shadow: var(--bzh_shadow); border-left: 4px solid var(--bzh_primary); }
+.bzh_stat-card .bzh_stat-num { font-size: 30px; font-weight: bold; color: var(--bzh_primary); font-variant-numeric: tabular-nums; }
+.bzh_stat-card .bzh_stat-label { font-size: 13px; color: var(--bzh_text-3); margin-top: 6px; }
+.bzh_charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bzh_chart { background: var(--bzh_panel); border-radius: 10px; padding: 20px; box-shadow: var(--bzh_shadow); }
+.bzh_chart-title { font-size: 15px; font-weight: bold; color: var(--bzh_text); margin-bottom: 12px; }
+.bzh_chart-box { width: 100%; height: 320px; }
+.bzh_admin-toolbar { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+.bzh_admin-toolbar input { padding: 7px 12px; border: 1px solid var(--bzh_border); border-radius: 6px; width: 220px; background: var(--bzh_panel-2); color: var(--bzh_text); }
+.bzh_admin-toolbar input::placeholder { color: var(--bzh_text-3); }
+.bzh_admin-table { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--bzh_text); }
+.bzh_admin-table th, .bzh_admin-table td { padding: 10px 12px; border-bottom: 1px solid var(--bzh_border); text-align: left; }
+.bzh_admin-table th { background: var(--bzh_panel-2); color: var(--bzh_text-2); font-weight: bold; }
+.bzh_admin-table tr:hover { background: #1f1f28; }
+.bzh_admin-table .bzh_op a { color: var(--bzh_primary); margin-right: 10px; cursor: pointer; }
+.bzh_admin-table .bzh_op a:hover { text-decoration: underline; }
+.bzh_admin-table img { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; background: #fff; }
+.bzh_admin-modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 200; }
+.bzh_admin-modal.bzh_show { display: flex; animation: bzh_fade-in .25s ease; }
+.bzh_modal-box { background: var(--bzh_panel); border-radius: 10px; width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.bzh_modal-head { padding: 16px 20px; border-bottom: 1px solid var(--bzh_border); font-weight: bold; color: var(--bzh_text); display: flex; justify-content: space-between; }
+.bzh_modal-head .bzh_close { cursor: pointer; color: var(--bzh_text-3); }
+.bzh_modal-body { padding: 20px; }
+.bzh_modal-foot { padding: 12px 20px; border-top: 1px solid var(--bzh_border); text-align: right; }
+.bzh_tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+.bzh_tag-green { background: rgba(80,200,120,.15); color: #7bd88f; }
+.bzh_tag-red { background: rgba(230,192,104,.15); color: var(--bzh_primary); }

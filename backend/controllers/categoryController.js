@@ -3,19 +3,19 @@
  * 分类控制器：分类列表（含各分类商品数量）
  */
 const pool = require('../config/db');
-const { yuanSuccess, yuanFail } = require('../utils/response');
+const { bzh_success, bzh_fail } = require('../utils/response');
 
-async function yuanList(req, res) {
+async function bzh_list(req, res) {
   try {
     const [rows] = await pool.query(
-      `SELECT c.*, (SELECT COUNT(*) FROM yuan_product p WHERE p.category_id = c.id AND p.status = 1) AS product_count
-       FROM yuan_category c ORDER BY c.sort ASC`
+      `SELECT c.*, (SELECT COUNT(*) FROM bzh_product p WHERE p.category_id = c.id AND p.status = 1) AS product_count
+       FROM bzh_category c ORDER BY c.sort ASC`
     );
-    yuanSuccess(res, rows);
+    bzh_success(res, rows);
   } catch (e) {
     console.error(e);
-    yuanFail(res, '获取分类失败');
+    bzh_fail(res, '获取分类失败');
   }
 }
 
-module.exports = { yuanList };
+module.exports = { bzh_list };

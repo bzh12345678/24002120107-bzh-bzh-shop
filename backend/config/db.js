@@ -5,14 +5,14 @@
 require('dotenv').config();
 const mysql = require('mysql2/promise');
 
-const yuan_pool = mysql.createPool({
+const bzh_pool = mysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || 'root',
-  database: process.env.DB_NAME || 'yuan_shop',
+  database: process.env.DB_NAME || 'bzh_shop',
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
 });
 
-module.exports = yuan_pool;
+module.exports = bzh_pool;

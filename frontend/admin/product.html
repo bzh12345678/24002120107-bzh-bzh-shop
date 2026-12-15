@@ -8,89 +8,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>商品管理 - 优选商城后台</title>
-<link rel="stylesheet" href="../css/yuan.css">
-<link rel="stylesheet" href="css/yuan_admin.css">
+<link rel="stylesheet" href="../css/bzh.css">
+<link rel="stylesheet" href="css/bzh_admin.css">
 </head>
-<body class="yuan-admin-body">
-<div id="yuan-admin-header"></div>
-<div class="yuan-admin-layout">
-  <div id="yuan-admin-side"></div>
-  <div class="yuan-admin-main">
-    <div class="yuan-admin-card">
+<body class="bzh_admin-body">
+<div id="bzh_admin-header"></div>
+<div class="bzh_admin-layout">
+  <div id="bzh_admin-side"></div>
+  <div class="bzh_admin-main">
+    <div class="bzh_admin-card">
       <h3>商品管理</h3>
-      <div class="yuan-admin-toolbar">
-        <input type="text" id="yuan-kw" placeholder="搜索商品名称">
-        <button class="yuan-btn" onclick="yuanLoad(1)">搜索</button>
-        <button class="yuan-btn" onclick="yuanOpen()">+ 新增商品</button>
+      <div class="bzh_admin-toolbar">
+        <input type="text" id="bzh_kw" placeholder="搜索商品名称">
+        <button class="bzh_btn" onclick="bzh_load(1)">搜索</button>
+        <button class="bzh_btn" onclick="bzh_open()">+ 新增商品</button>
       </div>
-      <table class="yuan-admin-table">
+      <table class="bzh_admin-table">
         <thead><tr><th>ID</th><th>图片</th><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>销量</th><th>状态</th><th>操作</th></tr></thead>
-        <tbody id="yuan-tbody"></tbody>
+        <tbody id="bzh_tbody"></tbody>
       </table>
-      <div id="yuan-page"></div>
+      <div id="bzh_page"></div>
     </div>
   </div>
 </div>
 
 <!-- 新增/编辑弹窗 -->
-<div class="yuan-admin-modal" id="yuan-modal">
-  <div class="yuan-modal-box">
-    <div class="yuan-modal-head"><span id="yuan-modal-title">新增商品</span><span class="yuan-close" onclick="yuanClose()">×</span></div>
-    <div class="yuan-modal-body">
-      <div class="yuan-form-item"><label>商品名称 *</label><input type="text" id="f-name"></div>
-      <div class="yuan-form-item" style="display:flex;gap:10px"><div style="flex:1"><label>售价 *</label><input type="number" id="f-price" step="0.01"></div><div style="flex:1"><label>原价</label><input type="number" id="f-original" step="0.01"></div></div>
-      <div class="yuan-form-item" style="display:flex;gap:10px"><div style="flex:1"><label>库存</label><input type="number" id="f-stock"></div><div style="flex:1"><label>销量</label><input type="number" id="f-sales"></div></div>
-      <div class="yuan-form-item" style="display:flex;gap:10px"><div style="flex:1"><label>分类</label><select id="f-category"></select></div><div style="flex:1"><label>状态</label><select id="f-status"><option value="1">上架</option><option value="0">下架</option></select></div></div>
-      <div class="yuan-form-item"><label>主图地址</label><input type="text" id="f-image" placeholder="/images/products/p1.svg"></div>
-      <div class="yuan-form-item"><label>商品描述</label><textarea id="f-desc" rows="3"></textarea></div>
+<div class="bzh_admin-modal" id="bzh_modal">
+  <div class="bzh_modal-box">
+    <div class="bzh_modal-head"><span id="bzh_modal-title">新增商品</span><span class="bzh_close" onclick="bzh_close()">×</span></div>
+    <div class="bzh_modal-body">
+      <div class="bzh_form-item"><label>商品名称 *</label><input type="text" id="f-name"></div>
+      <div class="bzh_form-item" style="display:flex;gap:10px"><div style="flex:1"><label>售价 *</label><input type="number" id="f-price" step="0.01"></div><div style="flex:1"><label>原价</label><input type="number" id="f-original" step="0.01"></div></div>
+      <div class="bzh_form-item" style="display:flex;gap:10px"><div style="flex:1"><label>库存</label><input type="number" id="f-stock"></div><div style="flex:1"><label>销量</label><input type="number" id="f-sales"></div></div>
+      <div class="bzh_form-item" style="display:flex;gap:10px"><div style="flex:1"><label>分类</label><select id="f-category"></select></div><div style="flex:1"><label>状态</label><select id="f-status"><option value="1">上架</option><option value="0">下架</option></select></div></div>
+      <div class="bzh_form-item"><label>主图地址</label><input type="text" id="f-image" placeholder="/images/products/p1.svg"></div>
+      <div class="bzh_form-item"><label>商品描述</label><textarea id="f-desc" rows="3"></textarea></div>
     </div>
-    <div class="yuan-modal-foot"><button class="yuan-btn-outline yuan-btn" onclick="yuanClose()">取消</button> <button class="yuan-btn" onclick="yuanSave()">保存</button></div>
+    <div class="bzh_modal-foot"><button class="bzh_btn-outline bzh_btn" onclick="bzh_close()">取消</button> <button class="bzh_btn" onclick="bzh_save()">保存</button></div>
   </div>
 </div>
 
-<script src="../js/yuan_common.js"></script>
-<script src="js/yuan_admin.js"></script>
+<script src="../js/bzh_common.js"></script>
+<script src="js/bzh_admin.js"></script>
 <script>
 (function () {
-  let yuan_page = 1, yuan_kw = '', yuan_editId = null, yuan_categories = [];
-  function yuanVal(id) { return document.getElementById(id).value.trim(); }
+  let bzh_page = 1, bzh_kw = '', bzh_editId = null, bzh_categories = [];
+  function bzh_val(id) { return document.getElementById(id).value.trim(); }
 
   // 加载分类下拉
-  yuan.yuan_get('/api/category/list').then(function (list) {
-    yuan_categories = list || [];
-    document.getElementById('f-category').innerHTML = yuan_categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
+  bzh_shop.bzh_get('/api/category/list').then(function (list) {
+    bzh_categories = list || [];
+    document.getElementById('f-category').innerHTML = bzh_categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
   }).catch(function () {});
 
-  window.yuanLoad = function (p) {
-    yuan_page = p || 1; yuan_kw = yuanVal('yuan-kw');
-    yuan.yuan_get('/api/admin/product/list?page=' + yuan_page + '&size=10&kw=' + encodeURIComponent(yuan_kw)).then(function (data) {
-      const catMap = {}; yuan_categories.forEach(function (c) { catMap[c.id] = c.name; });
-      document.getElementById('yuan-tbody').innerHTML = (data.list || []).map(function (p) {
+  window.bzh_load = function (p) {
+    bzh_page = p || 1; bzh_kw = bzh_val('bzh_kw');
+    bzh_shop.bzh_get('/api/admin/product/list?page=' + bzh_page + '&size=10&kw=' + encodeURIComponent(bzh_kw)).then(function (data) {
+      const catMap = {}; bzh_categories.forEach(function (c) { catMap[c.id] = c.name; });
+      document.getElementById('bzh_tbody').innerHTML = (data.list || []).map(function (p) {
         return '<tr><td>' + p.id + '</td><td><img src="' + (p.image || '/images/products/p1.svg') + '" alt=""></td>' +
-          '<td style="max-width:220px" class="yuan-text-ellipsis">' + p.name + '</td><td>' + (catMap[p.category_id] || p.category_id) + '</td>' +
-          '<td class="yuan-price">' + Number(p.price).toFixed(2) + '</td><td>' + p.stock + '</td><td>' + p.sales + '</td>' +
-          '<td>' + (p.status == 1 ? '<span class="yuan-tag yuan-tag-green">上架</span>' : '<span class="yuan-tag yuan-tag-red">下架</span>') + '</td>' +
-          '<td class="yuan-op"><a onclick="yuanEdit(' + p.id + ')">编辑</a><a onclick="yuanDel(' + p.id + ')">删除</a></td></tr>';
-      }).join('') || '<tr><td colspan="9" class="yuan-empty">暂无数据</td></tr>';
-      document.getElementById('yuan-page').innerHTML = yuanAdminPagination(data.total, yuan_page, 10, 'yuanLoad');
+          '<td style="max-width:220px" class="bzh_text-ellipsis">' + p.name + '</td><td>' + (catMap[p.category_id] || p.category_id) + '</td>' +
+          '<td class="bzh_price">' + Number(p.price).toFixed(2) + '</td><td>' + p.stock + '</td><td>' + p.sales + '</td>' +
+          '<td>' + (p.status == 1 ? '<span class="bzh_tag bzh_tag-green">上架</span>' : '<span class="bzh_tag bzh_tag-red">下架</span>') + '</td>' +
+          '<td class="bzh_op"><a onclick="bzh_edit(' + p.id + ')">编辑</a><a onclick="bzh_del(' + p.id + ')">删除</a></td></tr>';
+      }).join('') || '<tr><td colspan="9" class="bzh_empty">暂无数据</td></tr>';
+      document.getElementById('bzh_page').innerHTML = bzh_adminPagination(data.total, bzh_page, 10, 'bzh_load');
     }).catch(function () {});
   };
 
-  window.yuanOpen = function () {
-    yuan_editId = null;
-    document.getElementById('yuan-modal-title').textContent = '新增商品';
+  window.bzh_open = function () {
+    bzh_editId = null;
+    document.getElementById('bzh_modal-title').textContent = '新增商品';
     ['f-name', 'f-price', 'f-original', 'f-stock', 'f-sales', 'f-image', 'f-desc'].forEach(function (id) { document.getElementById(id).value = ''; });
     document.getElementById('f-status').value = '1';
-    if (yuan_categories[0]) document.getElementById('f-category').value = yuan_categories[0].id;
-    document.getElementById('yuan-modal').classList.add('yuan-show');
+    if (bzh_categories[0]) document.getElementById('f-category').value = bzh_categories[0].id;
+    document.getElementById('bzh_modal').classList.add('bzh_show');
   };
-  window.yuanClose = function () { document.getElementById('yuan-modal').classList.remove('yuan-show'); };
-  window.yuanEdit = function (id) {
-    yuan.yuan_get('/api/admin/product/list?size=100').then(function (data) {
+  window.bzh_close = function () { document.getElementById('bzh_modal').classList.remove('bzh_show'); };
+  window.bzh_edit = function (id) {
+    bzh_shop.bzh_get('/api/admin/product/list?size=100').then(function (data) {
       const p = (data.list || []).find(function (x) { return x.id === id; });
       if (!p) return;
-      yuan_editId = id;
-      document.getElementById('yuan-modal-title').textContent = '编辑商品';
+      bzh_editId = id;
+      document.getElementById('bzh_modal-title').textContent = '编辑商品';
       document.getElementById('f-name').value = p.name;
       document.getElementById('f-price').value = p.price;
       document.getElementById('f-original').value = p.original_price;
@@ -100,27 +100,27 @@
       document.getElementById('f-desc').value = p.description || '';
       document.getElementById('f-category').value = p.category_id;
       document.getElementById('f-status').value = p.status;
-      document.getElementById('yuan-modal').classList.add('yuan-show');
+      document.getElementById('bzh_modal').classList.add('bzh_show');
     });
   };
-  window.yuanSave = function () {
-    const name = yuanVal('f-name'), price = parseFloat(yuanVal('f-price'));
+  window.bzh_save = function () {
+    const name = bzh_val('f-name'), price = parseFloat(bzh_val('f-price'));
     if (!name || isNaN(price)) { alert('商品名称和售价必填'); return; }
     const payload = {
-      name: name, price: price, original_price: parseFloat(yuanVal('f-original')) || price,
-      stock: parseInt(yuanVal('f-stock')) || 0, sales: parseInt(yuanVal('f-sales')) || 0,
-      image: yuanVal('f-image'), description: yuanVal('f-desc'),
+      name: name, price: price, original_price: parseFloat(bzh_val('f-original')) || price,
+      stock: parseInt(bzh_val('f-stock')) || 0, sales: parseInt(bzh_val('f-sales')) || 0,
+      image: bzh_val('f-image'), description: bzh_val('f-desc'),
       category_id: parseInt(document.getElementById('f-category').value), status: parseInt(document.getElementById('f-status').value)
     };
-    const req = yuan_editId ? yuan.yuan_put('/api/admin/product/update', Object.assign({ id: yuan_editId }, payload)) : yuan.yuan_post('/api/admin/product/add', payload);
-    req.then(function () { alert('保存成功'); yuanClose(); yuanLoad(yuan_page); }).catch(function (r) { alert(r.msg || '保存失败'); });
+    const req = bzh_editId ? bzh_shop.bzh_put('/api/admin/product/update', Object.assign({ id: bzh_editId }, payload)) : bzh_shop.bzh_post('/api/admin/product/add', payload);
+    req.then(function () { alert('保存成功'); bzh_close(); bzh_load(bzh_page); }).catch(function (r) { alert(r.msg || '保存失败'); });
   };
-  window.yuanDel = function (id) {
+  window.bzh_del = function (id) {
     if (!confirm('确定删除该商品？')) return;
-    yuan.yuan_del('/api/admin/product/delete', { id: id }).then(function () { yuanLoad(yuan_page); }).catch(function (r) { alert(r.msg || '删除失败'); });
+    bzh_shop.bzh_del('/api/admin/product/delete', { id: id }).then(function () { bzh_load(bzh_page); }).catch(function (r) { alert(r.msg || '删除失败'); });
   };
-  document.getElementById('yuan-kw').addEventListener('keydown', function (e) { if (e.key === 'Enter') yuanLoad(1); });
-  yuanLoad(1);
+  document.getElementById('bzh_kw').addEventListener('keydown', function (e) { if (e.key === 'Enter') bzh_load(1); });
+  bzh_load(1);
 })();
 </script>
 </body>

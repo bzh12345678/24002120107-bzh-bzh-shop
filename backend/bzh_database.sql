@@ -2,18 +2,18 @@
 -- 优选商城 Yuan Shop 数据库脚本
 -- 姓名：bzh | 学号：24002120107
 -- 说明：凭此文件可在新机器上完整重建数据库（含测试数据）
--- 执行：mysql -u root -proot < yuan_database.sql
+-- 执行：mysql -u root -proot < bzh_database.sql
 -- ============================================================
 
-DROP DATABASE IF EXISTS yuan_shop;
-CREATE DATABASE yuan_shop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE yuan_shop;
+DROP DATABASE IF EXISTS bzh_shop;
+CREATE DATABASE bzh_shop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE bzh_shop;
 
 -- ----------------------------
--- 1. 用户表 yuan_user
+-- 1. 用户表 bzh_user
 -- ----------------------------
-DROP TABLE IF EXISTS yuan_user;
-CREATE TABLE yuan_user (
+DROP TABLE IF EXISTS bzh_user;
+CREATE TABLE bzh_user (
   id INT NOT NULL AUTO_INCREMENT,
   username VARCHAR(50) NOT NULL COMMENT '登录用户名',
   password VARCHAR(255) NOT NULL COMMENT 'bcrypt 加密密码',
@@ -28,9 +28,9 @@ CREATE TABLE yuan_user (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
 
 -- 密码统一为 123456（bcrypt 哈希）
-INSERT INTO yuan_user (username, password, nickname, avatar, phone, email, role) VALUES
-('admin',    '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '系统管理员', '/images/avatar/admin.svg',   '13800000000', 'admin@yuanshop.com',  'admin'),
-('bzh',      '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '白泽',       '/images/avatar/bzh.svg',     '13800000001', 'bzh@yuanshop.com',    'user'),
+INSERT INTO bzh_user (username, password, nickname, avatar, phone, email, role) VALUES
+('admin',    '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '系统管理员', '/images/avatar/admin.svg',   '13800000000', 'admin@bzhshop.com',  'admin'),
+('bzh',      '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '白泽',       '/images/avatar/bzh.svg',     '13800000001', 'bzh@bzhshop.com',    'user'),
 ('zhangsan', '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '张三',       '/images/avatar/u3.svg',      '13800000002', 'zhangsan@qq.com',     'user'),
 ('lisi',     '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '李四',       '/images/avatar/u4.svg',      '13800000003', 'lisi@163.com',        'user'),
 ('wangwu',   '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '王五',       '/images/avatar/u5.svg',      '13800000004', 'wangwu@gmail.com',    'user'),
@@ -39,10 +39,10 @@ INSERT INTO yuan_user (username, password, nickname, avatar, phone, email, role)
 ('zhouba',   '$2a$10$9a0Qe7LyIy.6QuxiXQQsi.FnfUgDoAUvvtTe7HmtY5re8D780Pl9S', '周八',       '/images/avatar/u8.svg',      '13800000007', 'zhouba@gmail.com',    'user');
 
 -- ----------------------------
--- 2. 分类表 yuan_category
+-- 2. 分类表 bzh_category
 -- ----------------------------
-DROP TABLE IF EXISTS yuan_category;
-CREATE TABLE yuan_category (
+DROP TABLE IF EXISTS bzh_category;
+CREATE TABLE bzh_category (
   id INT NOT NULL AUTO_INCREMENT,
   name VARCHAR(50) NOT NULL COMMENT '分类名称',
   icon VARCHAR(255) DEFAULT NULL COMMENT '分类图标',
@@ -51,7 +51,7 @@ CREATE TABLE yuan_category (
   PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品分类表';
 
-INSERT INTO yuan_category (name, icon, sort) VALUES
+INSERT INTO bzh_category (name, icon, sort) VALUES
 ('手机数码', '/images/category/c1.svg', 1),
 ('电脑办公', '/images/category/c2.svg', 2),
 ('家用电器', '/images/category/c3.svg', 3),
@@ -62,10 +62,10 @@ INSERT INTO yuan_category (name, icon, sort) VALUES
 ('运动户外', '/images/category/c8.svg', 8);
 
 -- ----------------------------
--- 3. 商品表 yuan_product
+-- 3. 商品表 bzh_product
 -- ----------------------------
-DROP TABLE IF EXISTS yuan_product;
-CREATE TABLE yuan_product (
+DROP TABLE IF EXISTS bzh_product;
+CREATE TABLE bzh_product (
   id INT NOT NULL AUTO_INCREMENT,
   name VARCHAR(200) NOT NULL COMMENT '商品名称',
   price DECIMAL(10,2) NOT NULL COMMENT '售价',
@@ -83,7 +83,7 @@ CREATE TABLE yuan_product (
   KEY idx_name (name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品表';
 
-INSERT INTO yuan_product (name, price, original_price, stock, image, images, description, category_id, sales, status) VALUES
+INSERT INTO bzh_product (name, price, original_price, stock, image, images, description, category_id, sales, status) VALUES
 ('Apple iPhone 16 Pro 256GB 原色钛金属', 8999.00, 9999.00, 120, '/images/products/p1.svg',  '/images/products/p1.svg,/images/products/p2.svg',  'A18 Pro 芯片，4800 万像素融合主摄，钛金属设计，支持 Apple Intelligence。', 1, 3580, 1),
 ('华为 Mate 70 Pro 12GB+512GB 雅川青',   6499.00, 6999.00, 200, '/images/products/p2.svg',  '/images/products/p2.svg,/images/products/p1.svg',  '麒麟芯片，超可靠玄武架构，卫星通信，超聚光 XMAGE 影像。',           1, 2100, 1),
 ('小米 15 Ultra 16GB+512GB 黑色',         5999.00, 6499.00, 150, '/images/products/p3.svg',  '/images/products/p3.svg',                          '徕卡光学 Summilux 镜头，骁龙 8 至尊版，2K 全等深微曲屏。',          1, 1680, 1),
@@ -107,10 +107,10 @@ INSERT INTO yuan_product (name, price, original_price, stock, image, images, des
 ('迪卡侬 户外露营全自动速开帐篷',          299.00,  399.00,  130, '/images/products/p21.svg', '/images/products/p21.svg',                         '3 秒速开，防暴雨，透气网纱，3-4 人家庭适用。',                      8, 910,  1);
 
 -- ----------------------------
--- 4. 订单表 yuan_order
+-- 4. 订单表 bzh_order
 -- ----------------------------
-DROP TABLE IF EXISTS yuan_order;
-CREATE TABLE yuan_order (
+DROP TABLE IF EXISTS bzh_order;
+CREATE TABLE bzh_order (
   id INT NOT NULL AUTO_INCREMENT,
   order_no VARCHAR(50) NOT NULL COMMENT '订单号',
   user_id INT NOT NULL COMMENT '下单用户',
@@ -123,7 +123,7 @@ CREATE TABLE yuan_order (
   KEY idx_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';
 
-INSERT INTO yuan_order (order_no, user_id, total_amount, status, address) VALUES
+INSERT INTO bzh_order (order_no, user_id, total_amount, status, address) VALUES
 ('YS2026010001', 2, 8999.00, 'done',    '辽宁省大连市甘井子区软件园东路 1 号'),
 ('YS2026010002', 3, 1899.00, 'paid',    '辽宁省沈阳市和平区三好街 100 号'),
 ('YS2026010003', 4, 2399.00, 'shipped', '北京市海淀区中关村大街 27 号'),
@@ -134,10 +134,10 @@ INSERT INTO yuan_order (order_no, user_id, total_amount, status, address) VALUES
 ('YS2026010008', 2, 5999.00, 'shipped', '辽宁省大连市甘井子区软件园东路 1 号');
 
 -- ----------------------------
--- 5. 评论表 yuan_comment
+-- 5. 评论表 bzh_comment
 -- ----------------------------
-DROP TABLE IF EXISTS yuan_comment;
-CREATE TABLE yuan_comment (
+DROP TABLE IF EXISTS bzh_comment;
+CREATE TABLE bzh_comment (
   id INT NOT NULL AUTO_INCREMENT,
   product_id INT NOT NULL COMMENT '商品 id',
   user_id INT NOT NULL COMMENT '评论用户',
@@ -148,7 +148,7 @@ CREATE TABLE yuan_comment (
   KEY idx_product (product_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品评论表';
 
-INSERT INTO yuan_comment (product_id, user_id, content, rating) VALUES
+INSERT INTO bzh_comment (product_id, user_id, content, rating) VALUES
 (1, 2, '钛金属手感很好，拍照清晰，A18 Pro 性能强劲，用了一周非常满意。', 5),
 (1, 3, '屏幕显示细腻，续航比上一代强，就是充电速度还是慢了点。', 4),
 (2, 4, '华为信号是真的好，系统流畅，卫星通信功能很有安全感。', 5),
@@ -161,8 +161,8 @@ INSERT INTO yuan_comment (product_id, user_id, content, rating) VALUES
 -- ----------------------------
 -- 验证：各表数据量统计
 -- ----------------------------
-SELECT 'yuan_user' AS tbl, COUNT(*) AS cnt FROM yuan_user
-UNION ALL SELECT 'yuan_category', COUNT(*) FROM yuan_category
-UNION ALL SELECT 'yuan_product', COUNT(*) FROM yuan_product
-UNION ALL SELECT 'yuan_order', COUNT(*) FROM yuan_order
-UNION ALL SELECT 'yuan_comment', COUNT(*) FROM yuan_comment;
+SELECT 'bzh_user' AS tbl, COUNT(*) AS cnt FROM bzh_user
+UNION ALL SELECT 'bzh_category', COUNT(*) FROM bzh_category
+UNION ALL SELECT 'bzh_product', COUNT(*) FROM bzh_product
+UNION ALL SELECT 'bzh_order', COUNT(*) FROM bzh_order
+UNION ALL SELECT 'bzh_comment', COUNT(*) FROM bzh_comment;

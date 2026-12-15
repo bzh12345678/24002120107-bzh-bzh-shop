@@ -3,28 +3,28 @@
  * JWT 鉴权中间件
  */
 const jwt = require('jsonwebtoken');
-const { yuanFail } = require('../utils/response');
+const { bzh_fail } = require('../utils/response');
 
-const yuan_secret = process.env.JWT_SECRET || 'yuan_shop_secret_2026';
+const bzh_secret = process.env.JWT_SECRET || 'bzh_shop_secret_2026';
 
 // 校验登录 token，解析出 req.user
-function yuanAuth(req, res, next) {
+function bzh_auth(req, res, next) {
   let token = req.headers['authorization'];
   if (token && token.startsWith('Bearer ')) token = token.slice(7);
   if (!token) token = req.headers['token'];
-  if (!token) return yuanFail(res, '未登录或登录已失效', 401);
+  if (!token) return bzh_fail(res, '未登录或登录已失效', 401);
   try {
-    req.user = jwt.verify(token, yuan_secret);
+    req.user = jwt.verify(token, bzh_secret);
     next();
   } catch (e) {
-    return yuanFail(res, '登录已过期，请重新登录', 401);
+    return bzh_fail(res, '登录已过期，请重新登录', 401);
   }
 }
 
-// 校验管理员角色（需在 yuanAuth 之后使用）
-function yuanAdmin(req, res, next) {
-  if (!req.user || req.user.role !== 'admin') return yuanFail(res, '无权限，需要管理员账号', 403);
+// 校验管理员角色（需在 bzh_auth 之后使用）
+function bzh_admin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') return bzh_fail(res, '无权限，需要管理员账号', 403);
   next();
 }
 
-module.exports = { yuanAuth, yuanAdmin, yuan_secret };
+module.exports = { bzh_auth, bzh_admin, bzh_secret };

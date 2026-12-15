@@ -1,0 +1,332 @@
+/*
+ * 姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
+ * 优选商城公共样式
+ */
+
+/* ===== 变量 ===== */
+:root {
+  --bzh_primary: #e6c068;
+  --bzh_primary-dark: #c9a24b;
+  --bzh_orange: #f0d089;
+  --bzh_gold: #e6c068;
+  --bzh_text: #ececf1;
+  --bzh_text-2: #a9a9b3;
+  --bzh_text-3: #77777f;
+  --bzh_bg: #0e0e11;
+  --bzh_panel: #191920;
+  --bzh_panel-2: #22222b;
+  --bzh_border: #2c2c35;
+  --bzh_white: #fff;
+  --bzh_radius: 12px;
+  --bzh_shadow: 0 2px 12px rgba(0, 0, 0, .45);
+  --bzh_shadow-hover: 0 12px 30px rgba(230, 192, 104, .15);
+  --bzh_width: 1200px;
+}
+
+/* ===== reset ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--bzh_text);
+  background: var(--bzh_bg);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--bzh_primary); }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; outline: none; }
+
+/* ===== 通用 ===== */
+.bzh_container { width: var(--bzh_width); margin: 0 auto; }
+.bzh_flex { display: flex; }
+.bzh_flex-center { display: flex; align-items: center; justify-content: center; }
+.bzh_flex-between { display: flex; align-items: center; justify-content: space-between; }
+.bzh_text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bzh_price { color: var(--bzh_primary); font-weight: bold; }
+.bzh_price::before { content: "¥"; font-size: .85em; margin-right: 2px; }
+.bzh_price-old { color: var(--bzh_text-3); text-decoration: line-through; font-size: 12px; margin-left: 6px; }
+
+.bzh_btn {
+  display: inline-block; padding: 8px 20px; border: none; border-radius: var(--bzh_radius);
+  background: var(--bzh_primary); color: #fff; font-size: 14px; transition: all .3s ease;
+  text-align: center;
+}
+.bzh_btn:hover { background: var(--bzh_primary-dark); color: #fff; transform: translateY(-1px); box-shadow: var(--bzh_shadow-hover); }
+.bzh_btn-outline { background: #fff; color: var(--bzh_primary); border: 1px solid var(--bzh_primary); }
+.bzh_btn-outline:hover { background: var(--bzh_primary); color: #fff; }
+.bzh_btn-block { display: block; width: 100%; }
+
+/* ===== 顶部条 ===== */
+.bzh_topbar { background: #f7f7f7; border-bottom: 1px solid var(--bzh_border); font-size: 12px; color: var(--bzh_text-2); }
+.bzh_topbar .bzh_container { height: 32px; display: flex; justify-content: space-between; align-items: center; }
+.bzh_topbar a { margin: 0 8px; }
+.bzh_topbar .bzh_topbar-right a:hover { color: var(--bzh_primary); }
+
+/* ===== 头部 ===== */
+.bzh_header { background: #fff; padding: 18px 0; border-bottom: 2px solid var(--bzh_primary); }
+.bzh_header .bzh_container { display: flex; align-items: center; gap: 40px; }
+.bzh_logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: bold; color: var(--bzh_primary); flex-shrink: 0; }
+.bzh_logo img { width: 44px; height: 44px; }
+.bzh_search { flex: 1; max-width: 560px; display: flex; border: 2px solid var(--bzh_primary); border-radius: 4px; overflow: hidden; }
+.bzh_search input { flex: 1; border: none; padding: 0 12px; height: 36px; font-size: 14px; }
+.bzh_search button { width: 80px; background: var(--bzh_primary); color: #fff; border: none; font-size: 15px; }
+.bzh_search button:hover { background: var(--bzh_primary-dark); }
+.bzh_header-right { display: flex; gap: 16px; align-items: center; flex-shrink: 0; }
+.bzh_cart-entry { position: relative; padding: 8px 16px; border: 1px solid var(--bzh_border); border-radius: var(--bzh_radius); background: #fff; color: var(--bzh_primary); display: flex; align-items: center; gap: 6px; transition: all .3s; }
+.bzh_cart-entry:hover { border-color: var(--bzh_primary); box-shadow: var(--bzh_shadow); }
+.bzh_cart-badge { position: absolute; top: -8px; right: -8px; background: var(--bzh_primary); color: #fff; border-radius: 10px; font-size: 11px; min-width: 18px; height: 18px; text-align: center; line-height: 18px; padding: 0 5px; }
+.bzh_user-entry { display: flex; align-items: center; gap: 6px; color: var(--bzh_text-2); }
+.bzh_user-entry img { width: 28px; height: 28px; border-radius: 50%; }
+
+/* ===== 主导航 ===== */
+.bzh_nav { background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.04); position: sticky; top: 0; z-index: 100; }
+.bzh_nav .bzh_container { display: flex; height: 44px; align-items: center; gap: 28px; overflow-x: auto; }
+.bzh_nav a { font-size: 15px; white-space: nowrap; transition: color .2s; }
+.bzh_nav a.bzh_active, .bzh_nav a:hover { color: var(--bzh_primary); font-weight: bold; }
+
+/* ===== 商品卡片 ===== */
+.bzh_card-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.bzh_product-card {
+  background: #fff; border-radius: var(--bzh_radius); overflow: hidden; border: 1px solid transparent;
+  transition: all .3s ease; cursor: pointer; position: relative;
+}
+.bzh_product-card:hover { border-color: var(--bzh_primary); box-shadow: var(--bzh_shadow-hover); transform: translateY(-4px); }
+.bzh_product-card .bzh_card-img { width: 100%; aspect-ratio: 1; background: #fafafa; overflow: hidden; }
+.bzh_product-card .bzh_card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.bzh_product-card:hover .bzh_card-img img { transform: scale(1.08); }
+/* 生动增强：商品卡片交错渐入 */
+.bzh_product-card { animation: bzh_fade-in .55s ease both; }
+.bzh_product-card:nth-child(2) { animation-delay: .05s; }
+.bzh_product-card:nth-child(3) { animation-delay: .10s; }
+.bzh_product-card:nth-child(4) { animation-delay: .15s; }
+.bzh_product-card:nth-child(5) { animation-delay: .20s; }
+.bzh_product-card:nth-child(n+6) { animation-delay: .25s; }
+.bzh_product-card .bzh_card-body { padding: 10px 12px; }
+.bzh_product-card .bzh_card-name { font-size: 13px; line-height: 1.4; height: 36px; overflow: hidden; color: var(--bzh_text); }
+.bzh_product-card .bzh_card-name:hover { color: var(--bzh_primary); }
+.bzh_product-card .bzh_card-bottom { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; }
+.bzh_product-card .bzh_card-price { font-size: 18px; }
+.bzh_product-card .bzh_card-sales { font-size: 12px; color: var(--bzh_text-3); }
+
+/* ===== 分页 ===== */
+.bzh_pagination { display: flex; justify-content: center; gap: 8px; margin: 30px 0; flex-wrap: wrap; }
+.bzh_pagination button, .bzh_pagination span {
+  min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--bzh_border); background: #fff;
+  border-radius: 4px; font-size: 13px; color: var(--bzh_text-2); transition: all .2s; display: inline-flex; align-items: center; justify-content: center;
+}
+.bzh_pagination button:hover:not(:disabled) { border-color: var(--bzh_primary); color: var(--bzh_primary); }
+.bzh_pagination .bzh_page-active { background: var(--bzh_primary); color: #fff; border-color: var(--bzh_primary); }
+.bzh_pagination button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== 表单 ===== */
+.bzh_form-item { margin-bottom: 18px; }
+.bzh_form-item label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--bzh_text-2); }
+.bzh_form-item input, .bzh_form-item select, .bzh_form-item textarea {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--bzh_border); border-radius: 4px; font-size: 14px; transition: border-color .2s;
+}
+.bzh_form-item input:focus, .bzh_form-item textarea:focus { border-color: var(--bzh_primary); }
+.bzh_form-error { color: var(--bzh_primary); font-size: 12px; margin-top: 4px; min-height: 16px; }
+.bzh_captcha-row { display: flex; gap: 10px; }
+.bzh_captcha-row input { flex: 1; }
+.bzh_captcha-canvas { width: 110px; height: 38px; border: 1px solid var(--bzh_border); border-radius: 4px; cursor: pointer; background: #fff; }
+
+/* ===== 面包屑 ===== */
+.bzh_breadcrumb { padding: 14px 0; font-size: 13px; color: var(--bzh_text-3); }
+.bzh_breadcrumb a:hover { color: var(--bzh_primary); }
+.bzh_breadcrumb span { margin: 0 6px; }
+
+/* ===== 页脚 ===== */
+.bzh_footer { background: #fff; border-top: 1px solid var(--bzh_border); margin-top: 40px; padding: 30px 0; text-align: center; color: var(--bzh_text-3); font-size: 13px; }
+.bzh_footer .bzh_footer-links { margin-bottom: 12px; }
+.bzh_footer .bzh_footer-links a { margin: 0 12px; }
+
+/* ===== 返回顶部 ===== */
+.bzh_backtop {
+  position: fixed; right: 24px; bottom: 80px; width: 44px; height: 44px; background: #fff; border: 1px solid var(--bzh_border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--bzh_shadow);
+  opacity: 0; visibility: hidden; transition: all .3s ease; z-index: 99; color: var(--bzh_primary); font-size: 20px;
+}
+.bzh_backtop.bzh_show { opacity: 1; visibility: visible; }
+.bzh_backtop:hover { background: var(--bzh_primary); color: #fff; }
+
+/* ===== 通用区块 ===== */
+.bzh_section { background: #fff; border-radius: var(--bzh_radius); padding: 20px; margin-bottom: 20px; }
+.bzh_section-title { font-size: 18px; font-weight: bold; margin-bottom: 16px; padding-left: 10px; border-left: 4px solid var(--bzh_primary); display: flex; align-items: center; justify-content: space-between; }
+.bzh_section-title a { font-size: 13px; color: var(--bzh_text-3); font-weight: normal; }
+.bzh_empty { text-align: center; padding: 60px 0; color: var(--bzh_text-3); }
+
+/* ===== 动画 ===== */
+@keyframes bzh_fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.bzh_fade-in { animation: bzh_fade-in .5s ease both; }
+@keyframes bzh_pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+.bzh_pulse { animation: bzh_pulse 1.5s ease-in-out infinite; }
+@keyframes bzh_spin { to { transform: rotate(360deg); } }
+
+/* canvas 粒子背景容器 */
+.bzh_canvas-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bzh_primary); }
+
+/* ===== 生动美化：导航 / 分类 / 购物车 / 搜索 / 标题 ===== */
+/* 主导航：悬停下划线动画 */
+.bzh_nav .bzh_container a { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 44px; }
+.bzh_nav .bzh_container a::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: 6px; height: 2px; background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); border-radius: 2px; transition: left .3s ease, right .3s ease; }
+.bzh_nav .bzh_container a:hover::after, .bzh_nav .bzh_container a.bzh_active::after { left: 0; right: 0; }
+/* 分类小圆点 */
+.bzh_nav-dot { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--bzh_orange), var(--bzh_primary)); display: inline-block; transition: transform .3s; }
+.bzh_nav a:hover .bzh_nav-dot { transform: scale(1.6); }
+/* logo 渐变文字 */
+.bzh_logo { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* 搜索框聚焦发光 + 圆角 */
+.bzh_search { border-radius: 20px; transition: box-shadow .3s; }
+.bzh_search:focus-within { box-shadow: 0 0 0 4px rgba(225, 37, 27, .12); }
+.bzh_search button { border-radius: 0 18px 18px 0; background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); }
+/* 购物车入口圆角 + 数量徽章脉冲 */
+.bzh_cart-entry { border-radius: 20px; }
+.bzh_cart-badge { animation: bzh_badge-pulse 2s infinite; }
+@keyframes bzh_badge-pulse { 0% { box-shadow: 0 0 0 0 rgba(225, 37, 27, .45); } 70% { box-shadow: 0 0 0 8px rgba(225, 37, 27, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 37, 27, 0); } }
+/* 主按钮渐变 */
+.bzh_btn { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); }
+.bzh_btn:hover { filter: brightness(1.06); }
+.bzh_btn-outline { background: #fff; }
+/* 区块标题渐变竖条 */
+.bzh_section-title { border-left: none; padding-left: 12px; position: relative; }
+.bzh_section-title::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(180deg, var(--bzh_orange), var(--bzh_primary)); }
+/* 页脚链接悬停 */
+.bzh_footer .bzh_footer-links a { transition: color .2s; }
+.bzh_footer .bzh_footer-links a:hover { color: var(--bzh_primary); }
+
+/* ============================================================
+   美学升级 v2：字体排版 / 价格 / 卡片 / 按钮 / 标题 / 页脚
+   ============================================================ */
+/* 全局字体与渲染 */
+body {
+  font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: .2px;
+  color: #1a1a1a;
+}
+/* 数字等宽，价格更精致 */
+.bzh_price, .bzh_detail-price, .bzh_card-price, .bzh_card-sales {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.bzh_price { font-weight: 700; letter-spacing: -.3px; }
+.bzh_price::before { font-weight: 600; margin-right: 1px; }
+
+/* 商品卡片：更柔和的质感 */
+.bzh_product-card { border-radius: 12px; box-shadow: 0 1px 3px rgba(17, 24, 39, .05); }
+.bzh_product-card:hover { border-color: transparent; box-shadow: 0 12px 28px rgba(17, 24, 39, .12); transform: translateY(-5px); }
+.bzh_product-card .bzh_card-img { background: #fff; }
+.bzh_product-card .bzh_card-img img { object-fit: contain; }
+.bzh_product-card .bzh_card-body { padding: 12px 14px 14px; }
+.bzh_product-card .bzh_card-name {
+  font-size: 13px; line-height: 1.55; height: 40px; font-weight: 400; color: #1a1a1a;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal;
+}
+.bzh_product-card .bzh_card-bottom { margin-top: 10px; }
+.bzh_product-card .bzh_card-price { font-size: 19px; font-weight: 700; }
+.bzh_product-card .bzh_card-sales { font-size: 12px; color: #9ca3af; }
+
+/* 按钮 */
+.bzh_btn { border-radius: 8px; font-weight: 500; letter-spacing: .5px; }
+.bzh_btn-outline { font-weight: 500; }
+
+/* 区块标题 */
+.bzh_section-title { font-size: 20px; font-weight: 600; color: #1a1a1a; letter-spacing: .5px; }
+
+/* logo / 导航 / 页头文字 */
+.bzh_logo { font-weight: 800; font-size: 26px; letter-spacing: 1px; }
+.bzh_nav a { font-weight: 500; letter-spacing: .3px; }
+.bzh_search input::placeholder { color: #9ca3af; }
+.bzh_search button { font-weight: 600; letter-spacing: 2px; }
+
+/* 面包屑 / 页脚 / 顶栏 */
+.bzh_breadcrumb { font-size: 13px; }
+.bzh_footer { line-height: 1.9; }
+.bzh_footer .bzh_footer-links a { font-weight: 500; color: #4b5563; }
+.bzh_topbar { letter-spacing: .2px; }
+
+/* 分页 */
+.bzh_pagination button, .bzh_pagination span { border-radius: 8px; font-weight: 500; }
+
+/* ============================================================
+   黑金主题（暗色轻奢）：深色面板 + 金色点缀
+   商品图区保留白底相框，信息区深色
+   ============================================================ */
+body { background: var(--bzh_bg); color: var(--bzh_text); }
+
+/* 按钮：金底深字 */
+.bzh_btn { color: #1a1a1a; font-weight: 600; }
+.bzh_btn:hover { color: #1a1a1a; }
+.bzh_btn-outline { background: transparent; color: var(--bzh_primary); border: 1px solid var(--bzh_primary); }
+.bzh_btn-outline:hover { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; }
+
+/* 顶栏 / 页头 / 导航 / 页脚 */
+.bzh_topbar { background: #141419; border-bottom-color: var(--bzh_border); color: var(--bzh_text-2); }
+.bzh_header { background: var(--bzh_panel); border-bottom-color: var(--bzh_primary); }
+.bzh_nav { background: var(--bzh_panel); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.bzh_nav a { color: var(--bzh_text-2); }
+.bzh_nav a.bzh_active, .bzh_nav a:hover { color: var(--bzh_primary); }
+.bzh_footer { background: var(--bzh_panel); border-top-color: var(--bzh_border); color: var(--bzh_text-3); }
+.bzh_footer .bzh_footer-links a { color: var(--bzh_text-2); }
+.bzh_footer .bzh_footer-links a:hover { color: var(--bzh_primary); }
+
+/* 搜索框 */
+.bzh_search { border-color: var(--bzh_primary); background: var(--bzh_panel-2); }
+.bzh_search input { background: var(--bzh_panel-2); color: var(--bzh_text); }
+.bzh_search input::placeholder { color: var(--bzh_text-3); }
+.bzh_search button { color: #1a1a1a; }
+
+/* 购物车入口 / 用户入口 */
+.bzh_cart-entry { background: var(--bzh_panel-2); border-color: var(--bzh_border); color: var(--bzh_primary); }
+.bzh_cart-entry:hover { border-color: var(--bzh_primary); }
+.bzh_cart-badge { color: #1a1a1a; }
+.bzh_user-entry { color: var(--bzh_text-2); }
+
+/* 商品卡片：深色信息区 + 白底相框图区 */
+.bzh_product-card { background: var(--bzh_panel); box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.bzh_product-card:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(230, 192, 104, .35); }
+.bzh_product-card .bzh_card-img { background: #fff; }
+.bzh_product-card .bzh_card-name { color: var(--bzh_text); }
+.bzh_product-card .bzh_card-name:hover { color: var(--bzh_primary); }
+.bzh_product-card .bzh_card-price { color: var(--bzh_primary); }
+.bzh_product-card .bzh_card-sales { color: var(--bzh_text-3); }
+
+/* 区块 / 标题 / 面包屑 */
+.bzh_section { background: var(--bzh_panel); }
+.bzh_section-title { color: var(--bzh_text); }
+.bzh_empty { color: var(--bzh_text-3); }
+.bzh_breadcrumb { color: var(--bzh_text-3); }
+.bzh_breadcrumb a { color: var(--bzh_text-2); }
+.bzh_breadcrumb a:hover { color: var(--bzh_primary); }
+
+/* 价格 */
+.bzh_price { color: var(--bzh_primary); }
+
+/* 分页 */
+.bzh_pagination button, .bzh_pagination span { background: var(--bzh_panel-2); border-color: var(--bzh_border); color: var(--bzh_text-2); }
+.bzh_pagination button:hover:not(:disabled) { border-color: var(--bzh_primary); color: var(--bzh_primary); }
+.bzh_pagination .bzh_page-active { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; border-color: transparent; }
+
+/* 表单 */
+.bzh_form-item label { color: var(--bzh_text-2); }
+.bzh_form-item input, .bzh_form-item select, .bzh_form-item textarea { background: var(--bzh_panel-2); border-color: var(--bzh_border); color: var(--bzh_text); }
+.bzh_form-item input:focus, .bzh_form-item textarea:focus { border-color: var(--bzh_primary); }
+.bzh_captcha-canvas { background: #fff; border-color: var(--bzh_border); }
+
+/* 返回顶部 */
+.bzh_backtop { background: var(--bzh_panel-2); border-color: var(--bzh_border); color: var(--bzh_primary); }
+.bzh_backtop:hover { background: linear-gradient(90deg, var(--bzh_orange), var(--bzh_primary)); color: #1a1a1a; }
+
+/* 滚动条 */
+::-webkit-scrollbar-thumb { background: #3a3a44; }
+::-webkit-scrollbar-thumb:hover { background: var(--bzh_primary); }

@@ -2,10 +2,10 @@
  * 姓名：bzh | 学号：24002120107 | 时间：2026-12-15 | 大模型：Trae
  * AI 智能客服控制器：调用大模型（配置 key 时真实调用，否则内置智能回复）
  */
-const { yuanSuccess, yuanFail } = require('../utils/response');
+const { bzh_success, bzh_fail } = require('../utils/response');
 
 // 内置智能回复（未配置大模型 key 时使用，覆盖电商常见问题）
-function yuanSmartReply(msg) {
+function bzh_smartReply(msg) {
   const s = (msg || '').toLowerCase();
   const rules = [
     { k: ['物流', '快递', '发货', '送到', '运输'], a: '亲，我们下单后 24 小时内发货，普通快递 3-5 天送达，偏远地区可能稍慢。您可以在「个人中心-我的订单」查看实时物流哦~' },
@@ -24,9 +24,9 @@ function yuanSmartReply(msg) {
   return '感谢您的咨询！您的问题已记录，我会尽力为您解答。您也可以描述得更具体一些，例如「物流」「退换货」「优惠券」等，我将为您提供更精准的帮助~';
 }
 
-async function yuanChat(req, res) {
+async function bzh_chat(req, res) {
   const { message } = req.body;
-  if (!message) return yuanFail(res, '请输入消息内容');
+  if (!message) return bzh_fail(res, '请输入消息内容');
   const apiKey = process.env.AI_API_KEY;
   const baseUrl = process.env.AI_BASE_URL;
   try {
@@ -46,15 +46,15 @@ async function yuanChat(req, res) {
       });
       const data = await resp.json();
       if (data.choices && data.choices[0]) {
-        return yuanSuccess(res, { reply: data.choices[0].message.content, mode: 'llm' });
+        return bzh_success(res, { reply: data.choices[0].message.content, mode: 'llm' });
       }
     }
     // 未配置 key 或调用失败：使用内置智能回复
-    yuanSuccess(res, { reply: yuanSmartReply(message), mode: 'smart' });
+    bzh_success(res, { reply: bzh_smartReply(message), mode: 'smart' });
   } catch (e) {
     console.error(e);
-    yuanSuccess(res, { reply: yuanSmartReply(message), mode: 'smart' });
+    bzh_success(res, { reply: bzh_smartReply(message), mode: 'smart' });
   }
 }
 
-module.exports = { yuanChat };
+module.exports = { bzh_chat };

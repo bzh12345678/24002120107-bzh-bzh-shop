@@ -8,99 +8,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>登录 - 优选商城</title>
-<link rel="stylesheet" href="css/yuan.css">
+<link rel="stylesheet" href="css/bzh.css">
 <style>
-  .yuan-auth-wrap { min-height: 560px; display: flex; align-items: center; justify-content: center; padding: 40px 0; background: linear-gradient(135deg, #121216 0%, #1a1a22 100%); }
-  .yuan-auth-box { width: 880px; background: var(--yuan-panel); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.5); display: flex; overflow: hidden; }
-  .yuan-auth-left { width: 380px; background: linear-gradient(135deg, var(--yuan-primary), var(--yuan-orange)); color: #1a1a1a; padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; }
-  .yuan-auth-left h2 { font-size: 28px; margin-bottom: 16px; }
-  .yuan-auth-left p { opacity: .92; line-height: 1.8; font-size: 14px; }
-  .yuan-auth-form { flex: 1; padding: 50px 50px; }
-  .yuan-auth-form h3 { font-size: 22px; margin-bottom: 6px; }
-  .yuan-auth-form .yuan-sub { color: var(--yuan-text-3); margin-bottom: 26px; font-size: 13px; }
-  .yuan-auth-tip { text-align: center; margin-top: 14px; font-size: 13px; color: var(--yuan-text-3); }
+  .bzh_auth-wrap { min-height: 560px; display: flex; align-items: center; justify-content: center; padding: 40px 0; background: linear-gradient(135deg, #121216 0%, #1a1a22 100%); }
+  .bzh_auth-box { width: 880px; background: var(--bzh_panel); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.5); display: flex; overflow: hidden; }
+  .bzh_auth-left { width: 380px; background: linear-gradient(135deg, var(--bzh_primary), var(--bzh_orange)); color: #1a1a1a; padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .bzh_auth-left h2 { font-size: 28px; margin-bottom: 16px; }
+  .bzh_auth-left p { opacity: .92; line-height: 1.8; font-size: 14px; }
+  .bzh_auth-form { flex: 1; padding: 50px 50px; }
+  .bzh_auth-form h3 { font-size: 22px; margin-bottom: 6px; }
+  .bzh_auth-form .bzh_sub { color: var(--bzh_text-3); margin-bottom: 26px; font-size: 13px; }
+  .bzh_auth-tip { text-align: center; margin-top: 14px; font-size: 13px; color: var(--bzh_text-3); }
 </style>
 </head>
 <body>
-<div id="yuan-topbar"></div>
-<div id="yuan-header"></div>
-<div id="yuan-nav"></div>
+<div id="bzh_topbar"></div>
+<div id="bzh_header"></div>
+<div id="bzh_nav"></div>
 
-<div class="yuan-auth-wrap">
-  <div class="yuan-auth-box">
-    <div class="yuan-auth-left">
+<div class="bzh_auth-wrap">
+  <div class="bzh_auth-box">
+    <div class="bzh_auth-left">
       <h2>欢迎回来</h2>
       <p>优选商城 · 多快好省<br>登录后享受下单、收藏、专属优惠等会员服务。</p>
       <p style="margin-top:24px;font-size:12px;opacity:.8">测试账号：admin / 123456（管理员）<br>bzh / 123456（普通用户）</p>
     </div>
-    <div class="yuan-auth-form">
+    <div class="bzh_auth-form">
       <h3>账号登录</h3>
-      <p class="yuan-sub">还没有账号？<a href="register.html" style="color:var(--yuan-primary)">立即注册</a></p>
-      <form id="yuan-login-form" onsubmit="return false;">
-        <div class="yuan-form-item">
+      <p class="bzh_sub">还没有账号？<a href="register.html" style="color:var(--bzh_primary)">立即注册</a></p>
+      <form id="bzh_login-form" onsubmit="return false;">
+        <div class="bzh_form-item">
           <label>用户名</label>
-          <input type="text" id="yuan-username" placeholder="请输入用户名" autocomplete="username">
-          <div class="yuan-form-error" id="yuan-err-username"></div>
+          <input type="text" id="bzh_username" placeholder="请输入用户名" autocomplete="username">
+          <div class="bzh_form-error" id="bzh_err-username"></div>
         </div>
-        <div class="yuan-form-item">
+        <div class="bzh_form-item">
           <label>密码</label>
-          <input type="password" id="yuan-password" placeholder="请输入密码" autocomplete="current-password">
-          <div class="yuan-form-error" id="yuan-err-password"></div>
+          <input type="password" id="bzh_password" placeholder="请输入密码" autocomplete="current-password">
+          <div class="bzh_form-error" id="bzh_err-password"></div>
         </div>
-        <div class="yuan-form-item">
+        <div class="bzh_form-item">
           <label>验证码</label>
-          <div class="yuan-captcha-row">
-            <input type="text" id="yuan-captcha" placeholder="请输入右侧验证码" maxlength="4">
-            <canvas id="yuan-captcha-canvas" class="yuan-captcha-canvas" title="点击刷新"></canvas>
+          <div class="bzh_captcha-row">
+            <input type="text" id="bzh_captcha" placeholder="请输入右侧验证码" maxlength="4">
+            <canvas id="bzh_captcha-canvas" class="bzh_captcha-canvas" title="点击刷新"></canvas>
           </div>
-          <div class="yuan-form-error" id="yuan-err-captcha"></div>
+          <div class="bzh_form-error" id="bzh_err-captcha"></div>
         </div>
-        <div class="yuan-form-item" style="display:flex;justify-content:space-between;font-size:13px">
-          <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="yuan-remember"> 记住我（7天免登录）</label>
-          <a href="#" style="color:var(--yuan-text-3)">忘记密码？</a>
+        <div class="bzh_form-item" style="display:flex;justify-content:space-between;font-size:13px">
+          <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="bzh_remember"> 记住我（7天免登录）</label>
+          <a href="#" style="color:var(--bzh_text-3)">忘记密码？</a>
         </div>
-        <button type="submit" class="yuan-btn yuan-btn-block" style="padding:11px">登 录</button>
-        <div class="yuan-auth-tip">登录即表示同意《用户协议》与《隐私政策》</div>
+        <button type="submit" class="bzh_btn bzh_btn-block" style="padding:11px">登 录</button>
+        <div class="bzh_auth-tip">登录即表示同意《用户协议》与《隐私政策》</div>
       </form>
     </div>
   </div>
 </div>
 
-<div id="yuan-footer"></div>
-<script src="js/yuan_common.js"></script>
+<div id="bzh_footer"></div>
+<script src="js/bzh_common.js"></script>
 <script>
 (function () {
-  const canvas = document.getElementById('yuan-captcha-canvas');
+  const canvas = document.getElementById('bzh_captcha-canvas');
   // 图形验证码（高阶功能）：页面加载与点击刷新
-  yuan.yuan_drawCaptcha(canvas);
-  canvas.addEventListener('click', function () { yuan.yuan_drawCaptcha(canvas); });
+  bzh_shop.bzh_drawCaptcha(canvas);
+  canvas.addEventListener('click', function () { bzh_shop.bzh_drawCaptcha(canvas); });
 
-  function yuanErr(id, msg) { document.getElementById(id).textContent = msg || ''; }
+  function bzh_err(id, msg) { document.getElementById(id).textContent = msg || ''; }
 
-  document.getElementById('yuan-login-form').addEventListener('submit', function () {
-    const username = document.getElementById('yuan-username').value.trim();
-    const password = document.getElementById('yuan-password').value;
-    const captcha = document.getElementById('yuan-captcha').value.trim();
+  document.getElementById('bzh_login-form').addEventListener('submit', function () {
+    const username = document.getElementById('bzh_username').value.trim();
+    const password = document.getElementById('bzh_password').value;
+    const captcha = document.getElementById('bzh_captcha').value.trim();
     let ok = true;
-    yuanErr('yuan-err-username', ''); yuanErr('yuan-err-password', ''); yuanErr('yuan-err-captcha', '');
+    bzh_err('bzh_err-username', ''); bzh_err('bzh_err-password', ''); bzh_err('bzh_err-captcha', '');
     // 表单校验
-    if (!username) { yuanErr('yuan-err-username', '请输入用户名'); ok = false; }
-    else if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { yuanErr('yuan-err-username', '用户名 3-20 位字母/数字/下划线'); ok = false; }
-    if (!password) { yuanErr('yuan-err-password', '请输入密码'); ok = false; }
-    else if (password.length < 6) { yuanErr('yuan-err-password', '密码至少 6 位'); ok = false; }
-    if (!captcha) { yuanErr('yuan-err-captcha', '请输入验证码'); ok = false; }
-    else if (!yuan.yuan_checkCaptcha(canvas, captcha)) { yuanErr('yuan-err-captcha', '验证码错误'); yuan.yuan_drawCaptcha(canvas); ok = false; }
+    if (!username) { bzh_err('bzh_err-username', '请输入用户名'); ok = false; }
+    else if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) { bzh_err('bzh_err-username', '用户名 3-20 位字母/数字/下划线'); ok = false; }
+    if (!password) { bzh_err('bzh_err-password', '请输入密码'); ok = false; }
+    else if (password.length < 6) { bzh_err('bzh_err-password', '密码至少 6 位'); ok = false; }
+    if (!captcha) { bzh_err('bzh_err-captcha', '请输入验证码'); ok = false; }
+    else if (!bzh_shop.bzh_checkCaptcha(canvas, captcha)) { bzh_err('bzh_err-captcha', '验证码错误'); bzh_shop.bzh_drawCaptcha(canvas); ok = false; }
     if (!ok) return;
 
-    yuan.yuan_post('/api/user/login', { username: username, password: password }).then(function (data) {
-      yuan.yuan_setToken(data.token);
-      yuan.yuan_setUser(data.user);
-      if (document.getElementById('yuan-remember').checked) { /* token 默认 7 天 */ }
-      const redirect = yuan.yuan_getParam('redirect');
+    bzh_shop.bzh_post('/api/user/login', { username: username, password: password }).then(function (data) {
+      bzh_shop.bzh_setToken(data.token);
+      bzh_shop.bzh_setUser(data.user);
+      if (document.getElementById('bzh_remember').checked) { /* token 默认 7 天 */ }
+      const redirect = bzh_shop.bzh_getParam('redirect');
       location.href = redirect || (data.user.role === 'admin' ? 'admin/index.html' : 'index.html');
     }).catch(function (r) {
-      yuanErr('yuan-err-password', r.msg || '登录失败');
-      yuan.yuan_drawCaptcha(canvas);
+      bzh_err('bzh_err-password', r.msg || '登录失败');
+      bzh_shop.bzh_drawCaptcha(canvas);
     });
   });
 })();
