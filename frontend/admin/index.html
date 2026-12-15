@@ -32,6 +32,12 @@
 <script src="js/yuan_admin.js"></script>
 <script>
 (function () {
+  // 黑金主题 ECharts 公共配置：坐标轴/标签/提示框浅色，主色金
+  const AX = { axisLine: { lineStyle: { color: '#3a3a44' } }, splitLine: { lineStyle: { color: '#24242c' } }, axisLabel: { color: '#a9a9b3' } };
+  const TT = { backgroundColor: '#22222b', borderColor: '#2c2c35', textStyle: { color: '#ececf1' } };
+  const LEG = { bottom: 0, textStyle: { color: '#a9a9b3' } };
+  const PIE_COLORS = ['#e6c068', '#f0d089', '#c9a24b', '#8a7a4a', '#5c5470'];
+
   yuan.yuan_get('/api/admin/stat/overview').then(function (d) {
     // 统计卡片
     const cards = [
@@ -47,42 +53,44 @@
     // 各分类销量柱状图
     const c1 = echarts.init(document.getElementById('yuan-chart-category'));
     c1.setOption({
-      tooltip: { trigger: 'axis' },
+      tooltip: Object.assign({ trigger: 'axis' }, TT),
       grid: { left: 40, right: 20, top: 30, bottom: 40 },
-      xAxis: { type: 'category', data: d.category_sales.map(function (x) { return x.name; }), axisLabel: { interval: 0, rotate: 20 } },
-      yAxis: { type: 'value' },
-      series: [{ type: 'bar', data: d.category_sales.map(function (x) { return x.value; }), itemStyle: { color: '#e1251b' }, barWidth: '50%' }]
+      xAxis: Object.assign({ type: 'category', data: d.category_sales.map(function (x) { return x.name; }) }, AX, { axisLabel: { interval: 0, rotate: 20, color: '#a9a9b3' } }),
+      yAxis: Object.assign({ type: 'value' }, AX),
+      series: [{ type: 'bar', data: d.category_sales.map(function (x) { return x.value; }), itemStyle: { color: '#e6c068' }, barWidth: '50%' }]
     });
 
     // 近7天订单趋势折线图
     const c2 = echarts.init(document.getElementById('yuan-chart-trend'));
     c2.setOption({
-      tooltip: { trigger: 'axis' },
+      tooltip: Object.assign({ trigger: 'axis' }, TT),
       grid: { left: 40, right: 20, top: 30, bottom: 40 },
-      xAxis: { type: 'category', data: d.order_trend.map(function (x) { return x.date; }) },
-      yAxis: { type: 'value', minInterval: 1 },
-      series: [{ type: 'line', data: d.order_trend.map(function (x) { return x.count; }), smooth: true, areaStyle: { color: 'rgba(255,106,0,0.2)' }, itemStyle: { color: '#ff6a00' } }]
+      xAxis: Object.assign({ type: 'category', data: d.order_trend.map(function (x) { return x.date; }) }, AX),
+      yAxis: Object.assign({ type: 'value', minInterval: 1 }, AX),
+      series: [{ type: 'line', data: d.order_trend.map(function (x) { return x.count; }), smooth: true, areaStyle: { color: 'rgba(230,192,104,0.18)' }, itemStyle: { color: '#f0d089' }, lineStyle: { color: '#f0d089' } }]
     });
 
     // 订单状态饼图
     const c3 = echarts.init(document.getElementById('yuan-chart-status'));
     const statusMap = { pending: '待付款', paid: '待发货', shipped: '待收货', done: '已完成' };
     c3.setOption({
-      tooltip: { trigger: 'item' },
-      legend: { bottom: 0 },
+      tooltip: Object.assign({ trigger: 'item' }, TT),
+      legend: LEG,
+      color: PIE_COLORS,
       series: [{ type: 'pie', radius: ['40%', '65%'], data: d.order_status.map(function (x) { return { name: statusMap[x.status] || x.status, value: x.value }; }),
-        itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 } }]
+        label: { color: '#ececf1' }, itemStyle: { borderRadius: 6, borderColor: '#191920', borderWidth: 2 } }]
     });
 
     // 概览环形图
     const c4 = echarts.init(document.getElementById('yuan-chart-overview'));
     c4.setOption({
-      tooltip: { trigger: 'item' },
-      legend: { bottom: 0 },
+      tooltip: Object.assign({ trigger: 'item' }, TT),
+      legend: LEG,
+      color: PIE_COLORS,
       series: [{ type: 'pie', radius: '65%', data: [
         { name: '商品', value: d.product_count }, { name: '用户', value: d.user_count },
         { name: '订单', value: d.order_count }, { name: '评论', value: d.comment_count }
-      ], label: { formatter: '{b}: {c}' } }]
+      ], label: { formatter: '{b}: {c}', color: '#ececf1' } }]
     });
 
     window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); c4.resize(); });
