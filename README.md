@@ -93,4 +93,34 @@ npm start
 - 后台管理：http://localhost:107/admin/index.html （管理员账号 admin / 123456）
 
 ## 发布
-Git 仓库地址（提交后填入）：见项目报告。
+
+项目使用 Git 分阶段管理，commit message 采用 `feat` / `docs` 前缀规范，未一次性推送。
+
+### 推送到远程仓库
+在 GitHub / Gitee 创建空仓库后，在项目根目录执行：
+
+```bash
+git remote add origin <你的仓库地址>
+git branch -M main
+git push -u origin main
+```
+
+> `.gitignore` 已排除 `node_modules/` 与 `backend/.env`，不会提交敏感信息与依赖；首次克隆后需进入 `backend/` 执行 `npm install` 并自建 `.env`。
+
+### 提交记录（本地）
+```
+docs: 初始化项目规则、说明与忽略配置
+feat: 后端接口与数据库（同时纳入前端页面与公共资源，一次性构建提交）
+docs: 添加三级项目报告与生成脚本
+docs: 完善 README 发布指引与验收账号
+docs: 刷新报告内提交记录
+```
+> 提交记录以 `git log --oneline` 为准，未一次性推送。
+
+### 项目报告
+三级项目报告（含运行截图、接口示例、提交记录）位于项目根目录：`24002120107-bzh.docx`，生成脚本见 `backend/gen_report.js`。
+
+## 验收账号
+- 管理员：admin / 123456（可登录后台）
+- 普通用户：bzh / 123456
+
