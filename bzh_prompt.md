@@ -94,3 +94,9 @@
 - 大模型：DeepSeek-V4.1-Flash
 - 提示词全文：https://github.com/bzh12345678/24002120107-bzh-bzh-shop 帮我提交到 GitHub，SSH 公钥 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCJy/pkMa53cwXGhpChzuwFf/sDk4V//R4OCFx6jhYk bzh12345678@users.noreply.github.com。
 - 产出与修改：校验本机 SSH 密钥（~/.ssh/id_ed25519.pub 与所给公钥一致）并 `ssh -T git@github.com` 认证通过；整理 bzh_ 命名改造为两次提交（refactor 代码与数据库脚本、docs 文档与记录）；添加远程 origin 为 SSH 地址 git@github.com:bzh12345678/24002120107-bzh-bzh-shop.git，主分支由 master 重命名为 main，推送到 origin/main。
+
+### 记录 16
+- 时间：2026-12-15 22:40
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：好的，重跑报告并补交。
+- 产出与修改：修正 backend/gen_report.js 的过时表述（命名统一为 bzh_ 前缀、首页配色改为黑金暗色主题 #e6c068、发布地址改为实际 GitHub 仓库并附 SSH 推送命令、开发时间改为 2026 年 12 月、提示词条数与 Git 提交次数改为按 bzh_prompt.md 与 git 自动统计）；重新生成三级项目报告 24002120107-bzh.docx 并提交推送。
