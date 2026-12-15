@@ -5,19 +5,21 @@
 
 /* ===== 变量 ===== */
 :root {
-  --yuan-primary: #e1251b;
-  --yuan-primary-dark: #c81623;
-  --yuan-orange: #ff6a00;
-  --yuan-gold: #f5a623;
-  --yuan-text: #333;
-  --yuan-text-2: #666;
-  --yuan-text-3: #999;
-  --yuan-bg: #f5f5f5;
-  --yuan-border: #e8e8e8;
+  --yuan-primary: #e6c068;
+  --yuan-primary-dark: #c9a24b;
+  --yuan-orange: #f0d089;
+  --yuan-gold: #e6c068;
+  --yuan-text: #ececf1;
+  --yuan-text-2: #a9a9b3;
+  --yuan-text-3: #77777f;
+  --yuan-bg: #0e0e11;
+  --yuan-panel: #191920;
+  --yuan-panel-2: #22222b;
+  --yuan-border: #2c2c35;
   --yuan-white: #fff;
-  --yuan-radius: 8px;
-  --yuan-shadow: 0 2px 8px rgba(0, 0, 0, .08);
-  --yuan-shadow-hover: 0 6px 18px rgba(225, 37, 27, .18);
+  --yuan-radius: 12px;
+  --yuan-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+  --yuan-shadow-hover: 0 12px 30px rgba(230, 192, 104, .15);
   --yuan-width: 1200px;
 }
 
@@ -255,3 +257,76 @@ body {
 
 /* 分页 */
 .yuan-pagination button, .yuan-pagination span { border-radius: 8px; font-weight: 500; }
+
+/* ============================================================
+   黑金主题（暗色轻奢）：深色面板 + 金色点缀
+   商品图区保留白底相框，信息区深色
+   ============================================================ */
+body { background: var(--yuan-bg); color: var(--yuan-text); }
+
+/* 按钮：金底深字 */
+.yuan-btn { color: #1a1a1a; font-weight: 600; }
+.yuan-btn:hover { color: #1a1a1a; }
+.yuan-btn-outline { background: transparent; color: var(--yuan-primary); border: 1px solid var(--yuan-primary); }
+.yuan-btn-outline:hover { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; }
+
+/* 顶栏 / 页头 / 导航 / 页脚 */
+.yuan-topbar { background: #141419; border-bottom-color: var(--yuan-border); color: var(--yuan-text-2); }
+.yuan-header { background: var(--yuan-panel); border-bottom-color: var(--yuan-primary); }
+.yuan-nav { background: var(--yuan-panel); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.yuan-nav a { color: var(--yuan-text-2); }
+.yuan-nav a.yuan-active, .yuan-nav a:hover { color: var(--yuan-primary); }
+.yuan-footer { background: var(--yuan-panel); border-top-color: var(--yuan-border); color: var(--yuan-text-3); }
+.yuan-footer .yuan-footer-links a { color: var(--yuan-text-2); }
+.yuan-footer .yuan-footer-links a:hover { color: var(--yuan-primary); }
+
+/* 搜索框 */
+.yuan-search { border-color: var(--yuan-primary); background: var(--yuan-panel-2); }
+.yuan-search input { background: var(--yuan-panel-2); color: var(--yuan-text); }
+.yuan-search input::placeholder { color: var(--yuan-text-3); }
+.yuan-search button { color: #1a1a1a; }
+
+/* 购物车入口 / 用户入口 */
+.yuan-cart-entry { background: var(--yuan-panel-2); border-color: var(--yuan-border); color: var(--yuan-primary); }
+.yuan-cart-entry:hover { border-color: var(--yuan-primary); }
+.yuan-cart-badge { color: #1a1a1a; }
+.yuan-user-entry { color: var(--yuan-text-2); }
+
+/* 商品卡片：深色信息区 + 白底相框图区 */
+.yuan-product-card { background: var(--yuan-panel); box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.yuan-product-card:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(230, 192, 104, .35); }
+.yuan-product-card .yuan-card-img { background: #fff; }
+.yuan-product-card .yuan-card-name { color: var(--yuan-text); }
+.yuan-product-card .yuan-card-name:hover { color: var(--yuan-primary); }
+.yuan-product-card .yuan-card-price { color: var(--yuan-primary); }
+.yuan-product-card .yuan-card-sales { color: var(--yuan-text-3); }
+
+/* 区块 / 标题 / 面包屑 */
+.yuan-section { background: var(--yuan-panel); }
+.yuan-section-title { color: var(--yuan-text); }
+.yuan-empty { color: var(--yuan-text-3); }
+.yuan-breadcrumb { color: var(--yuan-text-3); }
+.yuan-breadcrumb a { color: var(--yuan-text-2); }
+.yuan-breadcrumb a:hover { color: var(--yuan-primary); }
+
+/* 价格 */
+.yuan-price { color: var(--yuan-primary); }
+
+/* 分页 */
+.yuan-pagination button, .yuan-pagination span { background: var(--yuan-panel-2); border-color: var(--yuan-border); color: var(--yuan-text-2); }
+.yuan-pagination button:hover:not(:disabled) { border-color: var(--yuan-primary); color: var(--yuan-primary); }
+.yuan-pagination .yuan-page-active { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; border-color: transparent; }
+
+/* 表单 */
+.yuan-form-item label { color: var(--yuan-text-2); }
+.yuan-form-item input, .yuan-form-item select, .yuan-form-item textarea { background: var(--yuan-panel-2); border-color: var(--yuan-border); color: var(--yuan-text); }
+.yuan-form-item input:focus, .yuan-form-item textarea:focus { border-color: var(--yuan-primary); }
+.yuan-captcha-canvas { background: #fff; border-color: var(--yuan-border); }
+
+/* 返回顶部 */
+.yuan-backtop { background: var(--yuan-panel-2); border-color: var(--yuan-border); color: var(--yuan-primary); }
+.yuan-backtop:hover { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; }
+
+/* 滚动条 */
+::-webkit-scrollbar-thumb { background: #3a3a44; }
+::-webkit-scrollbar-thumb:hover { background: var(--yuan-primary); }

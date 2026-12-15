@@ -12,9 +12,9 @@
 <style>
   /* 轮播区 */
   .yuan-banner-wrap { display: flex; gap: 18px; margin-top: 18px; position: relative; }
-  .yuan-cate-panel { width: 220px; background: #fff; border-radius: 12px; padding: 8px 0; box-shadow: 0 1px 3px rgba(17,24,39,.05); flex-shrink: 0; }
-  .yuan-cate-panel li { padding: 11px 18px; cursor: pointer; transition: all .25s; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: #1a1a1a; }
-  .yuan-cate-panel li:hover { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #fff; padding-left: 24px; }
+  .yuan-cate-panel { width: 220px; background: var(--yuan-panel); border-radius: 12px; padding: 8px 0; box-shadow: var(--yuan-shadow); flex-shrink: 0; }
+  .yuan-cate-panel li { padding: 11px 18px; cursor: pointer; transition: all .25s; display: flex; align-items: center; justify-content: space-between; font-weight: 500; color: var(--yuan-text); }
+  .yuan-cate-panel li:hover { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); color: #1a1a1a; padding-left: 24px; }
   .yuan-cate-panel li .yuan-cate-count { font-size: 11px; opacity: .7; font-weight: 400; }
   .yuan-carousel { flex: 1; position: relative; border-radius: 12px; overflow: hidden; height: 360px; box-shadow: 0 1px 3px rgba(17,24,39,.06); }
   .yuan-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
@@ -28,10 +28,10 @@
   .yuan-dot.yuan-dot-active { background: var(--yuan-primary); width: 24px; border-radius: 5px; animation: yuan-pulse 1.5s ease-in-out infinite; }
 
   /* canvas 粒子横幅 */
-  .yuan-particles-banner { position: relative; height: 140px; border-radius: 12px; overflow: hidden; background: linear-gradient(120deg, #ff6a00, #ee0979); margin-top: 18px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .yuan-particles-banner { position: relative; height: 140px; border-radius: 12px; overflow: hidden; background: linear-gradient(120deg, #1a1a22, #2a2a35); margin-top: 18px; display: flex; align-items: center; justify-content: center; color: var(--yuan-primary); }
   .yuan-particles-banner .yuan-pb-text { position: relative; z-index: 2; text-align: center; }
   .yuan-particles-banner h3 { font-size: 26px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
-  .yuan-particles-banner p { font-size: 14px; font-weight: 500; letter-spacing: .5px; opacity: .92; }
+  .yuan-particles-banner p { font-size: 14px; font-weight: 500; letter-spacing: .5px; opacity: .92; color: var(--yuan-text-2); }
 
   /* tab 推荐 */
   .yuan-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--yuan-border); margin-bottom: 18px; }

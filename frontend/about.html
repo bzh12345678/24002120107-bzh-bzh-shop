@@ -10,27 +10,27 @@
 <title>关于我们 - 优选商城</title>
 <link rel="stylesheet" href="css/yuan.css">
 <style>
-  .yuan-about-hero { background: linear-gradient(135deg, var(--yuan-primary), var(--yuan-orange)); color: #fff; border-radius: var(--yuan-radius); padding: 48px; text-align: center; margin-top: 16px; }
+  .yuan-about-hero { background: linear-gradient(135deg, var(--yuan-primary), var(--yuan-orange)); color: #1a1a1a; border-radius: var(--yuan-radius); padding: 48px; text-align: center; margin-top: 16px; }
   .yuan-about-hero h1 { font-size: 32px; margin-bottom: 12px; }
-  .yuan-about-hero p { font-size: 16px; opacity: .95; }
+  .yuan-about-hero p { font-size: 16px; opacity: .92; }
   .yuan-about-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
-  .yuan-about-card { background: #fff; border-radius: var(--yuan-radius); padding: 24px; text-align: center; box-shadow: var(--yuan-shadow); transition: all .3s; }
+  .yuan-about-card { background: var(--yuan-panel); border-radius: var(--yuan-radius); padding: 24px; text-align: center; box-shadow: var(--yuan-shadow); transition: all .3s; color: var(--yuan-text); }
   .yuan-about-card:hover { transform: translateY(-4px); box-shadow: var(--yuan-shadow-hover); }
   .yuan-about-card .yuan-num { font-size: 30px; font-weight: bold; color: var(--yuan-primary); }
-  .yuan-chat-box { background: #fff; border-radius: var(--yuan-radius); box-shadow: var(--yuan-shadow); overflow: hidden; display: flex; flex-direction: column; height: 520px; }
-  .yuan-chat-header { background: linear-gradient(90deg, var(--yuan-primary), var(--yuan-orange)); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
+  .yuan-chat-box { background: var(--yuan-panel); border-radius: var(--yuan-radius); box-shadow: var(--yuan-shadow); overflow: hidden; display: flex; flex-direction: column; height: 520px; }
+  .yuan-chat-header { background: linear-gradient(90deg, var(--yuan-primary), var(--yuan-orange)); color: #1a1a1a; padding: 14px 20px; display: flex; align-items: center; gap: 10px; }
   .yuan-chat-header img { width: 36px; height: 36px; border-radius: 50%; background: #fff; }
-  .yuan-chat-body { flex: 1; overflow-y: auto; padding: 16px; background: #f7f8fa; }
+  .yuan-chat-body { flex: 1; overflow-y: auto; padding: 16px; background: #141419; }
   .yuan-chat-msg { display: flex; gap: 10px; margin-bottom: 14px; animation: yuan-fade-in .3s ease; }
   .yuan-chat-msg.yuan-msg-me { flex-direction: row-reverse; }
   .yuan-chat-msg .yuan-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
-  .yuan-chat-msg .yuan-bubble { max-width: 70%; padding: 10px 14px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); line-height: 1.6; font-size: 14px; }
-  .yuan-chat-msg.yuan-msg-me .yuan-bubble { background: var(--yuan-primary); color: #fff; }
+  .yuan-chat-msg .yuan-bubble { max-width: 70%; padding: 10px 14px; border-radius: 10px; background: var(--yuan-panel-2); color: var(--yuan-text); box-shadow: 0 1px 3px rgba(0,0,0,.3); line-height: 1.6; font-size: 14px; }
+  .yuan-chat-msg.yuan-msg-me .yuan-bubble { background: linear-gradient(90deg,var(--yuan-orange),var(--yuan-primary)); color: #1a1a1a; }
   .yuan-chat-input { display: flex; padding: 12px; border-top: 1px solid var(--yuan-border); gap: 10px; }
-  .yuan-chat-input input { flex: 1; padding: 10px 14px; border: 1px solid var(--yuan-border); border-radius: 20px; }
+  .yuan-chat-input input { flex: 1; padding: 10px 14px; border: 1px solid var(--yuan-border); background: var(--yuan-panel-2); color: var(--yuan-text); border-radius: 20px; }
   .yuan-chat-input button { padding: 0 22px; border-radius: 20px; }
   .yuan-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .yuan-quick span { padding: 5px 12px; background: #fff; border: 1px solid var(--yuan-border); border-radius: 14px; font-size: 12px; cursor: pointer; transition: all .2s; }
+  .yuan-quick span { padding: 5px 12px; background: var(--yuan-panel-2); color: var(--yuan-text-2); border: 1px solid var(--yuan-border); border-radius: 14px; font-size: 12px; cursor: pointer; transition: all .2s; }
   .yuan-quick span:hover { border-color: var(--yuan-primary); color: var(--yuan-primary); }
   .yuan-typing { display: inline-block; }
   .yuan-typing span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--yuan-text-3); margin: 0 1px; animation: yuan-pulse 1s infinite; }
