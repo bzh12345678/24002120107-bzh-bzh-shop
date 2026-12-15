@@ -57,7 +57,8 @@
       star: '<path d="M12 2l3 6.5 7 .9-5 4.9 1.3 7L12 17.5 5.7 21.3 7 14.3 2 9.4l7-.9z"/>',
       arrowUp: '<path d="M12 5l7 9h-4v6H9v-6H5z"/>',
       phone: '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .56 3.5 1 1 0 0 1-.25 1z"/>',
-      check: '<path d="M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2l-1.4-1.4z"/>'
+      check: '<path d="M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2l-1.4-1.4z"/>',
+      grid: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'
     };
     return '<svg class="yuan-svg-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + (paths[name] || '') + '</svg>';
   };
@@ -75,8 +76,8 @@
         '<div class="yuan-topbar-left">优选商城 · 多快好省</div>' +
         '<div class="yuan-topbar-right">' +
         (yuan.yuan_isLogin()
-          ? '<a href="profile.html">' + yuan.yuan_icon('user', 14) + ' ' + (user ? user.nickname : '我的') + '</a><a href="cart.html">购物车</a><a href="about.html">客户服务</a>'
-          : '<a href="login.html">你好，请登录</a><a href="register.html">免费注册</a><a href="about.html">客户服务</a>') +
+          ? '<a href="profile.html">' + yuan.yuan_icon('user', 14) + ' ' + (user ? user.nickname : '我的') + '</a><a href="cart.html">' + yuan.yuan_icon('cart', 13) + ' 购物车</a><a href="about.html">' + yuan.yuan_icon('phone', 13) + ' 客户服务</a>'
+          : '<a href="login.html">你好，请登录</a><a href="register.html">免费注册</a><a href="about.html">' + yuan.yuan_icon('phone', 13) + ' 客户服务</a>') +
         '</div></div>';
     }
 
@@ -107,9 +108,9 @@
       yuan.yuan_get(yuan_API + '/category/list').then(function (list) {
         let html = '<div class="yuan-container"><a href="index.html" class="yuan-active">' + yuan.yuan_icon('home', 16) + ' 首页</a>';
         (list || []).forEach(function (c) {
-          html += '<a href="list.html?category_id=' + c.id + '">' + c.name + '</a>';
+          html += '<a href="list.html?category_id=' + c.id + '"><span class="yuan-nav-dot"></span>' + c.name + '</a>';
         });
-        html += '<a href="search.html">全部分类</a>';
+        html += '<a href="search.html">' + yuan.yuan_icon('grid', 15) + ' 全部分类</a>';
         if (yuan.yuan_isAdmin()) html += '<a href="admin/index.html" style="color:var(--yuan-orange)">后台管理</a>';
         html += '</div>';
         nav.innerHTML = html;

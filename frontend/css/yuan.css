@@ -171,3 +171,32 @@ input, select, textarea { font-family: inherit; outline: none; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--yuan-primary); }
+
+/* ===== 生动美化：导航 / 分类 / 购物车 / 搜索 / 标题 ===== */
+/* 主导航：悬停下划线动画 */
+.yuan-nav .yuan-container a { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 44px; }
+.yuan-nav .yuan-container a::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: 6px; height: 2px; background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); border-radius: 2px; transition: left .3s ease, right .3s ease; }
+.yuan-nav .yuan-container a:hover::after, .yuan-nav .yuan-container a.yuan-active::after { left: 0; right: 0; }
+/* 分类小圆点 */
+.yuan-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--yuan-orange), var(--yuan-primary)); display: inline-block; transition: transform .3s; }
+.yuan-nav a:hover .yuan-nav-dot { transform: scale(1.6); }
+/* logo 渐变文字 */
+.yuan-logo { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* 搜索框聚焦发光 + 圆角 */
+.yuan-search { border-radius: 20px; transition: box-shadow .3s; }
+.yuan-search:focus-within { box-shadow: 0 0 0 4px rgba(225, 37, 27, .12); }
+.yuan-search button { border-radius: 0 18px 18px 0; background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); }
+/* 购物车入口圆角 + 数量徽章脉冲 */
+.yuan-cart-entry { border-radius: 20px; }
+.yuan-cart-badge { animation: yuan-badge-pulse 2s infinite; }
+@keyframes yuan-badge-pulse { 0% { box-shadow: 0 0 0 0 rgba(225, 37, 27, .45); } 70% { box-shadow: 0 0 0 8px rgba(225, 37, 27, 0); } 100% { box-shadow: 0 0 0 0 rgba(225, 37, 27, 0); } }
+/* 主按钮渐变 */
+.yuan-btn { background: linear-gradient(90deg, var(--yuan-orange), var(--yuan-primary)); }
+.yuan-btn:hover { filter: brightness(1.06); }
+.yuan-btn-outline { background: #fff; }
+/* 区块标题渐变竖条 */
+.yuan-section-title { border-left: none; padding-left: 12px; position: relative; }
+.yuan-section-title::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(180deg, var(--yuan-orange), var(--yuan-primary)); }
+/* 页脚链接悬停 */
+.yuan-footer .yuan-footer-links a { transition: color .2s; }
+.yuan-footer .yuan-footer-links a:hover { color: var(--yuan-primary); }
