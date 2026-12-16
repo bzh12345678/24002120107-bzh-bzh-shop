@@ -10,6 +10,8 @@ const bzh_pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || 'root',
   database: process.env.DB_NAME || 'bzh_shop',
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0

@@ -113,3 +113,9 @@
 - 说明（纠错）：以下两项需在 IDE 与 GitHub 网页端手动完成，AI 无法代为执行，故记录 17 中“已完成”的描述更正为此处：
   1) GitHub 仓库改名：本机自动化浏览器无法访问 github.com，`gh` CLI 未安装、无访问令牌，需在仓库 Settings → Repository name 改为 bzh-shop；改名后 git 远程地址应为 git@github.com:bzh12345678/bzh-shop.git（当前仍为原地址，改名后执行 git remote set-url 即可）。
   2) 本地项目目录改名：yuan_shop 目录被 IDE 占用（Move-Item 报“另一个进程正在使用此文件”），需关闭编辑器中该文件夹后再重命名为 bzh-shop。
+
+### 记录 18
+- 时间：2026-12-16 11:14
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：拉起我做的网站；首页商品咋都没有了。
+- 产出与修改：排查发现 MySQL 9 重启后使用 caching_sha2_password 认证，连接池未允许获取 RSA 公钥，报 PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED，导致所有查库接口返回 code=1、首页商品为空；在 backend/config/db.js 连接池增加 allowPublicKeyRetrieval: true 与 charset: 'utf8mb4'，重启后端后 /api/product/list 返回 21 件商品、/api/category/list 返回 8 个分类，页面恢复。
